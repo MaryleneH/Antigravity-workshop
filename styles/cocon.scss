@@ -401,12 +401,19 @@ svg.ico,.ico{width:1.15em;height:1.15em;flex:none;}
 
     /* Tuiles */
     .tuile{padding:26px 24px;border-radius:32px;}
-    .t-nouv{grid-template-columns:minmax(0,1fr);gap:24px;padding:36px 24px 30px;justify-items:center;}
+    /* Le nouveau roman, en carte compacte : les étiquettes en haut, puis la couverture (plus petite) à côté du titre, puis
+       le reste sur toute la largeur. .t-nouv-texte s'efface (display:contents) : ses éléments se rangent directement dans la
+       grille de la carte, et passent au-dessus de son décor (position et z-index, qu'ils n'héritent plus de leur conteneur). */
+    .t-nouv{grid-template-columns:92px minmax(0,1fr);gap:14px 16px;padding:22px 20px 20px;align-items:center;}
     .t-nouv::after{display:none;}
-    .t-nouv .actions{flex-wrap:wrap;}
-    .t-nouv-couv{width:168px;}
-    .t-nouv h3{font-size:1.72rem;}
-    .t-nouv .actions{flex-direction:column;align-items:stretch;align-self:stretch;gap:6px;}
+    .t-nouv-texte{display:contents;}
+    .t-nouv-texte > *{position:relative;z-index:1;grid-column:1 / -1;}
+    .t-nouv .etiquettes{grid-row:1;}
+    .t-nouv .etiquette{padding:0 9px;font-size:.68rem;letter-spacing:.04em;}   /* les deux étiquettes tiennent sur une ligne dès 390 px */
+    .t-nouv-couv{grid-row:2;grid-column:1;width:92px;border-width:4px;border-radius:12px;rotate:-3deg;}
+    .t-nouv-couv img{border-radius:8px;}
+    .t-nouv h3{grid-row:2;grid-column:2;font-size:1.34rem;}
+    .t-nouv .actions{flex-direction:column;align-items:stretch;gap:4px;}
     .lien-clair{justify-content:center;}
     .actu-resume{font-size:1rem;}
     .faits span{font-size:1rem;}
