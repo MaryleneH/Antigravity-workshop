@@ -61,3 +61,5 @@ format:
       - file: _includes/icones.html
     include-after-body:
       - file: _includes/pied-de-page.html
+      # La barre de parcours : elle ne s'affiche que sur les pages des romans d'un parcours commencé sur l'accueil.
+      - file: _includes/barre-parcours.html

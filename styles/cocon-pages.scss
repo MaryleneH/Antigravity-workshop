@@ -241,3 +241,61 @@ body.page-article main.content .nr-video-poster-overlay{position:absolute;inset:
 body.romans #title-block-header,body.romans .quarto-title-block,body:has(.ar-page) #title-block-header{display:none;}
 /* Pages immersives : le contenu va d'un bord à l'autre de l'écran. */
 body.at-page-body #quarto-content,body.at-page-body #quarto-content > *{padding-left:0 !important;padding-right:0 !important;margin-left:0 !important;margin-right:0 !important;}
+
+/* =====================================================================================
+   Barre de parcours — sur la page d'un roman ou d'un extrait ouverte depuis un parcours de l'accueil
+   Écrite par _includes/barre-parcours.html. Même allure que la barre des envies de l'accueil : fond papier
+   translucide, boutons en pilule d'au moins 44 px. Elle ne recouvre jamais la page : quand elle est affichée,
+   le corps reçoit en bas une marge de sa hauteur (--bp-h, mesurée par le script), encoche des téléphones comprise ;
+   cette marge prend la couleur du pied de page, qu'elle prolonge.
+   ===================================================================================== */
+.barre-parcours{position:fixed;z-index:60;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));translate:-50% 0;width:max-content;max-width:calc(100% - 28px);
+  display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(255,250,245,.9);border:1px solid rgba(62,36,31,.1);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 18px 38px -20px rgba(62,36,31,.6);
+  font-family:var(--texte);line-height:1.2;color:var(--cacao);}
+.barre-parcours .ico{width:18px;height:18px;}
+.bp-parcours{display:flex;align-items:center;gap:10px;min-width:0;min-height:44px;padding:0 14px 0 5px;border-radius:999px;color:var(--cacao);text-decoration:none;}
+.bp-parcours:hover{background:var(--peche-clair);color:var(--cacao);}
+.bp-rond{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--fond,var(--peche));color:var(--cacao);}
+.bp-rond .ico{width:19px;height:19px;}
+.bp-texte{display:flex;align-items:baseline;gap:7px;min-width:0;white-space:nowrap;}
+.bp-nom{overflow:hidden;text-overflow:ellipsis;font-size:.95rem;font-weight:700;}
+.bp-etape{flex:none;font-size:.86rem;font-weight:600;color:var(--cacao-doux);font-variant-numeric:tabular-nums;}
+.bp-etape::before{content:"·";margin-right:7px;}
+.bp-pas{flex:none;display:flex;align-items:center;gap:6px;}
+.bp-prec,.bp-suiv{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 16px;border-radius:999px;
+  font:600 .95rem/1 var(--texte);text-decoration:none;white-space:nowrap;cursor:pointer;}
+.bp-prec{border:1.5px solid rgba(62,36,31,.22);background:transparent;color:var(--cacao);}
+.bp-prec:hover{background:var(--peche-clair);color:var(--cacao);}
+.bp-prec:disabled{opacity:.38;cursor:default;background:transparent;}   /* première étape : rien avant */
+.bp-suiv{border:0;background:var(--peche);color:var(--cacao);}
+.bp-suiv:hover{background:var(--peche-vif);color:var(--cacao);}
+.bp-lettre{background:var(--cacao);color:var(--creme);}   /* dernière étape : le Cercle des Intimes */
+.bp-lettre:hover{background:var(--brique);color:#fff;}
+.bp-retourne{rotate:180deg;}
+.bp-fermer{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--cacao);cursor:pointer;}
+.bp-fermer:hover{background:var(--peche-clair);}
+body.avec-parcours{padding-bottom:calc(var(--bp-h,58px) + 28px + env(safe-area-inset-bottom));
+  background-image:linear-gradient(to top,var(--cacao) calc(var(--bp-h,58px) + 28px + env(safe-area-inset-bottom)),transparent 0);}
+/* Le bouton flottant « retour en haut » des pages de livres passe au-dessus de la barre. */
+body.avec-parcours .mobile-nav-actions{bottom:calc(var(--bp-h,58px) + 28px + env(safe-area-inset-bottom));}
+/* Téléphone : le parcours et son étape en haut, à côté de la croix ; Précédent et Suivant dessous, en deux grands boutons. */
+@media (max-width:640px){
+  .barre-parcours{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));translate:none;width:auto;max-width:none;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;padding:6px 6px 8px;border-radius:26px;}
+  .bp-parcours{grid-row:1;grid-column:1;padding-right:8px;}
+  .bp-fermer{grid-row:1;grid-column:2;}
+  .bp-pas{grid-row:2;grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .bp-fin .bp-pas{grid-template-columns:auto minmax(0,1fr);}   /* dernière étape : Précédent se fait petit, le Cercle des Intimes prend la place */
+  .bp-fin .bp-prec .bp-mot{display:none;}
+  .bp-texte{flex-direction:column;align-items:flex-start;gap:3px;}
+  .bp-etape::before{display:none;}
+  .bp-prec,.bp-suiv{padding:0 14px;}
+  body.avec-parcours{padding-bottom:calc(var(--bp-h,104px) + 20px + env(safe-area-inset-bottom));
+    background-image:linear-gradient(to top,var(--cacao) calc(var(--bp-h,104px) + 20px + env(safe-area-inset-bottom)),transparent 0);}
+  body.avec-parcours .mobile-nav-actions{bottom:calc(var(--bp-h,104px) + 20px + env(safe-area-inset-bottom));}
+}
+@media print{
+  .barre-parcours{display:none !important;}
+  body.avec-parcours{padding-bottom:0;background-image:none;}
+}
