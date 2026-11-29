@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-39ab787b51463ca9686547de072dd55f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f2988e5e9795a0f10519bcfd46af13ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -78,42 +78,20 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-liste-envies .list');
+    const listingTargetEl = window.document.querySelector('#listing-liste-orbite .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
     }
 
     const options = {
-      valueNames: ['listing-project','listing-website','listing-lang','listing-format','listing-engines','listing-language','listing-title','listing-subtitle','listing-description','listing-image','listing-open-graph','listing-twitter-card','listing-title-block-banner','listing-page-layout','listing-toc','listing-body-classes','listing-ordre','listing-rubrique','listing-humeurs','listing-teinte','listing-titre-court','listing-genre','listing-path','listing-outputHref','listing-author','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-date','listing-categories','listing-date-modified','listing-sujet',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] }],
+      valueNames: ['listing-project','listing-website','listing-lang','listing-format','listing-engines','listing-language','listing-title','listing-subtitle','listing-description','listing-image','listing-open-graph','listing-twitter-card','listing-title-block-banner','listing-page-layout','listing-toc','listing-body-classes','listing-ordre','listing-rubrique','listing-humeurs','listing-teinte','listing-titre-court','listing-genre','listing-accroche','listing-visuel','listing-path','listing-outputHref','listing-author','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-extrait','listing-date','listing-categories','listing-date-modified','listing-sujet',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] }],
       
-      searchColumns: ["listing-project","listing-website","listing-lang","listing-format","listing-engines","listing-language","listing-title","listing-subtitle","listing-description","listing-image","listing-open-graph","listing-twitter-card","listing-title-block-banner","listing-page-layout","listing-toc","listing-body-classes","listing-ordre","listing-rubrique","listing-humeurs","listing-teinte","listing-titre-court","listing-genre","listing-path","listing-outputHref","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-date","listing-categories","listing-date-modified","listing-sujet"],
+      searchColumns: ["listing-project","listing-website","listing-lang","listing-format","listing-engines","listing-language","listing-title","listing-subtitle","listing-description","listing-image","listing-open-graph","listing-twitter-card","listing-title-block-banner","listing-page-layout","listing-toc","listing-body-classes","listing-ordre","listing-rubrique","listing-humeurs","listing-teinte","listing-titre-court","listing-genre","listing-accroche","listing-visuel","listing-path","listing-outputHref","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-extrait","listing-date","listing-categories","listing-date-modified","listing-sujet"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-liste-envies'] = new List('listing-liste-envies', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-  
-
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-liste-romans .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-project','listing-website','listing-lang','listing-format','listing-engines','listing-language','listing-title','listing-subtitle','listing-description','listing-image','listing-open-graph','listing-twitter-card','listing-title-block-banner','listing-page-layout','listing-toc','listing-body-classes','listing-ordre','listing-rubrique','listing-humeurs','listing-teinte','listing-titre-court','listing-genre','listing-path','listing-outputHref','listing-author','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-date','listing-categories','listing-date-modified','listing-sujet',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] }],
-      
-      searchColumns: ["listing-project","listing-website","listing-lang","listing-format","listing-engines","listing-language","listing-title","listing-subtitle","listing-description","listing-image","listing-open-graph","listing-twitter-card","listing-title-block-banner","listing-page-layout","listing-toc","listing-body-classes","listing-ordre","listing-rubrique","listing-humeurs","listing-teinte","listing-titre-court","listing-genre","listing-path","listing-outputHref","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-date","listing-categories","listing-date-modified","listing-sujet"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-liste-romans'] = new List('listing-liste-romans', options);
+    window['quarto-listings']['listing-liste-orbite'] = new List('listing-liste-orbite', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -324,48 +302,238 @@ window.Quarto = {
 
 <div class="co">
 
-<!-- ===== Ouverture : Mo à sa table d'écriture ===== -->
-<section class="ouverture" aria-labelledby="titre-ouverture">
-  <div class="formes" aria-hidden="true"><span class="forme f1"></span><span class="forme f2"></span><span class="forme f3"></span><span class="forme pois"></span></div>
-  <div class="cadre ouverture-grille">
-    <div class="ouverture-texte">
-      <!-- Annonce du moment : à mettre à jour à chaque nouveau roman -->
-      <a class="annonce" href="dernier_roman/fille_pere_noel.html">
-        <span class="annonce-etiquette">Nouveau<span class="pc-seul"> roman</span></span>
-        <span class="annonce-texte">Elle est la fille du Père Noël…</span>
-        <svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg>
-      </a>
-      <h1 id="titre-ouverture">Des romances<br>qui font <span class="script">du bien</span>.</h1>
-      <p class="chapo">Une New Romance engagée qui bouscule les cœurs.</p>
-      <div class="actions">
-        <a class="bouton bouton-cacao" href="dernier_roman/fille_pere_noel.html">Découvrir le nouveau roman <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></span></a>
-        <a class="bouton bouton-contour" href="#romans"><span>Explorer les <span data-nb-romans="">24</span>&nbsp;romans</span></a>
-      </div>
-      <p class="signature">
-        <span class="signature-nom">Mo Gadarr</span>
-        <span class="signature-role"><svg class="ico" aria-hidden="true"><use href="#i-coeur"></use></svg><span>Auteure de New Romance engagée</span></span>
-      </p>
-    </div>
+<!-- ===== La scène : la sphère des romans et le parcours du lecteur ===== -->
+<section class="orbite" id="orbite" aria-labelledby="titre-ouverture" data-etat="repos">
+  <!-- La sphère. Ses cartes sont créées par le script à partir des romans (deux cartes par roman). -->
+  <div class="orb-scene" id="orbScene" aria-hidden="true">
+    <span class="orb-ombre"></span>
+    <div class="orb-monde" id="orbMonde"></div>
+  </div>
 
-    <div class="ouverture-visuel">
-      <div class="arche">
-        <span class="arche-filet" aria-hidden="true"></span>
-        <span class="arche-fond" aria-hidden="true"></span>
-        <div class="arche-img"><img src="images/cocon/mo-illustree-detouree.webp" width="870" height="1090" alt="Illustration : Mo Gadarr, boucles brunes et pull rose, écrit dans un carnet à sa table" fetchpriority="high"></div>
-        <svg class="deco deco-coeur-1" aria-hidden="true"><use href="#i-coeur"></use></svg>
-        <svg class="deco deco-coeur-2" aria-hidden="true"><use href="#i-coeur"></use></svg>
-        <svg class="deco deco-etoile" aria-hidden="true"><use href="#i-etoile"></use></svg>
-        <svg class="deco deco-feuille" aria-hidden="true"><use href="#i-feuille"></use></svg>
-        <span class="pastille pastille-logo"><img src="images/cocon/logo-mo-192.webp" alt="Logo de Mo Gadarr" width="92" height="92"></span>
-        <a class="pastille pastille-24" href="#romans"><span><strong data-nb-romans="">24</strong><span>romans</span></span></a>
-        <a class="carte-nouveau" href="dernier_roman/fille_pere_noel.html">
-          <img src="images/couvertures/fille-pere-noel.jpg" width="720" height="1080" alt="Couverture du nouveau roman, Elle est la fille du Père Noël &amp; je suis le fils du Père Fouettard">
-          <span><b>Le nouveau roman</b><i>Romance de Noël</i></span>
-        </a>
-        <span class="legende"><svg class="ico" aria-hidden="true"><use href="#i-plume"></use></svg>Mo, à sa table d’écriture</span>
-      </div>
+  <!-- Au repos : l'annonce du moment (à mettre à jour à chaque nouveau roman) et le titre du site -->
+  <div class="orb-texte" id="orbTexte">
+    <a class="annonce" href="dernier_roman/fille_pere_noel.html">
+      <span class="annonce-etiquette">Nouveau<span class="pc-seul"> roman</span></span>
+      <span class="annonce-texte" id="annonceTexte">Elle est la fille du Père Noël…</span>
+      <svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg>
+    </a>
+    <h1 id="titre-ouverture">Des romances<br>qui font <span class="insecable"><span class="script">du bien</span>.</span></h1>
+    <p class="chapo">Une New Romance engagée qui bouscule les cœurs.</p>
+  </div>
+  <p class="signature orb-signature">
+    <span class="signature-nom">Mo Gadarr</span>
+    <span class="signature-role"><svg class="ico" aria-hidden="true"><use href="#i-coeur"></use></svg><span>Auteure de New Romance engagée</span></span>
+  </p>
+
+  <!-- Le départ du parcours : une question, une réponse par envie de lecture -->
+  <div class="orb-barre" id="orbBarre">
+    <p class="barre-question" id="barreQuestion">De quoi avez-vous envie&nbsp;?</p>
+    <div class="barre-ligne">
+      <div class="barre-envies" id="barreEnvies" role="group" aria-labelledby="barreQuestion"></div>
+      <span class="barre-sep" aria-hidden="true"></span>
+      <button class="barre-surprise" id="barreSurprise" type="button"><svg class="ico" aria-hidden="true"><use href="#i-etoile"></use></svg>Surprenez-moi</button>
     </div>
   </div>
+
+  <!-- La fiche : un roman par étape du parcours (la « zone » la tient à sa place : à droite sur grand écran, en bas sinon) -->
+  <div class="orb-fiche-zone">
+  <article class="orb-fiche" id="orbFiche" aria-labelledby="ficheTitre">
+    <header class="fiche-tete">
+      <p class="fiche-parcours" id="ficheParcours"></p>
+      <button class="fiche-fermer" id="ficheFermer" type="button" aria-label="Quitter le parcours"><svg class="ico" aria-hidden="true"><use href="#i-croix"></use></svg></button>
+    </header>
+    <div class="fiche-avance">
+      <ol class="fiche-progres" id="ficheProgres" aria-hidden="true"></ol>
+      <p class="fiche-etape" id="ficheEtape"></p>
+    </div>
+    <div class="fiche-corps" id="ficheCorps" aria-live="polite"></div>
+    <div class="fiche-actions" id="ficheActions"></div>
+    <footer class="fiche-pied">
+      <button class="fiche-pas" id="fichePrec" type="button"><svg class="ico retourne" aria-hidden="true"><use href="#i-fleche"></use></svg>Précédent</button>
+      <button class="fiche-pas fiche-pas-suite" id="ficheSuiv" type="button">Suivant<svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></button>
+    </footer>
+  </article>
+  </div>
+
+  <!-- Les mêmes romans, en liste : pour les lecteurs d'écran, le clavier et les moteurs de recherche.
+       La liste est écrite à partir des pages de romans (_includes/cocon-orbite.ejs) ; le script de la scène y lit ses données. -->
+  <nav class="visually-hidden" aria-label="Tous les romans">
+<div id="listing-liste-orbite" class="quarto-listing quarto-listing-container-custom">
+
+<ul id="orbListe">
+
+  <li data-cle="fille_pere_noel" data-humeurs="noel rire" data-teinte="#c5190f" data-court="La fille du Père Noël" data-genre="Romance de Noël" data-sujet="" data-accroche="Wendy, la fille du Père Noël, rencontre Dante, le fils du Père Fouettard. Et vous, à Noël, quel camp choisirez-vous&nbsp;?" data-nouveau="">
+    <a class="orb-page" href="./dernier_roman/fille_pere_noel.html" tabindex="-1">Elle est la fille du Père Noël &amp; je suis le fils du Père Fouettard</a>
+    <img class="orb-couv" src="./images/couvertures/fille-pere-noel.jpg" alt="">
+
+    <img class="orb-visuel" src="./images/visuels/fille-pere-noel-familles.webp" alt="">
+
+  </li>
+
+  <li data-cle="black-feelings-1" data-humeurs="frissons emotion" data-teinte="#e0186f" data-court="Black Feelings 1" data-genre="Romance • Suspense" data-sujet="Harcèlement" data-accroche="Victime de harcèlement scolaire au lycée, Amandine ne sera plus jamais la même.">
+    <a class="orb-page" href="./romans/black-feelings-1.html" tabindex="-1">Black Feelings — Tome 1</a>
+    <img class="orb-couv" src="./images/couvertures/black-feelings-tome-1.jpg" alt="">
+    <a class="orb-extrait" href="./romans/extraits/extrait-black-feelings1.html" tabindex="-1">Lire un extrait</a>
+
+  </li>
+
+  <li data-cle="black-feelings-2" data-humeurs="frissons emotion" data-teinte="#2bb5a8" data-court="Black Feelings 2" data-genre="Romance • Suspense" data-sujet="Harcèlement" data-accroche="Nathan parviendra-t-il à remonter la pente en revenant sur les terres de son enfance ?">
+    <a class="orb-page" href="./romans/black-feelings-2.html" tabindex="-1">Black Feelings — Tome 2</a>
+    <img class="orb-couv" src="./images/couvertures/black-feelings-tome-2.jpg" alt="">
+    <a class="orb-extrait" href="./romans/extraits/extrait-black-feelings2.html" tabindex="-1">Lire un extrait</a>
+
+  </li>
+
+  <li data-cle="be-sweeter" data-humeurs="emotion" data-teinte="#3d7be0" data-court="Be Sweeter" data-genre="New Adult • Campus" data-sujet="Body positive" data-accroche="Réédition du titre « T’as qu’à maigrir » — une romance contemporaine piquante et sensible.">
+    <a class="orb-page" href="./romans/be-sweeter.html" tabindex="-1">Be Sweeter</a>
+    <img class="orb-couv" src="./images/couvertures/be-sweeter.jpg" alt="">
+
+  </li>
+
+  <li data-cle="be-stronger" data-humeurs="emotion" data-teinte="#4f86c6" data-court="Be Stronger" data-genre="New Adult • Résilience" data-sujet="Body positive" data-accroche="Réédition du titre « T’as qu’à maigrir » — une romance sur l’acceptation, la force et l’amour de soi.">
+    <a class="orb-page" href="./romans/be-stronger.html" tabindex="-1">Be Stronger</a>
+    <img class="orb-couv" src="./images/couvertures/be-stronger.jpg" alt="">
+
+  </li>
+
+  <li data-cle="be-yourself" data-humeurs="emotion" data-teinte="#c9a45c" data-court="Be Yourself" data-genre="New Adult • Identité" data-sujet="Body positive" data-accroche="Une romance sur l’acceptation, la confiance et l’amour de soi — le dernier volet de la trilogie Be.">
+    <a class="orb-page" href="./romans/be-yourself.html" tabindex="-1">Be Yourself</a>
+    <img class="orb-couv" src="./images/couvertures/be-yourself.jpg" alt="">
+
+  </li>
+
+  <li data-cle="at_the_beginning" data-humeurs="frissons" data-teinte="#8b5ff1" data-court="AT — The Beginning" data-genre="Duologie • Romance sombre" data-sujet="" data-accroche="Le premier tome de la duologie AT de Mo Gadarr — Un plaidoyer pour les femmes, une histoire d'amour inoubliable">
+    <a class="orb-page" href="./dernier_roman/at_the_beginning.html" tabindex="-1">AT The Beginning</a>
+    <img class="orb-couv" src="./images/couvertures/AT_couverture.PNG" alt="">
+
+  </li>
+
+  <li data-cle="cops-and-love-will-hunter" data-humeurs="frissons" data-teinte="#7a6a5f" data-court="COPS · Will Hunter" data-genre="Romantic Suspense" data-sujet="Addictions" data-accroche="Des policiers, des bandits, des crimes et... de l'amour ! La fratrie Hunter va vous faire vibrer.">
+    <a class="orb-page" href="./romans/cops-and-love-will-hunter.html" tabindex="-1">COPS and love — Will Hunter, le bad boy</a>
+    <img class="orb-couv" src="./images/couvertures/cops-and-love-will-hunter.jpg" alt="">
+
+  </li>
+
+  <li data-cle="cops-love-noah" data-humeurs="frissons" data-teinte="#4a6572" data-court="COPS · Noah Hunter" data-genre="Romantic Suspense" data-sujet="Addictions" data-accroche="Un flic brisé, une nouvelle voie, des limites à ne pas franchir… et un passé qui ne lâche pas prise.">
+    <a class="orb-page" href="./romans/cops-love-noah.html" tabindex="-1">COPS and Love — Noah Hunter, le bon flic</a>
+    <img class="orb-couv" src="./images/couvertures/cops-noah.jpg" alt="">
+
+  </li>
+
+  <li data-cle="cops-love-lewis" data-humeurs="frissons" data-teinte="#7fb6d6" data-court="COPS · Lewis Hunter" data-genre="Romantic Suspense" data-sujet="Addictions" data-accroche="Addictions, rédemption et désir interdit — l’ange déchu de la fratrie Hunter reprend du service.">
+    <a class="orb-page" href="./romans/cops-love-lewis.html" tabindex="-1">COPS and Love — Lewis Hunter, l’ange déchu</a>
+    <img class="orb-couv" src="./images/couvertures/cops-lewis.jpg" alt="">
+
+  </li>
+
+  <li data-cle="sur-le-sable" data-humeurs="evasion" data-teinte="#d3ac8d" data-court="Sur le sable" data-genre="Romance d'été" data-sujet="" data-accroche="Une romance estivale au goût de sel, de liberté et de secondes chances.">
+    <a class="orb-page" href="./romans/sur-le-sable.html" tabindex="-1">Sur le sable</a>
+    <img class="orb-couv" src="./images/couvertures/sur-le-sable.jpg" alt="">
+    <a class="orb-extrait" href="./romans/extraits/extrait-sable.html" tabindex="-1">Lire un extrait</a>
+
+  </li>
+
+  <li data-cle="dans-les-fleurs" data-humeurs="evasion" data-teinte="#e58fa6" data-court="Dans les fleurs" data-genre="Romance de printemps" data-sujet="" data-accroche="Romance contemporaine — douceur, renouveau et émotions à fleur de peau.">
+    <a class="orb-page" href="./romans/dans-les-fleurs.html" tabindex="-1">Dans les fleurs</a>
+    <img class="orb-couv" src="./images/couvertures/fleurs.jpg" alt="">
+    <a class="orb-extrait" href="./romans/extraits/extrait-fleurs.html" tabindex="-1">Lire un extrait</a>
+
+  </li>
+
+  <li data-cle="en-pleine-nature" data-humeurs="evasion" data-teinte="#2f6b3a" data-court="En pleine nature" data-genre="Romance d'automne" data-sujet="" data-accroche="Une romance tropicale haute en couleurs — quand la nature révèle les véritables émotions.">
+    <a class="orb-page" href="./romans/en-pleine-nature.html" tabindex="-1">En pleine nature</a>
+    <img class="orb-couv" src="./images/couvertures/nature.jpg" alt="">
+    <a class="orb-extrait" href="./romans/extraits/extrait-en-pleine-nature.html" tabindex="-1">Lire un extrait</a>
+
+  </li>
+
+  <li data-cle="dans-l-eau" data-humeurs="evasion" data-teinte="#0a82bd" data-court="Dans l'eau" data-genre="Romance d'été" data-sujet="" data-accroche="Parfois, l’été permet de se jeter à l’eau… Une romance aussi rafraichissante que pimentée, sur l’île Maurice.">
+    <a class="orb-page" href="./romans/dans-l-eau.html" tabindex="-1">Dans l'eau</a>
+    <img class="orb-couv" src="./images/couvertures/dans-l-eau.jpg" alt="">
+
+  </li>
+
+  <li data-cle="prends_buche" data-humeurs="noel rire" data-teinte="#b3262b" data-court="Prends de la bûche" data-genre="Romance de Noël • Enemies to Lovers" data-sujet="" data-accroche="La romance de Noël de Mo Gadarr — Enemies to lovers dans un hiver canadien">
+    <a class="orb-page" href="./dernier_roman/prends_buche.html" tabindex="-1">Prends de la bûche</a>
+    <img class="orb-couv" src="./images/dernier-livre.jpg" alt="">
+    <a class="orb-extrait" href="./romans/extraits/extrait-buche.html" tabindex="-1">Lire un extrait</a>
+
+  </li>
+
+  <li data-cle="believe-in-santa-klaus" data-humeurs="noel rire" data-teinte="#b3202a" data-court="Believe in (Santa) Klaus" data-genre="Comédie de Noël" data-sujet="" data-accroche="Une romance de Noël où la magie, la tendresse et l’imprévu viennent bouleverser deux destins opposés.">
+    <a class="orb-page" href="./romans/believe-in-santa-klaus.html" tabindex="-1">Believe In (Santa) Klaus</a>
+    <img class="orb-couv" src="./images/couvertures/believe-in-santa-klaus.jpg" alt="">
+
+  </li>
+
+  <li data-cle="be-mine-valentine" data-humeurs="rire" data-teinte="#ff8fd4" data-court="Be Mine For Valentine's" data-genre="Romance Saint-Valentin" data-sujet="" data-accroche="Une romance sur l'amour, les fleurs et les bijoux">
+    <a class="orb-page" href="./romans/be-mine-valentine.html" tabindex="-1">Be mine for Valentine's !</a>
+    <img class="orb-couv" src="./images/couvertures/be-mine-valentine.jpg" alt="">
+
+  </li>
+
+  <li data-cle="poupee-bimbo" data-humeurs="noel rire" data-teinte="#e83e8c" data-court="Poupée Bimbo" data-genre="Comédie romantique" data-sujet="Préjugés" data-accroche="Une comédie romantique tendre et drôle où les apparences cachent parfois les plus beaux cadeaux.">
+    <a class="orb-page" href="./romans/poupee-bimbo.html" tabindex="-1">Homme sérieux recherche poupée Bimbo pour Noël</a>
+    <img class="orb-couv" src="./images/couvertures/poupee-bimbo.jpg" alt="">
+
+  </li>
+
+  <li data-cle="noel-princesse-licorne" data-humeurs="noel rire" data-teinte="#d6453d" data-court="Princesse licorne" data-genre="Comédie déjantée" data-sujet="Poids des traditions" data-accroche="Une romance de Noël déjantée et drôle — quand traditions et caractère s’entrechoquent.">
+    <a class="orb-page" href="./romans/noel-princesse-licorne.html" tabindex="-1">À Noël, je serai une princesse licorne !</a>
+    <img class="orb-couv" src="./images/couvertures/princesse-licorne.jpg" alt="">
+    <a class="orb-extrait" href="./romans/extraits/extrait-licorne.html" tabindex="-1">Lire un extrait</a>
+
+  </li>
+
+  <li data-cle="noel-coups-bas" data-humeurs="noel rire" data-teinte="#c9a36b" data-court="Noël, coups bas et Secret Santa" data-genre="Enemies to Lovers" data-sujet="" data-accroche="Un défi de Noël, une prime à gagner, et une attirance impossible à ignorer…">
+    <a class="orb-page" href="./romans/noel-coups-bas.html" tabindex="-1">Noël, coups bas et Secret Santa</a>
+    <img class="orb-couv" src="./images/couvertures/noel-coups-bas.jpg" alt="">
+    <a class="orb-extrait" href="./romans/extraits/extrait-noel-coups-bas.html" tabindex="-1">Lire un extrait</a>
+
+  </li>
+
+  <li data-cle="my-sweet-babysitter" data-humeurs="emotion rire" data-teinte="#6fb5c0" data-court="My Sweet Babysitter" data-genre="Romance maman solo" data-sujet="" data-accroche="Une maman solo, un baby-sitter inattendu… et des sentiments qui s’invitent.">
+    <a class="orb-page" href="./romans/my-sweet-babysitter.html" tabindex="-1">My Sweet Babysitter</a>
+    <img class="orb-couv" src="./images/couvertures/my-sweet-babysitter.jpg" alt="">
+
+  </li>
+
+  <li data-cle="jai-juste-clique" data-humeurs="emotion" data-teinte="#b5764a" data-court="J'ai juste cliqué !" data-genre="Romance 2.0" data-sujet="Rencontres virtuelles" data-accroche="Une histoire d’amour née sur la toile… avec tout ce que cela implique.">
+    <a class="orb-page" href="./romans/jai-juste-clique.html" tabindex="-1">J’ai juste cliqué !</a>
+    <img class="orb-couv" src="./images/couvertures/j-ai-juste-clique.jpg" alt="">
+
+  </li>
+
+  <li data-cle="et-zut" data-humeurs="rire" data-teinte="#d6336c" data-court="Et zut !" data-genre="Romance gourmande" data-sujet="" data-accroche="Une comédie romantique piquante et tendre où l’amour surgit quand on s’y attend le moins.">
+    <a class="orb-page" href="./romans/et-zut.html" tabindex="-1">Et Zut !</a>
+    <img class="orb-couv" src="./images/couvertures/et-zut.jpg" alt="">
+
+  </li>
+
+  <li data-cle="undress-me" data-humeurs="frissons emotion" data-teinte="#ff4fa3" data-court="Undress Me" data-genre="Romance sexy" data-sujet="Traumatismes de l'enfance" data-accroche="Une romance sexy et poignante : exposer son corps est parfois plus simple que de mettre son cœur à nu.">
+    <a class="orb-page" href="./romans/undress-me.html" tabindex="-1">Undress Me</a>
+    <img class="orb-couv" src="./images/couvertures/undress-me.jpg" alt="">
+    <a class="orb-extrait" href="./romans/extraits/extrait-undress-me.html" tabindex="-1">Lire un extrait</a>
+
+  </li>
+
+</ul>
+<ul id="orbEnvies" hidden="">
+
+  <li data-envie="rire" data-court="Rire" data-fond="#FFE7AF" data-vitrine="et-zut poupee-bimbo be-mine-valentine">Envie de rire</li>
+
+  <li data-envie="frissons" data-court="Frissons" data-fond="#F9BCA7" data-vitrine="cops-and-love-will-hunter black-feelings-1 at_the_beginning">Envie de frissons</li>
+
+  <li data-envie="noel" data-court="Noël" data-fond="#C8DDB8" data-vitrine="fille_pere_noel prends_buche noel-coups-bas">Envie de Noël</li>
+
+  <li data-envie="evasion" data-court="Évasion" data-fond="#FFD1B8" data-vitrine="dans-l-eau sur-le-sable en-pleine-nature">Envie d’évasion</li>
+
+  <li data-envie="emotion" data-court="Émotions" data-fond="#FFB9BD" data-vitrine="be-sweeter my-sweet-babysitter jai-juste-clique">Envie d’émotions</li>
+
+</ul>
+<div class="listing-no-matching d-none">Aucun article correspondant</div>
+</div>
+  </nav>
 </section>
 
 <!-- ===== Bento : tout l'univers d'un coup d'œil ===== -->
@@ -418,7 +586,7 @@ window.Quarto = {
       <article class="tuile t-vingt" aria-labelledby="titre-vingt">
         <p class="t-vingt-chiffre" id="titre-vingt"><strong data-nb-romans="">24</strong> <span>romans à découvrir</span></p>
         <p class="t-vingt-texte">Séries, comédies de Noël, romances de saison et one-shots.</p>
-        <a class="lien-fleche" href="#romans">Explorer la collection <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></span></a>
+        <a class="lien-fleche" href="#orbite">Explorer la collection <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></span></a>
         <span class="eventail eventail-xl" aria-hidden="true">
           <img src="images/couvertures/AT_couverture.PNG" alt="" loading="lazy" style="--i:0;--n:5">
           <img src="images/couvertures/dans-l-eau.jpg" alt="" loading="lazy" style="--i:1;--n:5">
@@ -461,209 +629,6 @@ window.Quarto = {
   </div>
 </section>
 
-<!-- ===== Envies : trouver son prochain coup de cœur (automatique) ===== -->
-<section class="section bande envies" id="envies" aria-labelledby="titre-envies">
-  <div class="cadre">
-    <header class="entete centre">
-      <p class="surtitre">Selon l’envie du moment</p>
-      <h2 id="titre-envies">Trouver son prochain <span class="script">coup de cœur</span></h2>
-      <p class="intro">Envie de rire, de frissonner ou de fêter Noël&nbsp;? Il y a une histoire pour chaque humeur.</p>
-    </header>
-<div id="listing-liste-envies" class="quarto-listing quarto-listing-container-custom">
-
-<div class="envies-grille list">
-
-  <a class="envie" href="romans.html?envie=rire" style="--fond:#FFE7AF">
-    <span class="eventail" aria-hidden="true"><img src="./images/couvertures/et-zut.jpg" alt="" loading="lazy" decoding="async" style="--i:0;--n:3"><img src="./images/couvertures/poupee-bimbo.jpg" alt="" loading="lazy" decoding="async" style="--i:1;--n:3"><img src="./images/couvertures/be-mine-valentine.jpg" alt="" loading="lazy" decoding="async" style="--i:2;--n:3"></span>
-    <span class="envie-bas"><span class="envie-icone"><svg class="ico" aria-hidden="true"><use href="#i-rire"></use></svg></span>
-      <span><span class="envie-nom">Envie de rire</span><span class="envie-nb">9 romans</span></span></span>
-  </a>
-
-  <a class="envie" href="romans.html?envie=frissons" style="--fond:#F9BCA7">
-    <span class="eventail" aria-hidden="true"><img src="./images/couvertures/cops-and-love-will-hunter.jpg" alt="" loading="lazy" decoding="async" style="--i:0;--n:3"><img src="./images/couvertures/black-feelings-tome-1.jpg" alt="" loading="lazy" decoding="async" style="--i:1;--n:3"><img src="./images/couvertures/AT_couverture.PNG" alt="" loading="lazy" decoding="async" style="--i:2;--n:3"></span>
-    <span class="envie-bas"><span class="envie-icone"><svg class="ico" aria-hidden="true"><use href="#i-frissons"></use></svg></span>
-      <span><span class="envie-nom">Envie de frissons</span><span class="envie-nb">7 romans</span></span></span>
-  </a>
-
-  <a class="envie" href="romans.html?envie=noel" style="--fond:#C8DDB8">
-    <span class="eventail" aria-hidden="true"><img src="./images/couvertures/fille-pere-noel.jpg" alt="" loading="lazy" decoding="async" style="--i:0;--n:3"><img src="./images/dernier-livre.jpg" alt="" loading="lazy" decoding="async" style="--i:1;--n:3"><img src="./images/couvertures/noel-coups-bas.jpg" alt="" loading="lazy" decoding="async" style="--i:2;--n:3"></span>
-    <span class="envie-bas"><span class="envie-icone"><svg class="ico" aria-hidden="true"><use href="#i-noel"></use></svg></span>
-      <span><span class="envie-nom">Envie de Noël</span><span class="envie-nb">6 romans</span></span></span>
-  </a>
-
-  <a class="envie" href="romans.html?envie=evasion" style="--fond:#FFD1B8">
-    <span class="eventail" aria-hidden="true"><img src="./images/couvertures/dans-l-eau.jpg" alt="" loading="lazy" decoding="async" style="--i:0;--n:3"><img src="./images/couvertures/sur-le-sable.jpg" alt="" loading="lazy" decoding="async" style="--i:1;--n:3"><img src="./images/couvertures/nature.jpg" alt="" loading="lazy" decoding="async" style="--i:2;--n:3"></span>
-    <span class="envie-bas"><span class="envie-icone"><svg class="ico" aria-hidden="true"><use href="#i-evasion"></use></svg></span>
-      <span><span class="envie-nom">Envie d’évasion</span><span class="envie-nb">4 romans</span></span></span>
-  </a>
-
-  <a class="envie" href="romans.html?envie=emotion" style="--fond:#FFB9BD">
-    <span class="eventail" aria-hidden="true"><img src="./images/couvertures/be-sweeter.jpg" alt="" loading="lazy" decoding="async" style="--i:0;--n:3"><img src="./images/couvertures/my-sweet-babysitter.jpg" alt="" loading="lazy" decoding="async" style="--i:1;--n:3"><img src="./images/couvertures/j-ai-juste-clique.jpg" alt="" loading="lazy" decoding="async" style="--i:2;--n:3"></span>
-    <span class="envie-bas"><span class="envie-icone"><svg class="ico" aria-hidden="true"><use href="#i-emotion"></use></svg></span>
-      <span><span class="envie-nom">Envie d’émotions</span><span class="envie-nb">8 romans</span></span></span>
-  </a>
-
-</div>
-<div class="listing-no-matching d-none">Aucun article correspondant</div>
-</div>
-  </div>
-</section>
-
-<!-- ===== La collection : tous les romans, filtrables par rubrique (automatique) ===== -->
-<section class="section" id="romans" aria-labelledby="titre-romans">
-  <div class="cadre">
-<div id="listing-liste-romans" class="quarto-listing quarto-listing-container-custom">
-
-<div class="entete-ligne">
-  <header class="entete">
-    <p class="surtitre">La collection</p>
-    <h2 id="titre-romans">Les <span data-nb-romans="">24</span>&nbsp;romans de Mo</h2>
-  </header>
-  <div class="filtres" id="filtres" role="group" aria-label="Filtrer les romans par rubrique">
-    <button class="filtre" type="button" data-rubrique="tous" aria-pressed="true">Tous<i>24</i></button>
-
-    <button class="filtre" type="button" data-rubrique="nouveaute" aria-pressed="false">Nouveauté<i>1</i></button>
-
-    <button class="filtre" type="button" data-rubrique="edition" aria-pressed="false">En maison d’édition<i>5</i></button>
-
-    <button class="filtre" type="button" data-rubrique="series" aria-pressed="false">Séries<i>8</i></button>
-
-    <button class="filtre" type="button" data-rubrique="fetes" aria-pressed="false">Fêtes<i>6</i></button>
-
-    <button class="filtre" type="button" data-rubrique="oneshots" aria-pressed="false">One-shots<i>4</i></button>
-
-  </div>
-</div>
-<div class="livres list" id="livres">
-
-  <a class="livre" href="./dernier_roman/fille_pere_noel.html" data-rubrique="nouveaute" style="--t:#c5190f" aria-label="Elle est la fille du Père Noël &amp; je suis le fils du Père Fouettard — Romance de Noël" data-index="0" data-listing-file-modified-sort="1795341241853" data-listing-reading-time-sort="34" data-listing-word-count-sort="6669">
-    <span class="livre-couv"><img src="./images/couvertures/fille-pere-noel.jpg" alt="" loading="lazy" decoding="async"><span class="livre-nouveau">Nouveau</span></span>
-    <span class="livre-titre">La fille du Père Noël</span><span class="livre-genre">Romance de Noël</span>
-  </a>
-
-  <a class="livre" href="./romans/black-feelings-1.html" data-rubrique="edition" style="--t:#e0186f" aria-label="Black Feelings — Tome 1 — Romance • Suspense" data-index="1" data-categories="Um9tYW5jZSUyMGNvbnRlbXBvcmFpbmUlMkNIYXJjJUMzJUE4bGVtZW50JTJDRHJhbWU=" data-listing-date-sort="1725148800000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="921">
-    <span class="livre-couv"><img src="./images/couvertures/black-feelings-tome-1.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">Black Feelings 1</span><span class="livre-genre">Romance • Suspense</span>
-  </a>
-
-  <a class="livre" href="./romans/black-feelings-2.html" data-rubrique="edition" style="--t:#2bb5a8" aria-label="Black Feelings — Tome 2 — Romance • Suspense" data-index="2" data-categories="Um9tYW5jZSUyMGNvbnRlbXBvcmFpbmUlMkNIYXJjJUMzJUE4bGVtZW50JTJDU2Vjb25kZSUyMGNoYW5jZQ==" data-listing-date-sort="1725926400000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="952">
-    <span class="livre-couv"><img src="./images/couvertures/black-feelings-tome-2.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">Black Feelings 2</span><span class="livre-genre">Romance • Suspense</span>
-  </a>
-
-  <a class="livre" href="./romans/be-sweeter.html" data-rubrique="edition" style="--t:#3d7be0" aria-label="Be Sweeter — New Adult • Campus" data-index="3" data-categories="Um9tYW5jZSUyMGNvbnRlbXBvcmFpbmUlMkNCb2R5JTIwcG9zaXRpdmUlMkNEJUMzJUE5cGFzc2VtZW50JTIwZGUlMjBzb2k=" data-listing-date-sort="1717200000000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1128">
-    <span class="livre-couv"><img src="./images/couvertures/be-sweeter.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">Be Sweeter</span><span class="livre-genre">New Adult • Campus</span>
-  </a>
-
-  <a class="livre" href="./romans/be-stronger.html" data-rubrique="edition" style="--t:#4f86c6" aria-label="Be Stronger — New Adult • Résilience" data-index="4" data-categories="Um9tYW5jZSUyMGNvbnRlbXBvcmFpbmUlMkNCb2R5JTIwcG9zaXRpdmUlMkNTZWNvbmRlJTIwY2hhbmNl" data-listing-date-sort="1718409600000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1091">
-    <span class="livre-couv"><img src="./images/couvertures/be-stronger.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">Be Stronger</span><span class="livre-genre">New Adult • Résilience</span>
-  </a>
-
-  <a class="livre" href="./romans/be-yourself.html" data-rubrique="edition" style="--t:#c9a45c" aria-label="Be Yourself — New Adult • Identité" data-index="5" data-categories="Um9tYW5jZSUyMGNvbnRlbXBvcmFpbmUlMkNCb2R5JTIwcG9zaXRpdmUlMkNSZWNvbnN0cnVjdGlvbg==" data-listing-date-sort="1719705600000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1091">
-    <span class="livre-couv"><img src="./images/couvertures/be-yourself.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">Be Yourself</span><span class="livre-genre">New Adult • Identité</span>
-  </a>
-
-  <a class="livre" href="./dernier_roman/at_the_beginning.html" data-rubrique="series" style="--t:#8b5ff1" aria-label="AT The Beginning — Duologie • Romance sombre" data-index="6" data-listing-file-modified-sort="1795341241853" data-listing-reading-time-sort="40" data-listing-word-count-sort="7834">
-    <span class="livre-couv"><img src="./images/couvertures/AT_couverture.PNG" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">AT — The Beginning</span><span class="livre-genre">Duologie • Romance sombre</span>
-  </a>
-
-  <a class="livre" href="./romans/cops-and-love-will-hunter.html" data-rubrique="series" style="--t:#7a6a5f" aria-label="COPS and love — Will Hunter, le bad boy — Romantic Suspense" data-index="7" data-categories="Um9tYW50aWMlMjBTdXNwZW5zZSUyQ0ZyYXRyaWUlMkNOaWdodGxpZmU=" data-listing-date-sort="1759276800000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1031">
-    <span class="livre-couv"><img src="./images/couvertures/cops-and-love-will-hunter.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">COPS · Will Hunter</span><span class="livre-genre">Romantic Suspense</span>
-  </a>
-
-  <a class="livre" href="./romans/cops-love-noah.html" data-rubrique="series" style="--t:#4a6572" aria-label="COPS and Love — Noah Hunter, le bon flic — Romantic Suspense" data-index="8" data-categories="Um9tYW50aWMlMjBTdXNwZW5zZSUyQ0ZyYXRyaWUlMkNOb3V2ZWxsZSUyMHZpZQ==" data-listing-date-sort="1741996800000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1009">
-    <span class="livre-couv"><img src="./images/couvertures/cops-noah.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">COPS · Noah Hunter</span><span class="livre-genre">Romantic Suspense</span>
-  </a>
-
-  <a class="livre" href="./romans/cops-love-lewis.html" data-rubrique="series" style="--t:#7fb6d6" aria-label="COPS and Love — Lewis Hunter, l’ange déchu — Romantic Suspense" data-index="9" data-categories="Um9tYW50aWMlMjBTdXNwZW5zZSUyQ0ZyYXRyaWUlMkNBZGRpY3Rpb25zJTJDSW50ZXJkaXQ=" data-listing-date-sort="1742428800000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="939">
-    <span class="livre-couv"><img src="./images/couvertures/cops-lewis.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">COPS · Lewis Hunter</span><span class="livre-genre">Romantic Suspense</span>
-  </a>
-
-  <a class="livre" href="./romans/sur-le-sable.html" data-rubrique="series" style="--t:#d3ac8d" aria-label="Sur le sable — Romance d'été" data-index="10" data-categories="Um9tYW5jZSUyMGNvbnRlbXBvcmFpbmUlMkMlQzMlODl0JUMzJUE5JTJDU2Vjb25kZSUyMGNoYW5jZQ==" data-listing-date-sort="1720569600000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="943">
-    <span class="livre-couv"><img src="./images/couvertures/sur-le-sable.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">Sur le sable</span><span class="livre-genre">Romance d'été</span>
-  </a>
-
-  <a class="livre" href="./romans/dans-les-fleurs.html" data-rubrique="series" style="--t:#e58fa6" aria-label="Dans les fleurs — Romance de printemps" data-index="11" data-categories="Um9tYW5jZSUyMGNvbnRlbXBvcmFpbmUlMkNQcmludGVtcHMlMkMlQzMlODltb3Rpb25z" data-listing-date-sort="1713139200000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="938">
-    <span class="livre-couv"><img src="./images/couvertures/fleurs.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">Dans les fleurs</span><span class="livre-genre">Romance de printemps</span>
-  </a>
-
-  <a class="livre" href="./romans/en-pleine-nature.html" data-rubrique="series" style="--t:#2f6b3a" aria-label="En pleine nature — Romance d'automne" data-index="12" data-categories="Um9tYW5jZSUyMGNvbnRlbXBvcmFpbmUlMkNFbm5lbWllcyUyMHRvJTIwTG92ZXJzJTJDTmF0dXJlJTJDVm95YWdl" data-listing-date-sort="1747008000000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="977">
-    <span class="livre-couv"><img src="./images/couvertures/nature.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">En pleine nature</span><span class="livre-genre">Romance d'automne</span>
-  </a>
-
-  <a class="livre" href="./romans/dans-l-eau.html" data-rubrique="series" style="--t:#0a82bd" aria-label="Dans l'eau — Romance d'été" data-index="13" data-categories="Um9tYW5jZSUyMGNvbnRlbXBvcmFpbmUlMkMlQzMlODl0JUMzJUE5JTJDJUMzJThFbGUlMjBNYXVyaWNl" data-listing-file-modified-sort="1795341242153" data-listing-reading-time-sort="5" data-listing-word-count-sort="848">
-    <span class="livre-couv"><img src="./images/couvertures/dans-l-eau.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">Dans l'eau</span><span class="livre-genre">Romance d'été</span>
-  </a>
-
-  <a class="livre" href="./dernier_roman/prends_buche.html" data-rubrique="fetes" style="--t:#b3262b" aria-label="Prends de la bûche — Romance de Noël • Enemies to Lovers" data-index="14" data-listing-file-modified-sort="1795341241853" data-listing-reading-time-sort="21" data-listing-word-count-sort="4015">
-    <span class="livre-couv"><img src="./images/dernier-livre.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">Prends de la bûche</span><span class="livre-genre">Romance de Noël • Enemies to Lovers</span>
-  </a>
-
-  <a class="livre" href="./romans/believe-in-santa-klaus.html" data-rubrique="fetes" style="--t:#b3202a" aria-label="Believe In (Santa) Klaus — Comédie de Noël" data-index="15" data-categories="Um9tYW5jZSUyMGRlJTIwTm8lQzMlQUJsJTJDRmVlbC1nb29k" data-listing-date-sort="1733011200000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="961">
-    <span class="livre-couv"><img src="./images/couvertures/believe-in-santa-klaus.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">Believe in (Santa) Klaus</span><span class="livre-genre">Comédie de Noël</span>
-  </a>
-
-  <a class="livre" href="./romans/be-mine-valentine.html" data-rubrique="fetes" style="--t:#ff8fd4" aria-label="Be mine for Valentine's ! — Romance Saint-Valentin" data-index="16" data-categories="Um9tYW5jZSUyQ1NhaW50LVZhbGVudGluJTJDTm91dmVsbGU=" data-listing-date-sort="1676246400000" data-listing-file-modified-sort="1795341242152" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="753">
-    <span class="livre-couv"><img src="./images/couvertures/be-mine-valentine.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">Be Mine For Valentine's</span><span class="livre-genre">Romance Saint-Valentin</span>
-  </a>
-
-  <a class="livre" href="./romans/poupee-bimbo.html" data-rubrique="fetes" style="--t:#e83e8c" aria-label="Homme sérieux recherche poupée Bimbo pour Noël — Comédie romantique" data-index="17" data-categories="Um9tYW5jZSUyMGRlJTIwTm8lQzMlQUJsJTJDQ29tJUMzJUE5ZGllJTIwcm9tYW50aXF1ZSUyQ0ZhbWlsbGUlMkNGZWVsLWdvb2Q=" data-listing-date-sort="1733356800000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="920">
-    <span class="livre-couv"><img src="./images/couvertures/poupee-bimbo.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">Poupée Bimbo</span><span class="livre-genre">Comédie romantique</span>
-  </a>
-
-  <a class="livre" href="./romans/noel-princesse-licorne.html" data-rubrique="fetes" style="--t:#d6453d" aria-label="À Noël, je serai une princesse licorne ! — Comédie déjantée" data-index="18" data-categories="Um9tYW5jZSUyMGRlJTIwTm8lQzMlQUJsJTJDQ29tJUMzJUE5ZGllJTIwcm9tYW50aXF1ZSUyQ0ZlZWwtZ29vZA==" data-listing-date-sort="1734652800000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="971">
-    <span class="livre-couv"><img src="./images/couvertures/princesse-licorne.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">Princesse licorne</span><span class="livre-genre">Comédie déjantée</span>
-  </a>
-
-  <a class="livre" href="./romans/noel-coups-bas.html" data-rubrique="fetes" style="--t:#c9a36b" aria-label="Noël, coups bas et Secret Santa — Enemies to Lovers" data-index="19" data-categories="Um9tYW5jZSUyMGRlJTIwTm8lQzMlQUJsJTJDRW5lbWllcyUyMHRvJTIwTG92ZXJzJTJDQnVyZWF1JTJDRmVlbC1nb29k" data-listing-date-sort="1733788800000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="925">
-    <span class="livre-couv"><img src="./images/couvertures/noel-coups-bas.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">Noël, coups bas et Secret Santa</span><span class="livre-genre">Enemies to Lovers</span>
-  </a>
-
-  <a class="livre" href="./romans/my-sweet-babysitter.html" data-rubrique="oneshots" style="--t:#6fb5c0" aria-label="My Sweet Babysitter — Romance maman solo" data-index="20" data-categories="Um9tYW5jZSUyMGNvbnRlbXBvcmFpbmUlMkNNYW1hbiUyMHNvbG8lMkNCYWJ5LXNpdHRlcg==" data-listing-date-sort="1715731200000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="876">
-    <span class="livre-couv"><img src="./images/couvertures/my-sweet-babysitter.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">My Sweet Babysitter</span><span class="livre-genre">Romance maman solo</span>
-  </a>
-
-  <a class="livre" href="./romans/jai-juste-clique.html" data-rubrique="oneshots" style="--t:#b5764a" aria-label="J’ai juste cliqué ! — Romance 2.0" data-index="21" data-categories="Um9tYW5jZSUyMGNvbnRlbXBvcmFpbmUlMkNJbnRlcm5ldCUyQ0ZhdXglMjBzZW1ibGFudHM=" data-listing-date-sort="1716595200000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="917">
-    <span class="livre-couv"><img src="./images/couvertures/j-ai-juste-clique.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">J'ai juste cliqué !</span><span class="livre-genre">Romance 2.0</span>
-  </a>
-
-  <a class="livre" href="./romans/et-zut.html" data-rubrique="oneshots" style="--t:#d6336c" aria-label="Et Zut ! — Romance gourmande" data-index="22" data-categories="Q29tJUMzJUE5ZGllJTIwcm9tYW50aXF1ZSUyQ0VuZW1pZXMlMjB0byUyMExvdmVycyUyQ0ZlZWwtZ29vZA==" data-listing-date-sort="1744416000000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="932">
-    <span class="livre-couv"><img src="./images/couvertures/et-zut.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">Et zut !</span><span class="livre-genre">Romance gourmande</span>
-  </a>
-
-  <a class="livre" href="./romans/undress-me.html" data-rubrique="oneshots" style="--t:#ff4fa3" aria-label="Undress Me — Romance sexy" data-index="23" data-categories="Um9tYW5jZSUyMGNvbnRlbXBvcmFpbmUlMkNTZXh5JTJDJUMzJTg5bW90aW9ucyUyMGZvcnRlcw==" data-listing-date-sort="1717977600000" data-listing-file-modified-sort="1795341242153" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="918">
-    <span class="livre-couv"><img src="./images/couvertures/undress-me.jpg" alt="" loading="lazy" decoding="async"></span>
-    <span class="livre-titre">Undress Me</span><span class="livre-genre">Romance sexy</span>
-  </a>
-
-</div>
-<div class="listing-no-matching d-none">Aucun article correspondant</div>
-</div>
-    <p class="glisser" aria-hidden="true"><svg class="ico"><use href="#i-fleche"></use></svg>Faites glisser pour voir tous les romans</p>
-    <p class="suite"><a class="lien-fleche" href="romans.html">Voir la page Romans <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></span></a></p>
-  </div>
-</section>
-
 <!-- ===== L'auteure ===== -->
 <section class="section bande auteure" id="auteure" aria-labelledby="titre-auteure">
   <div class="cadre auteure-grille">
@@ -703,19 +668,19 @@ window.Quarto = {
 
 <div class="actus-grille list">
 
-  <a class="actu" href="./posts/2026-11-14-fille-pere-noel-fils-pere-fouettard.html" data-index="0" data-categories="QWN0dWFsaXQlQzMlQTlzJTJDTm91dmVhdXQlQzMlQTk=" data-listing-date-sort="1794614400000" data-listing-file-modified-sort="1795341242126" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="383">
+  <a class="actu" href="./posts/2026-11-14-fille-pere-noel-fils-pere-fouettard.html" data-index="0" data-categories="QWN0dWFsaXQlQzMlQTlzJTJDTm91dmVhdXQlQzMlQTk=" data-listing-date-sort="1794614400000" data-listing-file-modified-sort="1795953947171" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="383">
     <div class="actu-img"><img src="./images/visuels/fille-pere-noel-familles.webp" alt="" loading="lazy" decoding="async"><span class="actu-date">14 novembre 2026</span></div>
     <div class="actu-corps"><p class="actu-rubrique">Nouveauté</p><h3>Elle est la fille du Père&nbsp;Noël &amp; je suis le fils du Père&nbsp;Fouettard</h3><p class="actu-resume">À Noël, quel camp choisirez-vous&nbsp;?</p>
       <span class="lien-fleche">Lire l’article <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></span></span></div>
   </a>
 
-  <a class="actu" href="./posts/2026-03-25-arte-tv.html" data-index="1" data-categories="dmllJTIwZCdhdXRldXJlJTJDaHVtb3VyJTJDY291bGlzc2Vz" data-listing-date-sort="1774396800000" data-listing-file-modified-sort="1795341242126" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1611">
+  <a class="actu" href="./posts/2026-03-25-arte-tv.html" data-index="1" data-categories="dmllJTIwZCdhdXRldXJlJTJDaHVtb3VyJTJDY291bGlzc2Vz" data-listing-date-sort="1774396800000" data-listing-file-modified-sort="1795953947171" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1611">
     <div class="actu-img"><img src="./posts/images/blog/032526/mo_devant_tv.jpg" alt="" loading="lazy" decoding="async"><span class="actu-date">25 mars 2026</span></div>
     <div class="actu-corps"><p class="actu-rubrique">vie d'auteure</p><h3>Arte et moi : une apparition (presque) involontaire</h3><p class="actu-resume">Le jour où ma sœur et moi avons failli devenir des icônes télévisuelles sur Arte.</p>
       <span class="lien-fleche">Lire l’article <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></span></span></div>
   </a>
 
-  <a class="actu" href="./posts/2026-03-20-dedicace-etranger.html" data-index="2" data-categories="QWN0dWFsaXQlQzMlQTlzJTJDU2Fsb24lMkNCZWxnaXVt" data-listing-date-sort="1773964800000" data-listing-file-modified-sort="1795341242126" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="689">
+  <a class="actu" href="./posts/2026-03-20-dedicace-etranger.html" data-index="2" data-categories="QWN0dWFsaXQlQzMlQTlzJTJDU2Fsb24lMkNCZWxnaXVt" data-listing-date-sort="1773964800000" data-listing-file-modified-sort="1795953947171" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="689">
     <div class="actu-img"><img src="./posts/images/blog/im2_converted.webp" alt="" loading="lazy" decoding="async"><span class="actu-date">20 mars 2026</span></div>
     <div class="actu-corps"><p class="actu-rubrique">Salon</p><h3>Je dédicace à l'étranger !</h3><p class="actu-resume">L'un de mes vieux rêves vient de se réaliser : rencontrer mes lecteurs belges au Salon Love Story à Mons.</p>
       <span class="lien-fleche">Lire l’article <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></span></span></div>
@@ -754,22 +719,10 @@ window.Quarto = {
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  /* Nombre de romans : compté dans la collection affichée (plus rien à mettre à jour à la main). */
-  var cartes = document.querySelectorAll('#livres .livre');
-  if (cartes.length) {
-    document.querySelectorAll('[data-nb-romans]').forEach(function (el) { el.textContent = cartes.length; });
-  }
-
-  /* Filtres de la collection, par rubrique */
-  var filtres = document.getElementById('filtres'), livres = document.getElementById('livres');
-  if (filtres && livres) {
-    filtres.addEventListener('click', function (ev) {
-      var b = ev.target.closest('.filtre');
-      if (!b) { return; }
-      filtres.querySelectorAll('.filtre').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      cartes.forEach(function (c) { c.hidden = b.dataset.rubrique !== 'tous' && c.dataset.rubrique !== b.dataset.rubrique; });
-      livres.scrollLeft = 0;
-    });
+  /* Nombre de romans : compté dans la liste des romans de la scène (plus rien à mettre à jour à la main). */
+  var nombre = document.querySelectorAll('#orbListe li').length;
+  if (nombre) {
+    document.querySelectorAll('[data-nb-romans]').forEach(function (el) { el.textContent = nombre; });
   }
 
   /* Lettre d'information : ouvre un e-mail d'inscription prêt à envoyer (fonctionnement inchangé). */
@@ -1298,6 +1251,388 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
 </footer>
 </div>
+<!-- La scène de l'accueil (la sphère des romans et le parcours du lecteur) : son script.
+     Ajouté à la fin de la page d'accueil seulement (include-after-body, dans l'en-tête de index.qmd).
+     Le balisage est dans index.qmd, le style dans styles/cocon.scss (bloc « Accueil : la scène »),
+     les romans et les envies dans les deux listes qu'écrit _includes/cocon-orbite.ejs. -->
+<script>
+(function () {
+  'use strict';
+
+  /* Petits outils */
+  var $ = function (s) { return document.querySelector(s); };
+  function h(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function ico(id) { return '<svg class="ico" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+  var fleche = '<span class="rond">' + ico('i-fleche') + '</span>';
+  function romans(n) { return n + '\u00a0roman' + (n > 1 ? 's' : ''); }   // \u00a0 : une espace insécable (« 6 romans » ne se coupe pas en fin de ligne)
+
+  /* ==========================================================================
+     La scène : la sphère des romans et le parcours du lecteur.
+     La mécanique 3D (cartes posées sur des anneaux, rotation, rapprochement) reprend la page « Orbit ».
+     Propre au site : les couvertures, les itinéraires par envie de lecture et la fiche de chaque étape.
+     ========================================================================== */
+  var orbite = $('#orbite'), scene = $('#orbScene'), monde = $('#orbMonde'), fiche = $('#orbFiche');
+  var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;   // le visiteur a demandé moins d'animations
+
+  /* ----- Les données : les romans, puis un itinéraire par envie de lecture ----- */
+  /* Les romans : une ligne de la liste par roman (écrite par _includes/cocon-orbite.ejs). */
+  var livres = Array.prototype.map.call(document.querySelectorAll('#orbListe li'), function (li) {
+    var extrait = li.querySelector('.orb-extrait'), visuel = li.querySelector('.orb-visuel');
+    return { cle: li.dataset.cle, titre: li.querySelector('.orb-page').textContent.trim(), court: li.dataset.court,
+      genre: li.dataset.genre, sujet: li.dataset.sujet, accroche: li.dataset.accroche,
+      humeurs: li.dataset.humeurs ? li.dataset.humeurs.split(' ') : [], teinte: li.dataset.teinte,
+      couv: li.querySelector('.orb-couv').src, page: li.querySelector('.orb-page').href,
+      extrait: extrait ? extrait.href : null, visuel: visuel ? visuel.src : null, nouveau: 'nouveau' in li.dataset };
+  });
+  function livreParCle(cle) { return livres.filter(function (l) { return l.cle === cle; })[0]; }
+
+  /* Les itinéraires : un par envie. D'abord les romans en vitrine, puis les autres dans l'ordre de la collection. */
+  var itineraires = Array.prototype.map.call(document.querySelectorAll('#orbEnvies li'), function (li) {
+    var tete = li.dataset.vitrine.split(' ').map(livreParCle).filter(Boolean);
+    var tous = livres.filter(function (l) { return l.humeurs.indexOf(li.dataset.envie) >= 0; });
+    return { id: li.dataset.envie, nom: li.textContent.trim(), court: li.dataset.court, fond: li.dataset.fond,
+      etapes: tete.filter(function (l) { return tous.indexOf(l) >= 0; }).concat(tous.filter(function (l) { return tete.indexOf(l) < 0; })) };
+  }).filter(function (it) { return it.etapes.length; });
+  /* La promenade libre (toucher une couverture, « Surprenez-moi ») : tous les romans, sans début ni fin. */
+  var TOUS = { id: 'tous', nom: 'Tous les romans', libre: true, etapes: livres };
+  function itineraire(id) { return itineraires.filter(function (x) { return x.id === id; })[0]; }
+
+  $('#barreEnvies').innerHTML = itineraires.map(function (it) {
+    return '<button class="envie-puce" type="button" data-envie="' + it.id + '" aria-pressed="false" style="--fond:' + it.fond + '" aria-label="' + h(it.nom + ' : ' + romans(it.etapes.length)) + '">' +
+      '<span class="envie-rond">' + ico('i-' + it.id) + '</span>' + h(it.court) + '<i>' + it.etapes.length + '</i></button>';
+  }).join('');
+
+  /* ----- La sphère -----
+     Quatre anneaux de cartes. Chaque roman figure sur deux cartes diamétralement opposées :
+     de quelque côté que l'on regarde la sphère, toute la collection est sur sa face visible. */
+  var PARTS = [7, 7, 5, 5];   // part de la collection sur chaque anneau : les deux du milieu, puis celui du haut et celui du bas
+  var cartes = [];
+  (function () {
+    var n = livres.length, tailles = PARTS.map(function (p) { return Math.floor(n * p / 24); }), debut = 0, k = 0;
+    for (var reste = n - tailles.reduce(function (a, b) { return a + b; }, 0); reste > 0; reste--, k = (k + 1) % 4) { tailles[k]++; }
+    tailles.forEach(function (taille, anneau) {
+      var bloc = livres.slice(debut, debut + taille);
+      debut += taille;
+      for (var j = 0; j < 2 * taille; j++) {
+        var livre = bloc[j % taille], el = document.createElement('div');
+        el.className = 'orb-carte';
+        el.dataset.i = cartes.length;
+        el.style.setProperty('--t', livre.teinte);
+        el.innerHTML = '<img class="recto" src="' + livre.couv + '" alt="" draggable="false" decoding="async"><span class="verso"></span>';
+        monde.appendChild(el);
+        // Les deux anneaux du milieu sont alignés (la vedette recouvre les mêmes cartes sur l'un et l'autre) ;
+        // ceux du haut et du bas sont décalés d'une demi-carte, comme des briques.
+        cartes.push({ el: el, livre: livre, anneau: anneau, lon: (j + (anneau < 2 ? 0.5 : 0)) * 180 / taille, lat: 0 });
+      }
+    });
+  })();
+
+  /* ----- La vedette -----
+     Le visuel du nouveau roman (l'auteure, ses personnages, le livre), bien plus grand qu'une couverture : il prend la place
+     de six cartes, trois de large sur les deux anneaux du milieu. Pour ne pas déformer le globe, la photo est découpée en
+     bandes verticales, chacune tangente à la sphère (voir mesurer). Hors saison, il suffit de ne pas définir de vedette. */
+  var PANS = 6, CADRAGE = (4 / 3) / (3 / 2);   // six bandes ; la vedette est au format 4 × 3, le visuel au format 3 × 2 : on en montre 89 % en largeur
+  var vedette = (function () {
+    var livre = livres.filter(function (l) { return l.nouveau && l.visuel; })[0], visuel = livre && livre.visuel;
+    if (!livre || !visuel) { return null; }
+    var el = document.createElement('div'), html = '';
+    el.className = 'orb-vedette';
+    el.style.setProperty('--t', livre.teinte);
+    for (var k = 0; k < PANS; k++) {
+      // Chaque bande montre sa tranche de la photo : même image, agrandie à la largeur de toutes les bandes, décalée d'une bande à chaque fois.
+      var x = (PANS * (1 - CADRAGE) / (2 * CADRAGE) + k) / (PANS / CADRAGE - 1) * 100;
+      html += '<span class="vedette-pan' + (k === 0 ? ' premier' : k === PANS - 1 ? ' dernier' : '') + '" style="--i:' + k + ';--n:' + PANS + '">' +
+        '<span class="recto" style="background-image:url(\'' + visuel + '\');background-size:' + (PANS * 100 / CADRAGE).toFixed(2) + '% 100%;background-position:' + x.toFixed(3) + '% 0">' +
+        // l'étiquette et la flèche : une copie par bande, dont seule la tranche de cette bande se voit (voir le style)
+        '<span class="vedette-habillage"><span class="vedette-mot">Nouveau roman</span><span class="vedette-rond">' + ico('i-fleche') + '</span></span></span>' +
+        '<span class="verso"></span></span>';
+    }
+    el.innerHTML = html;
+    monde.appendChild(el);
+    // Elle se pose sur la première carte de son roman ; les cartes qu'elle recouvre sont retirées (leur roman garde sa carte d'en face).
+    var ancre = cartes.filter(function (c) { return c.livre === livre && c.anneau < 2; })[0] || cartes[0];
+    cartes.forEach(function (c) {
+      if (c.anneau > 1) { return; }
+      var pas = 360 / cartes.filter(function (x) { return x.anneau === c.anneau; }).length;
+      c.cachee = Math.abs(ecart(c.lon, ancre.lon)) < pas * 1.5 - 0.1;
+      c.el.hidden = c.cachee;
+    });
+    return { el: el, livre: livre, lon: ancre.lon, envie: livre.humeurs[0] };   // la toucher lance le parcours de sa première envie, par ce roman
+  })();
+
+  /* ----- Mesures -----
+     Les cartes sont dessinées à la taille de la couverture mise en avant, puis toute la sphère est reculée :
+     au repos elle paraît petite, et quand elle s'approche la couverture reste nette
+     (une petite image agrandie par la perspective serait floue). */
+  var geo = { R: 0, P: 0, repos: {}, avant: {}, fin: {} };   // trois positions de la sphère : au repos, une couverture en avant, en fin de parcours
+  function mesurer() {
+    /* La scène remplit ce qui reste du premier écran sous le menu (--menu, dans la feuille de style). Quarto décale lui-même
+       la page sous son menu, après coup, et ajoute une marge sur grand écran : on mesure donc la distance de la scène au haut de la page. */
+    orbite.style.setProperty('--menu', Math.round(orbite.getBoundingClientRect().top + window.scrollY) + 'px');
+    var W = scene.clientWidth, H = scene.clientHeight, large = W >= 1024;
+    var cadre = scene.getBoundingClientRect(), rt = $('#orbTexte').getBoundingClientRect(), rb = $('#orbBarre').getBoundingClientRect(), rf = fiche.getBoundingClientRect();
+    var bas = rb.top - cadre.top - 10;                                               // au repos, tout se place au-dessus de la question
+    var basP = $('.barre-ligne').getBoundingClientRect().top - cadre.top - 12;       // pendant un parcours la question s'efface : la place va jusqu'aux envies
+
+    // Au repos : la place libre pour la sphère (à droite du titre sur grand écran, sous le titre sinon).
+    var gauche = large ? rt.right - cadre.left + 24 : 12, droite = W - (large ? Math.max(32, (W - 1200) / 2 - 20) : 12);
+    var haut = large ? 8 : rt.bottom - cadre.top + 8;
+    var r = Math.max(80, Math.min((droite - gauche) / 2, (bas - haut) / 2) * 0.9);   // rayon à l'écran (les cartes dépassent un peu de la sphère)
+
+    // La carte : sa largeur rapportée au rayon, d'après l'anneau où les cartes sont le plus serrées.
+    var n1 = 0, n2 = 0;
+    cartes.forEach(function (c) { if (c.anneau === 0) { n1++; } else if (c.anneau === 2) { n2++; } });
+    var tour = 2 * Math.PI, wr = Math.min(0.36, 0.8 * Math.min(tour * Math.cos(16 * Math.PI / 180) / (n1 || 1), tour * Math.cos(47 * Math.PI / 180) / (n2 || 1)));
+    var demi = Math.atan(wr * 1.5 / 2) * 180 / Math.PI;   // demi-hauteur d'une carte, vue du centre de la sphère (en degrés)
+    var lat1 = demi + 1.6, lat2 = lat1 + 2 * demi + 2.4;   // latitude des anneaux : ils se touchent presque
+
+    // En avant : la couverture de l'étape. Grand écran : à gauche de la fiche. Sinon : au-dessus du volet.
+    var lf, ax, ay, rFin;
+    if (large) {
+      var libreG = Math.max(40, (W - 1200) / 2), libreD = rf.left - cadre.left - 30;
+      lf = Math.min(340, basP * 0.84 * 2 / 3, (libreD - libreG) * 0.7);
+      ax = (libreG + libreD) / 2; ay = basP / 2 + 5;
+      rFin = Math.min(r, (libreD - libreG) / 2 * 0.86);
+      orbite.style.setProperty('--sous-fiche', Math.round(H - basP) + 'px');
+    } else {
+      lf = Math.min(Math.min(H * 0.36, W >= 641 ? 420 : 300) * 2 / 3, W * 0.56);
+      ax = W / 2; ay = 10 + lf * 0.75;
+      rFin = Math.min(r, (lf * 1.5 + 10) / 2 * 0.84);
+      // Le volet prend ce qui reste sous la couverture ; sur un écran très court, il peut en recouvrir le bas (un tiers au plus).
+      orbite.style.setProperty('--volet', Math.round(Math.max(H - (10 + lf * 1.5) - 24, Math.min(400, H - (10 + lf) - 24))) + 'px');
+    }
+    var CW = Math.round(lf), CH = Math.round(lf * 1.5), K = CW / (wr * r);
+    geo.R = r * K;
+    geo.P = Math.max(900, Math.min(W, H) * 2.2);
+    geo.repos = { x: (gauche + droite) / 2, y: (haut + bas) / 2, zoom: geo.P - K * geo.P };
+    geo.avant = { x: ax, y: ay, zoom: -geo.R };
+    // En fin de parcours, la sphère entière se range à la place de la couverture. Elle est loin derrière l'écran :
+    // la perspective ramène vers le point de fuite tout ce qui est loin, d'où la correction (le facteur « recul »).
+    var zFin = geo.P - geo.P * geo.R / rFin, recul = (geo.P - zFin) / geo.P;
+    geo.fin = { x: geo.repos.x + (ax - geo.repos.x) * recul, y: geo.repos.y + (ay - geo.repos.y) * recul, zoom: zFin };
+    [['--cw', CW], ['--ch', CH], ['--persp', geo.P], ['--ox', geo.repos.x], ['--oy', geo.repos.y], ['--rayon', r]].forEach(function (v) {
+      orbite.style.setProperty(v[0], Math.round(v[1]) + 'px');
+    });
+    cartes.forEach(function (c) {
+      c.lat = (c.anneau < 2 ? lat1 : lat2) * (c.anneau % 2 ? -1 : 1);
+      c.el.style.transform = 'rotateY(' + c.lon.toFixed(3) + 'deg) rotateX(' + c.lat.toFixed(3) + 'deg) translateZ(' + geo.R.toFixed(1) + 'px)';
+    });
+    if (vedette) {
+      // Demi-largeur de la vedette, en degrés : un peu moins que les trois cartes qu'elle remplace.
+      var demi = 1.5 * 360 / (n1 || 1) - 6.5, angle = 2 * demi / PANS;
+      var pw = 2 * geo.R * Math.tan(angle / 2 * Math.PI / 180);          // largeur d'une bande : deux bandes voisines se touchent exactement
+      var vh = PANS * pw * 0.75;                                          // hauteur de la photo (format 4 × 3)
+      orbite.style.setProperty('--pwn', pw.toFixed(2) + 'px');            // largeur exacte d'une bande (sert à décaler l'étiquette et la flèche)
+      orbite.style.setProperty('--pw', (pw + 1.5).toFixed(1) + 'px');     // la bande elle-même déborde de 1,5 px : pas de filet clair entre deux bandes
+      orbite.style.setProperty('--vh', Math.round(vh) + 'px');
+      orbite.style.setProperty('--k', K.toFixed(3));
+      vedette.el.style.transform = 'rotateY(' + vedette.lon.toFixed(3) + 'deg)';
+      Array.prototype.forEach.call(vedette.el.querySelectorAll('.vedette-pan'), function (pan, i) {
+        pan.style.transform = 'rotateY(' + ((i - (PANS - 1) / 2) * angle).toFixed(3) + 'deg) translateZ(' + geo.R.toFixed(1) + 'px)';
+      });
+    }
+  }
+
+  /* ----- Mouvement ----- */
+  var pose = { rx: -14, ry: -40, zoom: 0, x: 0, y: 0 }, cible = { rx: -10, ry: 0, zoom: 0, x: 0, y: 0 };   // où est la sphère, où elle va
+  var elan = { x: 0, y: 0 }, souris = { x: 0, y: 0, dx: 0, dy: 0 };
+  var etat = { iti: null, i: 0, fin: false };   // itinéraire en cours, numéro de l'étape, parcours terminé
+  var TOUR = calme ? 0 : 0.05;   // au repos, la sphère tourne lentement (degrés par image)
+  var dernier = performance.now(), visible = true, demande = false;
+
+  function enAvant() { return !!etat.iti && !etat.fin; }
+  function adoucir(k, f) { return calme ? 1 : 1 - Math.pow(1 - k, f); }   // même allure quel que soit le rythme d'affichage de l'écran
+  function ecart(a, b) { return ((a - b) % 360 + 540) % 360 - 180; }       // plus court chemin de l'angle b à l'angle a
+  function viser(p) { cible.zoom = p.zoom; cible.x = p.x; cible.y = p.y; }
+  function auRepos() { cible.rx = -10; viser(etat.fin ? geo.fin : geo.repos); }
+
+  function image(t) {
+    demande = false;
+    var f = Math.min(4, (t - dernier) / 16.67), avant = enAvant();
+    dernier = t;
+    if (!avant) {
+      // Au repos, la sphère s'attarde quand la vedette est de face (trois fois plus lente) et se rattrape quand elle est derrière.
+      var allure = vedette ? 0.3 + 0.7 * (1 - Math.cos(ecart(cible.ry, -vedette.lon) * Math.PI / 180)) : 1;
+      cible.ry += (TOUR * allure + elan.y) * f; cible.rx += elan.x * f;
+      elan.y *= Math.pow(0.94, f); elan.x *= Math.pow(0.9, f);
+      cible.rx = Math.max(-34, Math.min(34, cible.rx));
+    }
+    souris.dx += (souris.x - souris.dx) * adoucir(0.06, f); souris.dy += (souris.y - souris.dy) * adoucir(0.06, f);
+    var k = adoucir(avant ? 0.075 : 0.085, f), kz = adoucir(avant ? 0.07 : 0.06, f), penche = avant ? 3 : 6;
+    pose.rx += (cible.rx - pose.rx) * k; pose.ry += (cible.ry - pose.ry) * k;
+    pose.zoom += (cible.zoom - pose.zoom) * kz; pose.x += (cible.x - pose.x) * kz; pose.y += (cible.y - pose.y) * kz;
+    monde.style.transform = 'translate3d(' + pose.x.toFixed(1) + 'px,' + pose.y.toFixed(1) + 'px,' + pose.zoom.toFixed(1) + 'px) ' +
+      'rotateX(' + (pose.rx - souris.dy * penche).toFixed(2) + 'deg) rotateY(' + (pose.ry + souris.dx * penche * 1.3).toFixed(2) + 'deg)';
+    boucle();
+  }
+  function boucle() { if (visible && !demande) { demande = true; requestAnimationFrame(image); } }
+  /* Hors de l'écran (le visiteur a fait défiler la page), la sphère s'arrête : rien ne tourne pour rien. */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; dernier = performance.now(); boucle(); }).observe(orbite);
+  }
+
+  /* ----- Le parcours ----- */
+  function carteProche(livre) {   // des deux cartes d'un roman, celle qui demande le moins de rotation
+    var mieux = null, dm = Infinity;
+    cartes.forEach(function (c) {
+      var d = c.livre === livre && !c.cachee ? Math.abs(ecart(-c.lon, pose.ry)) : Infinity;
+      if (d < dm) { dm = d; mieux = c; }
+    });
+    return mieux;
+  }
+
+  function aller(it, i) {
+    var n = it.etapes.length;
+    if (it.libre) { i = (i % n + n) % n; }   // promenade libre : après le dernier roman, on revient au premier
+    i = Math.max(0, Math.min(i, n));          // i === n : la fin du parcours
+    etat.iti = it; etat.i = i; etat.fin = i === n;
+    var livre = etat.fin ? null : it.etapes[i], devant = livre ? carteProche(livre) : null;
+    cartes.forEach(function (c) {
+      var membre = it.libre || it.etapes.indexOf(c.livre) >= 0;
+      c.el.classList.toggle('hors', !membre);
+      c.el.classList.toggle('attend', membre && !!devant && c !== devant);
+    });
+    elan.x = elan.y = 0;
+    if (devant) { cible.ry = pose.ry + ecart(-devant.lon, pose.ry); cible.rx = -devant.lat; viser(geo.avant); } else { auRepos(); }
+    orbite.dataset.etat = etat.fin ? 'fin' : 'parcours';
+    document.querySelectorAll('#barreEnvies .envie-puce').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.envie === it.id); });
+    ecrireFiche(it, i, livre);
+  }
+  function quitter() {
+    etat.iti = null; etat.fin = false;
+    cartes.forEach(function (c) { c.el.classList.remove('hors', 'attend'); });
+    document.querySelectorAll('#barreEnvies .envie-puce').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    orbite.dataset.etat = 'repos';
+    auRepos();
+  }
+  function suivant() { if (enAvant()) { aller(etat.iti, etat.i + 1); } }
+  function precedent() { if (etat.iti && (etat.i > 0 || etat.iti.libre)) { aller(etat.iti, etat.i - 1); } }
+
+  function ecrireFiche(it, i, livre) {
+    var n = it.etapes.length, texte, actions;
+    fiche.classList.toggle('libre', !!it.libre);
+    $('#ficheParcours').innerHTML = (it.libre ? '' : '<span class="envie-rond" style="--fond:' + it.fond + '">' + ico('i-' + it.id) + '</span>') + h(it.nom);
+    $('#ficheProgres').innerHTML = it.libre ? '' : it.etapes.map(function (_, k) {
+      return '<li class="' + (etat.fin || k < i ? 'vu' : k === i ? 'ici' : '') + '"></li>';
+    }).join('');
+    $('#ficheEtape').textContent = etat.fin ? 'Parcours terminé' : (it.libre ? '' : 'Étape ') + (i + 1) + ' sur ' + n;
+    if (livre) {
+      var miens = itineraires.filter(function (x) { return x.etapes.indexOf(livre) >= 0; });
+      texte = (livre.nouveau ? '<p class="etiquettes"><span class="etiquette etiquette-beurre">Nouveau</span></p>' : '') +
+        '<h2 id="ficheTitre">' + h(livre.titre) + '</h2>' +
+        '<p class="fiche-genre">' + h(livre.genre) + '</p>' +
+        (livre.sujet ? '<p class="fiche-sujet">' + ico('i-coeur') + '<span>Sujet de société : ' + h(livre.sujet.toLowerCase()) + '</span></p>' : '') +
+        '<p class="fiche-accroche">' + h(livre.accroche) + '</p>';
+      actions = '<div class="fiche-boutons"><a class="bouton bouton-cacao" href="' + h(livre.page) + '">Découvrir le roman ' + fleche + '</a>' +
+        (livre.extrait ? '<a class="fiche-extrait" href="' + h(livre.extrait) + '">' + ico('i-plume') + 'Lire un extrait</a>' : '') + '</div>' +
+        /* Promenade libre : on propose de continuer par un parcours auquel ce roman appartient. */
+        (it.libre && miens.length ? '<p class="fiche-suite"><span>Suivre un parcours :</span>' + miens.map(function (x) {
+          return '<button class="envie-puce" type="button" data-envie="' + x.id + '" data-depuis="' + livre.cle + '" style="--fond:' + x.fond + '">' +
+            '<span class="envie-rond">' + ico('i-' + x.id) + '</span>' + h(x.nom) + '</button>';
+        }).join('') + '</p>' : '');
+    } else {
+      /* Dernière étape de tout parcours : la lettre d'information. */
+      texte = '<h2 id="ficheTitre">Vous avez fait le tour</h2>' +
+        '<p class="fiche-accroche">' + h('Vous avez vu les ' + romans(n) + ' de ce parcours. Soyez les premiers informés des nouvelles sorties et du contenu exclusif.') + '</p>';
+      actions = '<div class="fiche-boutons"><a class="bouton bouton-cacao" href="#lettre">' + ico('i-coeur') + 'Rejoindre le Cercle des Intimes</a></div>' +
+        '<button class="fiche-autre" type="button" data-autre>Choisir une autre envie</button>';
+    }
+    $('#ficheCorps').innerHTML = texte;
+    $('#ficheCorps').scrollTop = 0;
+    $('#ficheActions').innerHTML = actions;
+    $('#fichePrec').disabled = !it.libre && i === 0;
+    $('#ficheSuiv').hidden = etat.fin;
+  }
+
+  /* ----- Commandes : les envies, la fiche, le clavier ----- */
+  $('#barreEnvies').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.envie-puce'), it = b && itineraire(b.dataset.envie);
+    if (!it) { return; }
+    if (etat.iti === it) { quitter(); } else { aller(it, 0); }   // toucher l'envie en cours la referme
+  });
+  $('#barreSurprise').addEventListener('click', function () {
+    var n = livres.length, k = Math.floor(Math.random() * n);
+    if (etat.iti === TOUS && k === etat.i) { k = (k + 1) % n; }   // jamais deux fois de suite le même roman
+    aller(TOUS, k);
+  });
+  $('#ficheFermer').addEventListener('click', quitter);
+  $('#fichePrec').addEventListener('click', precedent);
+  $('#ficheSuiv').addEventListener('click', suivant);
+  $('#ficheActions').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.envie-puce'), it = b && itineraire(b.dataset.envie);
+    if (it) { aller(it, Math.max(0, it.etapes.indexOf(livreParCle(b.dataset.depuis)))); }   // le parcours commence par le roman affiché
+    if (ev.target.closest('[data-autre]')) { quitter(); }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (!etat.iti || /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) { return; }
+    if (ev.key === 'Escape') { quitter(); } else if (ev.key === 'ArrowRight') { suivant(); } else if (ev.key === 'ArrowLeft') { precedent(); }
+  });
+
+  /* ----- Commandes : la sphère elle-même -----
+     Au repos : faire glisser pour la tourner, toucher une couverture pour ouvrir sa fiche.
+     Pendant un parcours : glisser vers la gauche ou la droite passe à l'étape suivante ou précédente. */
+  var appui = null, bouge = 0, px = 0, py = 0, x0 = 0;
+  function toucher(x, y) {
+    var el = document.elementsFromPoint(x, y).filter(function (n) { return n.closest && n.closest('.orb-carte, .orb-vedette'); })[0];
+    if (!el) { return; }
+    if (el.closest('.orb-vedette')) {   // la vedette : son roman, première étape de son parcours
+      var it = itineraire(vedette.envie) || TOUS;
+      aller(it, Math.max(0, it.etapes.indexOf(vedette.livre)));
+      return;
+    }
+    var livre = cartes[+el.closest('.orb-carte').dataset.i].livre, k = etat.iti ? etat.iti.etapes.indexOf(livre) : -1;
+    if (k >= 0) { aller(etat.iti, k); } else { aller(TOUS, livres.indexOf(livre)); }
+  }
+  scene.addEventListener('pointerdown', function (ev) {
+    if (ev.button) { return; }
+    appui = ev.pointerId; bouge = 0; px = x0 = ev.clientX; py = ev.clientY;
+    try { scene.setPointerCapture(ev.pointerId); } catch (e) { /* sans gravité : le geste fonctionne quand même */ }
+  });
+  scene.addEventListener('pointermove', function (ev) {
+    if (ev.pointerType === 'mouse') {   // la sphère penche légèrement vers le pointeur
+      var c = scene.getBoundingClientRect();
+      souris.x = (ev.clientX - c.left) / c.width - 0.5; souris.y = (ev.clientY - c.top) / c.height - 0.5;
+    }
+    if (appui !== ev.pointerId) { return; }
+    var dx = ev.clientX - px, dy = ev.clientY - py;
+    px = ev.clientX; py = ev.clientY; bouge += Math.abs(dx) + Math.abs(dy);
+    if (bouge > 6 && !enAvant()) {
+      scene.classList.add('glisse');
+      cible.ry += dx * 0.25; elan.y = dx * 0.04;
+      if (ev.pointerType === 'mouse') { cible.rx -= dy * 0.2; elan.x = -dy * 0.02; }   // au doigt, le geste vertical fait défiler la page
+    }
+  });
+  function lacher(ev) {
+    if (appui !== ev.pointerId) { return; }
+    appui = null; scene.classList.remove('glisse');
+    if (ev.type !== 'pointerup') { return; }
+    if (bouge <= 6) { toucher(ev.clientX, ev.clientY); }
+    else if (enAvant() && Math.abs(ev.clientX - x0) > 44) { if (ev.clientX < x0) { suivant(); } else { precedent(); } }
+  }
+  scene.addEventListener('pointerup', lacher);
+  scene.addEventListener('pointercancel', lacher);
+  scene.addEventListener('pointerleave', function () { souris.x = souris.y = 0; });
+
+  /* ----- Mise en place ----- */
+  function ajuster() {   // après un changement de taille de fenêtre, ou quand les polices sont arrivées (le titre change de hauteur)
+    mesurer();
+    if (enAvant()) { viser(geo.avant); } else { auRepos(); }
+    pose.x = cible.x; pose.y = cible.y;
+  }
+  window.addEventListener('resize', ajuster);
+  window.addEventListener('load', ajuster);
+  /* Quarto règle le décalage de la page sous le menu après coup, et de nouveau quand le menu change de hauteur :
+     la page change alors de taille. (Au prochain affichage, et non sur-le-champ : la scène change elle-même de hauteur.) */
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(function () { requestAnimationFrame(ajuster); }).observe(document.body, { box: 'border-box' });
+  }
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(ajuster); }
+  mesurer(); auRepos();
+  if (vedette) { cible.ry = -vedette.lon - 14; pose.ry = calme ? cible.ry : cible.ry - 32; }   // à l'ouverture, la vedette se présente de face
+  pose.x = cible.x; pose.y = cible.y; pose.zoom = calme ? cible.zoom : cible.zoom * 1.8;   // et la sphère arrive de loin
+  boucle();
+})();
+</script>
 
 
 
