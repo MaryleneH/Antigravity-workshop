@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5905eedd6d7431ca0082452c44abfb60.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4cfb39e9746c87ec02e735274542aa20.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1130,6 +1130,9 @@ window.addEventListener('hashchange', versLaLettre);
      ========================================================================== */
   var orbite = $('#orbite'), scene = $('#orbScene'), monde = $('#orbMonde'), fiche = $('#orbFiche');
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;   // le visiteur a demandé moins d'animations
+  /* Téléphone tenu à l'horizontale (écran large et bas) : la scène prend la disposition du grand écran.
+     Même requête que dans la feuille de style (styles/cocon.scss, « Téléphone tenu à l'horizontale ») : les deux doivent rester identiques. */
+  var PAYSAGE = window.matchMedia('(max-width:1023px) and (max-height:540px) and (orientation:landscape)');
 
   /* ----- Les données : les romans, puis un itinéraire par envie de lecture ----- */
   /* Les romans : une ligne de la liste par roman (écrite par _includes/cocon-orbite.ejs). */
@@ -1252,12 +1255,15 @@ window.addEventListener('hashchange', versLaLettre);
     /* La scène remplit ce qui reste du premier écran sous le menu (--menu, dans la feuille de style). Quarto décale lui-même
        la page sous son menu, après coup, et ajoute une marge sur grand écran : on mesure donc la distance de la scène au haut de la page. */
     orbite.style.setProperty('--menu', Math.round(orbite.getBoundingClientRect().top + window.scrollY) + 'px');
-    var W = scene.clientWidth, H = scene.clientHeight, large = W >= 1024;
+    var W = scene.clientWidth, H = scene.clientHeight;
+    var paysage = W < 1024 && PAYSAGE.matches, large = W >= 1024 || paysage;
     var cadre = scene.getBoundingClientRect(), rt = $('#orbTexte').getBoundingClientRect(), rb = $('#orbBarre').getBoundingClientRect(), rf = fiche.getBoundingClientRect();
-    var bas = rb.top - cadre.top - 10;                                               // au repos, tout se place au-dessus de la question
-    var basP = $('.barre-ligne').getBoundingClientRect().top - cadre.top - 12;       // pendant un parcours la question s'efface : la place va jusqu'aux envies
+    // Au repos, tout se place au-dessus de la question ; pendant un parcours, la question s'efface : la place va jusqu'aux envies.
+    // En paysage, les envies sont à gauche, sous le titre (et s'effacent pendant un parcours) : la sphère et la fiche vont jusqu'en bas.
+    var bas = paysage ? H - 10 : rb.top - cadre.top - 10;
+    var basP = paysage ? H - 10 : $('.barre-ligne').getBoundingClientRect().top - cadre.top - 12;
 
-    // Au repos : la place libre pour la sphère (à droite du titre sur grand écran, sous le titre sinon).
+    // Au repos : la place libre pour la sphère (à droite du titre sur grand écran et en paysage, sous le titre sinon).
     var gauche = large ? rt.right - cadre.left + 24 : 12, droite = W - (large ? Math.max(32, (W - 1200) / 2 - 20) : 12);
     var haut = large ? 8 : rt.bottom - cadre.top + 8;
     var r = Math.max(80, Math.min((droite - gauche) / 2, (bas - haut) / 2) * 0.9);   // rayon à l'écran (les cartes dépassent un peu de la sphère)
