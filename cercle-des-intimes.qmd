@@ -1,0 +1,60 @@
+---
+title: "Le Cercle des Intimes"
+description: "La lettre d'information de Mo Gadarr : soyez les premiers informés des nouvelles sorties et du contenu exclusif."
+# Page « Le Cercle des Intimes » : la lettre d'information (style : styles/cocon.scss, bloc « Lettre d'information »).
+# Elle était en bas de l'accueil. Le bouton du menu, le pied de page et la fin des parcours de l'accueil y mènent ;
+# les anciens liens vers le bas de l'accueil (index.html#lettre, #newsletter) aussi, grâce à un petit script de l'accueil.
+page-layout: custom
+toc: false
+body-classes: page-lettre
+format:
+  html:
+    anchor-sections: false
+---
+
+```{=html}
+<div class="co">
+<section class="lettre" id="lettre" aria-labelledby="titre-lettre">
+  <div class="enveloppe">
+    <span class="enveloppe-dos" aria-hidden="true"></span>
+    <div class="mot">
+      <span class="timbre" aria-hidden="true"><img src="images/cocon/logo-mo-192.webp" alt="" width="66" height="66"></span>
+      <svg class="obliteration" viewBox="0 0 84 44" aria-hidden="true"><path d="M2 8c7-6 13-6 20 0s13 6 20 0 13-6 20 0 13 6 20 0M2 22c7-6 13-6 20 0s13 6 20 0 13-6 20 0 13 6 20 0M2 36c7-6 13-6 20 0s13 6 20 0 13-6 20 0 13 6 20 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <p class="surtitre">La lettre d’information</p>
+      <h1 id="titre-lettre">Rejoignez le Cercle des Intimes</h1>
+      <p class="texte">Soyez les premiers informés des nouvelles sorties et du contenu exclusif.</p>
+      <form class="formulaire" id="newsletterForm" novalidate>
+        <label class="visually-hidden" for="newsletterEmail">Votre adresse e-mail</label>
+        <input id="newsletterEmail" type="email" name="courriel" placeholder="Votre adresse e-mail" autocomplete="email" required>
+        <button class="bouton bouton-cacao" type="submit"><span>S’abonner</span></button>
+      </form>
+      <p class="mention" id="newsletterMention" aria-live="polite">Désinscription possible à tout moment.</p>
+    </div>
+    <span class="enveloppe-poche" aria-hidden="true"></span>
+    <span class="sceau" aria-hidden="true"><svg class="ico"><use href="#i-coeur"/></svg></span>
+  </div>
+</section>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  /* Lettre d'information : ouvre un e-mail d'inscription prêt à envoyer (fonctionnement inchangé). */
+  var formulaire = document.getElementById('newsletterForm'), champ = document.getElementById('newsletterEmail'), mention = document.getElementById('newsletterMention');
+  if (formulaire && champ) {
+    formulaire.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = champ.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (mention) { mention.textContent = 'Veuillez saisir une adresse e-mail valide.'; mention.classList.add('erreur'); }
+        champ.focus();
+        return;
+      }
+      if (mention) { mention.textContent = 'Votre messagerie s’ouvre : il ne reste qu’à envoyer le message.'; mention.classList.remove('erreur'); }
+      var sujet = encodeURIComponent('Inscription Newsletter');
+      var corps = encodeURIComponent('Bonjour Mo,\n\nJe souhaite m\'inscrire à la newsletter.\n\nMon email : ' + email + '\n\nMerci !');
+      window.location.href = 'mailto:mogadarr@gmail.com?cc=' + encodeURIComponent(email) + '&subject=' + sujet + '&body=' + corps;
+    });
+  }
+});
+</script>
+```

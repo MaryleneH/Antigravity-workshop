@@ -42,7 +42,7 @@ website:
     right:
       - icon: heart-fill
         text: "Le Cercle des Intimes"
-        href: index.qmd#lettre
+        href: cercle-des-intimes.qmd
 
 lang: fr
 
