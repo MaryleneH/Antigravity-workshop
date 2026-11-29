@@ -63,6 +63,14 @@
     } catch (e) { /* mémoire refusée : pas de barre de parcours */ }
   }
   function oublier() { try { sessionStorage.removeItem(MEMOIRE); } catch (e) { /* idem */ } }
+  function souvenir() { try { return JSON.parse(sessionStorage.getItem(MEMOIRE) || 'null'); } catch (e) { return null; } }
+  /* L'adresse de la page suit le parcours en cours (…/#envie-noel) : elle se partage telle quelle, et un rechargement
+     reprend ce parcours. Hors parcours, l'adresse redevient celle de l'accueil. (replaceState : rien n'est ajouté à l'historique.) */
+  function adresse(it) {
+    var voulue = it && !it.libre ? '#envie-' + it.id : '';
+    if (location.hash === voulue || (!voulue && !/^#envie-/.test(location.hash))) { return; }
+    try { history.replaceState(history.state, '', location.pathname + location.search + voulue); } catch (e) { /* sans gravité */ }
+  }
   /* La page du Cercle des Intimes, où mène la fin de tout parcours : son adresse est celle du lien du menu. */
   var lienLettre = document.querySelector('a[href$="cercle-des-intimes.html"]');
   var LETTRE = lienLettre ? lienLettre.href : chemin('cercle-des-intimes.html');
@@ -252,6 +260,7 @@
     i = Math.max(0, Math.min(i, n));          // i === n : la fin du parcours
     etat.iti = it; etat.i = i; etat.fin = i === n;
     if (it.libre) { oublier(); } else { memoriser(it, i); }   // la promenade libre n'a pas de suite : pas de barre de parcours
+    adresse(it);
     var livre = etat.fin ? null : it.etapes[i], devant = livre ? carteProche(livre) : null;
     cartes.forEach(function (c) {
       var membre = it.libre || it.etapes.indexOf(c.livre) >= 0;
@@ -267,6 +276,7 @@
   function quitter() {
     etat.iti = null; etat.fin = false;
     oublier();   // parcours abandonné : la barre ne doit pas réapparaître plus tard sur les pages de ses romans
+    adresse(null);
     cartes.forEach(function (c) { c.el.classList.remove('hors', 'attend'); });
     document.querySelectorAll('#barreEnvies .envie-puce').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     orbite.dataset.etat = 'repos';
@@ -398,5 +408,17 @@
   if (vedette) { cible.ry = -vedette.lon - 14; pose.ry = calme ? cible.ry : cible.ry - 32; }   // à l'ouverture, la vedette se présente de face
   pose.x = cible.x; pose.y = cible.y; pose.zoom = calme ? cible.zoom : cible.zoom * 1.8;   // et la sphère arrive de loin
   boucle();
+
+  /* ----- Arriver sur un parcours : une adresse comme mogadarr.fr/#envie-noel ouvre ce parcours -----
+     La barre de parcours des pages de romans y ramène, et ces adresses se partagent. Même parcours qu'en mémoire : on reprend
+     à son étape ; sinon, on commence au premier roman. Une envie inconnue est ignorée. */
+  function depuisAdresse() {
+    var m = /^#envie-([\w-]+)$/.exec(location.hash), it = m && itineraire(m[1]);
+    if (!it || etat.iti === it) { return; }
+    var mem = souvenir(), i = mem && mem.id === it.id ? Math.max(0, Math.min(Number(mem.i) || 0, it.etapes.length)) : 0;
+    aller(it, i);
+  }
+  depuisAdresse();
+  window.addEventListener('hashchange', depuisAdresse);
 })();
 </script>
