@@ -23,6 +23,12 @@ humeurs: [noel, rire]
 teinte: "#c5190f"
 titre-court: "La fille du Père Noël"
 genre: "Romance de Noël"
+# La phrase affichée dans la fiche de l'accueil (sans ce champ, la fiche affiche description).
+# \u00A0 : une espace insécable, pour que le point d'interrogation ne passe jamais seul à la ligne.
+accroche: "Wendy, la fille du Père Noël, rencontre Dante, le fils du Père Fouettard. Et vous, à Noël, quel camp choisirez-vous\u00A0?"
+# La photo de la vedette, sur la sphère de l'accueil. La vedette est le roman de la rubrique nouveaute qui a un visuel :
+# retirer cette ligne suffit à l'enlever (après les fêtes, par exemple) ; la sphère montre alors toutes ses cartes.
+visuel: ../images/visuels/fille-pere-noel-familles.webp
 ---
 
 ```{=html}
