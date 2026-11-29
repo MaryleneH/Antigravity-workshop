@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f2988e5e9795a0f10519bcfd46af13ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-eb3e6a801abaab4b93f338c2a615bb5d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -92,50 +92,6 @@ ul.task-list li input[type="checkbox"] {
 
     window['quarto-listings'] = window['quarto-listings'] || {};
     window['quarto-listings']['listing-liste-orbite'] = new List('listing-liste-orbite', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-  
-
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-tuile-journal .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-project','listing-website','listing-lang','listing-format','listing-engines','listing-language','listing-title-block-banner','listing-page-layout','listing-toc','listing-body-classes','listing-comments','listing-title','listing-date','listing-categories','listing-description','listing-image','listing-featured','listing-path','listing-outputHref','listing-date-modified','listing-author','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-tags','listing-title-block','listing-open-graph','listing-twitter-card',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
-      
-      searchColumns: ["listing-project","listing-website","listing-lang","listing-format","listing-engines","listing-language","listing-title-block-banner","listing-page-layout","listing-toc","listing-body-classes","listing-comments","listing-title","listing-date","listing-categories","listing-description","listing-image","listing-featured","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-tags","listing-title-block","listing-open-graph","listing-twitter-card"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-tuile-journal'] = new List('listing-tuile-journal', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-  
-
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-liste-actus .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-project','listing-website','listing-lang','listing-format','listing-engines','listing-language','listing-title-block-banner','listing-page-layout','listing-toc','listing-body-classes','listing-comments','listing-title','listing-date','listing-categories','listing-description','listing-image','listing-featured','listing-path','listing-outputHref','listing-date-modified','listing-author','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-tags','listing-title-block','listing-open-graph','listing-twitter-card',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
-      
-      searchColumns: ["listing-project","listing-website","listing-lang","listing-format","listing-engines","listing-language","listing-title-block-banner","listing-page-layout","listing-toc","listing-body-classes","listing-comments","listing-title","listing-date","listing-categories","listing-description","listing-image","listing-featured","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-tags","listing-title-block","listing-open-graph","listing-twitter-card"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-liste-actus'] = new List('listing-liste-actus', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -240,7 +196,7 @@ window.Quarto = {
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html#lettre"> <i class="bi bi-heart-fill" role="img">
+    <a class="nav-link" href="./cercle-des-intimes.html"> <i class="bi bi-heart-fill" role="img">
 </i> 
 <span class="menu-text">Le Cercle des Intimes</span></a>
   </li>  
@@ -536,213 +492,40 @@ window.Quarto = {
   </nav>
 </section>
 
-<!-- ===== Bento : tout l'univers d'un coup d'œil ===== -->
-<section class="section" id="univers" aria-labelledby="titre-univers" style="padding-top:28px">
+<!-- ===== Le nouveau roman : à mettre à jour à chaque nouveau roman, comme l'annonce de la scène ===== -->
+<section class="section nouveau" aria-labelledby="titre-partie-nouveau">
   <div class="cadre">
-    <header class="entete">
-      <p class="surtitre">En ce moment</p>
-      <h2 id="titre-univers"><span class="insecable">Tout l’univers de Mo,</span> <span class="insecable">d’un coup d’œil</span></h2>
-    </header>
-
-    <div class="bento">
-      <!-- 1. Le nouveau roman -->
-      <article class="tuile t-nouv" id="nouveau" aria-labelledby="titre-nouveau">
-        <a class="t-nouv-couv" href="dernier_roman/fille_pere_noel.html" aria-label="Découvrir le roman">
-          <img src="images/couvertures/fille-pere-noel.jpg" width="720" height="1080" alt="Couverture : Elle est la fille du Père Noël &amp; je suis le fils du Père Fouettard">
-        </a>
-        <div class="t-nouv-texte">
-          <p class="etiquettes">
-            <span class="etiquette etiquette-beurre">Nouveau</span>
-            <span class="etiquette etiquette-ligne">Romance de Noël&nbsp;·&nbsp;Disponible</span>
-          </p>
-          <h3 id="titre-nouveau">Elle est la fille du Père&nbsp;Noël <small>&amp; je suis le fils du Père&nbsp;Fouettard</small></h3>
-          <p class="t-nouv-accroche">Deux héritages. Zéro point commun.</p>
-          <p class="t-nouv-pitch">Wendy, la fille du Père Noël, rencontre Dante, le fils du Père Fouettard. Et vous, à Noël, quel camp choisirez-vous&nbsp;?</p>
-          <ul class="puces" aria-label="Thèmes du roman">
-            <li>Amours contrariées</li><li>Deux mondes</li><li>Secrets de famille</li><li>Magie de Noël</li>
-          </ul>
-          <div class="actions">
-            <a class="bouton bouton-creme" href="dernier_roman/fille_pere_noel.html">Découvrir le roman <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></span></a>
-            <a class="lien-clair" href="https://amzn.eu/d/0dbVGnRO" target="_blank" rel="noopener noreferrer">Acheter sur Amazon <svg class="ico" aria-hidden="true"><use href="#i-sortie"></use></svg></a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 2. Le filtre photo -->
-      <article class="tuile t-filt" aria-labelledby="titre-filtre">
-        <p class="etiquettes"><span class="etiquette etiquette-blanche"><svg class="ico" aria-hidden="true"><use href="#i-photo"></use></svg>Filtre photo de Noël</span></p>
-        <h3 id="titre-filtre">Posez avec Wendy &amp;&nbsp;Dante</h3>
-        <p class="t-filt-texte">Choisissez votre camp, activez votre caméra et glissez les héros à côté de vous. Votre photo de Noël est prête à partager.</p>
-        <ul class="camps" aria-label="Les deux camps">
-          <li><span class="camp-point" style="--c:#C0392B"></span>Team Noëlie</li>
-          <li><span class="camp-point" style="--c:#4A3A5C"></span>Team Krampen</li>
+    <h2 class="visually-hidden" id="titre-partie-nouveau">Le nouveau roman</h2>
+    <article class="tuile t-nouv" id="nouveau" aria-labelledby="titre-nouveau">
+      <a class="t-nouv-couv" href="dernier_roman/fille_pere_noel.html" aria-label="Découvrir le roman">
+        <img src="images/couvertures/fille-pere-noel.jpg" width="720" height="1080" alt="Couverture : Elle est la fille du Père Noël &amp; je suis le fils du Père Fouettard">
+      </a>
+      <div class="t-nouv-texte">
+        <p class="etiquettes">
+          <span class="etiquette etiquette-beurre">Nouveau</span>
+          <span class="etiquette etiquette-ligne">Romance de Noël&nbsp;·&nbsp;Disponible</span>
+        </p>
+        <h3 id="titre-nouveau">Elle est la fille du Père&nbsp;Noël <small>&amp; je suis le fils du Père&nbsp;Fouettard</small></h3>
+        <p class="t-nouv-accroche">Deux héritages. Zéro point commun.</p>
+        <p class="t-nouv-pitch">Wendy, la fille du Père Noël, rencontre Dante, le fils du Père Fouettard. Et vous, à Noël, quel camp choisirez-vous&nbsp;?</p>
+        <ul class="puces" aria-label="Thèmes du roman">
+          <li>Amours contrariées</li><li>Deux mondes</li><li>Secrets de famille</li><li>Magie de Noël</li>
         </ul>
-        <a class="bouton bouton-cacao t-filt-cta" href="dernier_roman/filtre-noel.html">Essayer le filtre <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></span></a>
-        <span class="t-filt-halo" aria-hidden="true"></span>
-        <img class="t-filt-heros" src="images/filtre-noel/wendy-dante.webp" width="900" height="910" loading="lazy" alt="Wendy et Dante, les héros du roman">
-      </article>
-
-      <!-- 3. Les romans -->
-      <article class="tuile t-vingt" aria-labelledby="titre-vingt">
-        <p class="t-vingt-chiffre" id="titre-vingt"><strong data-nb-romans="">24</strong> <span>romans à découvrir</span></p>
-        <p class="t-vingt-texte">Séries, comédies de Noël, romances de saison et one-shots.</p>
-        <a class="lien-fleche" href="#orbite">Explorer la collection <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></span></a>
-        <span class="eventail eventail-xl" aria-hidden="true">
-          <img src="images/couvertures/AT_couverture.PNG" alt="" loading="lazy" style="--i:0;--n:5">
-          <img src="images/couvertures/dans-l-eau.jpg" alt="" loading="lazy" style="--i:1;--n:5">
-          <img src="images/couvertures/et-zut.jpg" alt="" loading="lazy" style="--i:2;--n:5">
-          <img src="images/couvertures/fleurs.jpg" alt="" loading="lazy" style="--i:3;--n:5">
-          <img src="images/couvertures/black-feelings-tome-1.jpg" alt="" loading="lazy" style="--i:4;--n:5">
-        </span>
-      </article>
-
-      <!-- 4. Le journal : dernier article du blog (automatique) -->
-<div id="listing-tuile-journal" class="quarto-listing quarto-listing-container-custom">
-
-<a class="tuile t-blog" href="./posts/2026-03-25-arte-tv.html">
-  <div class="t-blog-img"><img src="./posts/images/blog/032526/mo_devant_tv.jpg" alt="" loading="lazy" decoding="async"></div>
-  <div class="t-blog-texte"><p class="surtitre">Le journal de Mo · <span class="insecable">25 mars</span></p>
-    <h3>Arte et moi : une apparition (presque) involontaire</h3><p class="resume">Le jour où ma sœur et moi avons failli devenir des icônes télévisuelles sur Arte.</p>
-    <span class="lien-fleche">Lire l’article <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></span></span></div>
-</a>
-
-<div class="listing-no-matching d-none">Aucun article correspondant</div>
-</div>
-      <!-- 5. La lettre -->
-      <article class="tuile t-lettre" aria-labelledby="titre-tuile-lettre">
-        <div>
-          <p class="surtitre">La lettre d’information</p>
-          <h3 id="titre-tuile-lettre">Rejoignez le Cercle des Intimes</h3>
-          <p class="texte">Soyez les premiers informés des nouvelles sorties et du contenu exclusif.</p>
+        <div class="actions">
+          <a class="bouton bouton-creme" href="dernier_roman/fille_pere_noel.html">Découvrir le roman <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></span></a>
+          <a class="lien-clair" href="https://amzn.eu/d/0dbVGnRO" target="_blank" rel="noopener noreferrer">Acheter sur Amazon <svg class="ico" aria-hidden="true"><use href="#i-sortie"></use></svg></a>
         </div>
-        <a class="bouton bouton-peche" href="#lettre"><span>S’abonner</span> <svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></a>
-      </article>
-
-      <!-- 6. Le saviez-vous ? -->
-      <article class="tuile t-savoir" aria-labelledby="titre-savoir">
-        <span class="t-savoir-icone" aria-hidden="true"><svg class="ico"><use href="#i-theatre"></use></svg></span>
-        <h3 id="titre-savoir">Le saviez-vous&nbsp;?</h3>
-        <p>Elle écrit également ses propres pièces de théâtre qui enchantent petits et grands. Responsable du club théâtre de son établissement depuis plus de dix ans, ses spectacles loufoques et modernes sont très attendus&nbsp;!</p>
-        <div class="scene" aria-hidden="true"><span class="scene-frise"></span><span class="scene-sol"></span><span class="scene-etoiles"><svg class="ico"><use href="#i-etoile"></use></svg><svg class="ico"><use href="#i-etoile"></use></svg><svg class="ico"><use href="#i-etoile"></use></svg></span></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== L'auteure ===== -->
-<section class="section bande auteure" id="auteure" aria-labelledby="titre-auteure">
-  <div class="cadre auteure-grille">
-    <div class="auteure-visuel">
-      <span class="auteure-dos" aria-hidden="true"></span>
-      <img class="auteure-photo" src="images/cocon/mo-et-son-roman.webp" width="660" height="825" loading="lazy" alt="Mo Gadarr, souriante, présente son roman de Noël">
-      <svg class="deco deco-coeur-1" aria-hidden="true"><use href="#i-coeur"></use></svg>
-      <span class="pastille pastille-logo"><img src="images/cocon/logo-mo-192.webp" alt="" width="86" height="86" loading="lazy"></span>
-      <span class="legende"><svg class="ico" aria-hidden="true"><use href="#i-coeur"></use></svg>Mo et son roman de Noël</span>
-    </div>
-    <div class="auteure-texte">
-      <p class="surtitre">L’auteure</p>
-      <h2 id="titre-auteure">À propos de <span class="script">Mo Gadarr</span></h2>
-      <p class="chapo">Professeur de français et auteure hybride, Mo Gadarr mêle romance et sujets de société pour créer une «&nbsp;Romance engagée&nbsp;». D’abord découverte sur Fyctia avec <em>Black Feelings</em>, elle captive désormais ses lecteurs chez Black Ink et en auto-édition.</p>
-      <ul class="faits">
-        <li><strong style="--fond:var(--beurre-clair)" data-nb-romans="">24</strong><span>romans à découvrir</span></li>
-        <li><strong style="--fond:var(--rose-clair)">1er</strong><span>prix du concours Fyctia avec <em>Black Feelings</em></span></li>
-        <li><strong style="--fond:var(--sauge-clair)">10+</strong><span>ans à la tête du club théâtre de son établissement</span></li>
-        <li><strong style="--fond:var(--peche)">2</strong><span>maisons d’édition, et l’auto-édition</span></li>
-      </ul>
-      <a class="bouton bouton-cacao" href="about.html">Découvrir son parcours <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Actualités : les 3 derniers articles du blog (automatique) ===== -->
-<section class="section actus" id="journal" aria-labelledby="titre-journal">
-  <div class="cadre">
-    <div class="entete-ligne">
-      <header class="entete">
-        <p class="surtitre">Le journal de Mo</p>
-        <h2 id="titre-journal">Dernières actualités</h2>
-      </header>
-      <a class="bouton bouton-contour" href="blog.html">Toutes les actualités</a>
-    </div>
-<div id="listing-liste-actus" class="quarto-listing quarto-listing-container-custom">
-
-<div class="actus-grille list">
-
-  <a class="actu" href="./posts/2026-11-14-fille-pere-noel-fils-pere-fouettard.html" data-index="0" data-categories="QWN0dWFsaXQlQzMlQTlzJTJDTm91dmVhdXQlQzMlQTk=" data-listing-date-sort="1794614400000" data-listing-file-modified-sort="1795953947171" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="383">
-    <div class="actu-img"><img src="./images/visuels/fille-pere-noel-familles.webp" alt="" loading="lazy" decoding="async"><span class="actu-date">14 novembre 2026</span></div>
-    <div class="actu-corps"><p class="actu-rubrique">Nouveauté</p><h3>Elle est la fille du Père&nbsp;Noël &amp; je suis le fils du Père&nbsp;Fouettard</h3><p class="actu-resume">À Noël, quel camp choisirez-vous&nbsp;?</p>
-      <span class="lien-fleche">Lire l’article <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></span></span></div>
-  </a>
-
-  <a class="actu" href="./posts/2026-03-25-arte-tv.html" data-index="1" data-categories="dmllJTIwZCdhdXRldXJlJTJDaHVtb3VyJTJDY291bGlzc2Vz" data-listing-date-sort="1774396800000" data-listing-file-modified-sort="1795953947171" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1611">
-    <div class="actu-img"><img src="./posts/images/blog/032526/mo_devant_tv.jpg" alt="" loading="lazy" decoding="async"><span class="actu-date">25 mars 2026</span></div>
-    <div class="actu-corps"><p class="actu-rubrique">vie d'auteure</p><h3>Arte et moi : une apparition (presque) involontaire</h3><p class="actu-resume">Le jour où ma sœur et moi avons failli devenir des icônes télévisuelles sur Arte.</p>
-      <span class="lien-fleche">Lire l’article <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></span></span></div>
-  </a>
-
-  <a class="actu" href="./posts/2026-03-20-dedicace-etranger.html" data-index="2" data-categories="QWN0dWFsaXQlQzMlQTlzJTJDU2Fsb24lMkNCZWxnaXVt" data-listing-date-sort="1773964800000" data-listing-file-modified-sort="1795953947171" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="689">
-    <div class="actu-img"><img src="./posts/images/blog/im2_converted.webp" alt="" loading="lazy" decoding="async"><span class="actu-date">20 mars 2026</span></div>
-    <div class="actu-corps"><p class="actu-rubrique">Salon</p><h3>Je dédicace à l'étranger !</h3><p class="actu-resume">L'un de mes vieux rêves vient de se réaliser : rencontrer mes lecteurs belges au Salon Love Story à Mons.</p>
-      <span class="lien-fleche">Lire l’article <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"></use></svg></span></span></div>
-  </a>
-
-</div>
-<div class="listing-no-matching d-none">Aucun article correspondant</div>
-</div>
-  </div>
-</section>
-
-<!-- ===== Lettre d'information ===== -->
-<section class="lettre" id="lettre" aria-labelledby="titre-lettre">
-  <span id="newsletter"></span><!-- ancienne ancre, conservée pour les liens existants -->
-  <div class="enveloppe">
-    <span class="enveloppe-dos" aria-hidden="true"></span>
-    <div class="mot">
-      <span class="timbre" aria-hidden="true"><img src="images/cocon/logo-mo-192.webp" alt="" width="66" height="66" loading="lazy"></span>
-      <svg class="obliteration" viewbox="0 0 84 44" aria-hidden="true"><path d="M2 8c7-6 13-6 20 0s13 6 20 0 13-6 20 0 13 6 20 0M2 22c7-6 13-6 20 0s13 6 20 0 13-6 20 0 13 6 20 0M2 36c7-6 13-6 20 0s13 6 20 0 13-6 20 0 13 6 20 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg>
-      <p class="surtitre">La lettre d’information</p>
-      <h2 id="titre-lettre">Rejoignez le Cercle des Intimes</h2>
-      <p class="texte">Soyez les premiers informés des nouvelles sorties et du contenu exclusif.</p>
-      <form class="formulaire" id="newsletterForm" novalidate="">
-        <label class="visually-hidden" for="newsletterEmail">Votre adresse e-mail</label>
-        <input id="newsletterEmail" type="email" name="courriel" placeholder="Votre adresse e-mail" autocomplete="email" required="">
-        <button class="bouton bouton-cacao" type="submit"><span>S’abonner</span></button>
-      </form>
-      <p class="mention" id="newsletterMention" aria-live="polite">Désinscription possible à tout moment.</p>
-    </div>
-    <span class="enveloppe-poche" aria-hidden="true"></span>
-    <span class="sceau" aria-hidden="true"><svg class="ico"><use href="#i-coeur"></use></svg></span>
+      </div>
+    </article>
   </div>
 </section>
 
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-  /* Nombre de romans : compté dans la liste des romans de la scène (plus rien à mettre à jour à la main). */
-  var nombre = document.querySelectorAll('#orbListe li').length;
-  if (nombre) {
-    document.querySelectorAll('[data-nb-romans]').forEach(function (el) { el.textContent = nombre; });
-  }
-
-  /* Lettre d'information : ouvre un e-mail d'inscription prêt à envoyer (fonctionnement inchangé). */
-  var formulaire = document.getElementById('newsletterForm'), champ = document.getElementById('newsletterEmail'), mention = document.getElementById('newsletterMention');
-  if (formulaire && champ) {
-    formulaire.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var email = champ.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        if (mention) { mention.textContent = 'Veuillez saisir une adresse e-mail valide.'; mention.classList.add('erreur'); }
-        champ.focus();
-        return;
-      }
-      if (mention) { mention.textContent = 'Votre messagerie s’ouvre : il ne reste qu’à envoyer le message.'; mention.classList.remove('erreur'); }
-      var sujet = encodeURIComponent('Inscription Newsletter');
-      var corps = encodeURIComponent('Bonjour Mo,\n\nJe souhaite m\'inscrire à la newsletter.\n\nMon email : ' + email + '\n\nMerci !');
-      window.location.href = 'mailto:mogadarr@gmail.com?cc=' + encodeURIComponent(email) + '&subject=' + sujet + '&body=' + corps;
-    });
-  }
-});
+/* La lettre d'information a désormais sa propre page (Le Cercle des Intimes) : les anciens liens vers le bas
+   de l'accueil (index.html#lettre, #newsletter) y mènent toujours. */
+if (/^#(lettre|newsletter)$/.test(window.location.hash)) { window.location.replace('cercle-des-intimes.html'); }
 </script>
 
 
@@ -1241,7 +1024,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </nav>
     <div class="pied-contact">
       <p class="pied-titre">Rester en contact</p>
-      <a class="bouton bouton-peche" href="./index.html#lettre"><svg class="ico" aria-hidden="true"><use href="#i-coeur"></use></svg>Le Cercle des Intimes</a>
+      <a class="bouton bouton-peche" href="./cercle-des-intimes.html"><svg class="ico" aria-hidden="true"><use href="#i-coeur"></use></svg>Le Cercle des Intimes</a>
       <a class="pied-insta" href="https://www.instagram.com/mogadarrauteur/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-insta"></use></svg>@mogadarrauteur</a>
     </div>
   </div>
@@ -1534,7 +1317,7 @@ document.addEventListener('DOMContentLoaded', function () {
       /* Dernière étape de tout parcours : la lettre d'information. */
       texte = '<h2 id="ficheTitre">Vous avez fait le tour</h2>' +
         '<p class="fiche-accroche">' + h('Vous avez vu les ' + romans(n) + ' de ce parcours. Soyez les premiers informés des nouvelles sorties et du contenu exclusif.') + '</p>';
-      actions = '<div class="fiche-boutons"><a class="bouton bouton-cacao" href="#lettre">' + ico('i-coeur') + 'Rejoindre le Cercle des Intimes</a></div>' +
+      actions = '<div class="fiche-boutons"><a class="bouton bouton-cacao" href="/cercle-des-intimes.html">' + ico('i-coeur') + 'Rejoindre le Cercle des Intimes</a></div>' +
         '<button class="fiche-autre" type="button" data-autre>Choisir une autre envie</button>';
     }
     $('#ficheCorps').innerHTML = texte;
