@@ -15,6 +15,8 @@ humeurs: [evasion]
 teinte: "#e58fa6"
 titre-court: "Dans les fleurs"
 genre: "Romance de printemps"
+# L'extrait que propose la fiche de l'accueil (chemin écrit par rapport à cette page, comme image)
+extrait: extraits/extrait-fleurs.qmd
 ---
 
 ```{=html}

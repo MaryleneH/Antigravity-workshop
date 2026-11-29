@@ -17,6 +17,8 @@ humeurs: [noel, rire]
 teinte: "#b3262b"
 titre-court: "Prends de la bûche"
 genre: "Romance de Noël • Enemies to Lovers"
+# L'extrait que propose la fiche de l'accueil (chemin écrit par rapport à cette page, comme image)
+extrait: ../romans/extraits/extrait-buche.qmd
 ---
 
 ```{=html}

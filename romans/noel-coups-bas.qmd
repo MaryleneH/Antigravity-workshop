@@ -14,6 +14,8 @@ humeurs: [noel, rire]
 teinte: "#c9a36b"
 titre-court: "Noël, coups bas et Secret Santa"
 genre: "Enemies to Lovers"
+# L'extrait que propose la fiche de l'accueil (chemin écrit par rapport à cette page, comme image)
+extrait: extraits/extrait-noel-coups-bas.qmd
 ---
 
 ```{=html}

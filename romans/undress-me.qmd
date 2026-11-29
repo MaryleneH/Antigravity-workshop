@@ -15,6 +15,8 @@ teinte: "#ff4fa3"
 titre-court: "Undress Me"
 genre: "Romance sexy"
 sujet: "Traumatismes de l'enfance"
+# L'extrait que propose la fiche de l'accueil (chemin écrit par rapport à cette page, comme image)
+extrait: extraits/extrait-undress-me.qmd
 ---
 
 ```{=html}
