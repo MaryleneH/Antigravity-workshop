@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-eb3e6a801abaab4b93f338c2a615bb5d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5905eedd6d7431ca0082452c44abfb60.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -815,6 +815,78 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
 </footer>
 </div>
+<!-- La barre de parcours : sur la page d'un roman ou d'un extrait ouverte depuis un parcours de l'accueil, elle permet de
+     passer au roman suivant (ou de revenir au précédent) sans revenir à l'accueil.
+     Elle lit le parcours que la scène de l'accueil a noté dans la mémoire de l'onglet (sessionStorage, clé mg-parcours :
+     voir _includes/cocon-orbite-script.html). Ajoutée à toutes les pages par _quarto.yml (include-after-body), elle ne
+     s'affiche que sur les pages des romans et des extraits de ce parcours : un visiteur arrivé directement n'en voit pas.
+     Style : styles/cocon-pages.scss, bloc « Barre de parcours ». -->
+<script>
+(function () {
+  'use strict';
+  var MEMOIRE = 'mg-parcours';
+  /* La mémoire peut être refusée (navigation privée, réglages du navigateur) : il n'y a alors simplement pas de barre. */
+  function lire() { try { return JSON.parse(sessionStorage.getItem(MEMOIRE) || 'null'); } catch (e) { return null; } }
+  function ecrire(p) { try { sessionStorage.setItem(MEMOIRE, JSON.stringify(p)); } catch (e) { /* sans gravité */ } }
+  function oublier() { try { sessionStorage.removeItem(MEMOIRE); } catch (e) { /* sans gravité */ } }
+  function h(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function ico(id, classe) { return '<svg class="ico' + (classe ? ' ' + classe : '') + '" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+  /* Deux adresses désignent la même page avec ou sans « .html » final (et « …/index.html » vaut « …/ »). */
+  function sansFin(c) { return String(c).replace(/(index)?\.html$/, ''); }
+  function meme(a, b) { return !!a && !!b && sansFin(a) === sansFin(b); }
+
+  var p = lire();
+  if (!p || !p.etapes || !p.etapes.length || !/^[\w-]+$/.test(String(p.id))) { return; }
+  var k = -1;
+  for (var j = 0; j < p.etapes.length && k < 0; j++) {
+    if (meme(p.etapes[j].page, location.pathname) || meme(p.etapes[j].extrait, location.pathname)) { k = j; }
+  }
+  if (k < 0) { return; }   // pas une page de ce parcours : pas de barre
+  p.i = k; ecrire(p);      // l'étape est celle de la page affichée : le lecteur a pu y arriver par un autre chemin (retour, page Romans)
+
+  var n = p.etapes.length, avant = p.etapes[k - 1], apres = p.etapes[k + 1];
+  /* La fin du parcours mène au Cercle des Intimes : son adresse est celle du lien du menu (aucune adresse en dur). */
+  var lettre = document.querySelector('a[href$="cercle-des-intimes.html"]');
+  var nav = document.createElement('nav');
+  nav.className = 'barre-parcours' + (apres ? '' : ' bp-fin');
+  nav.setAttribute('aria-label', 'Parcours en cours');
+  /* « no-external » : ces liens restent dans le même onglet. Sans cette classe, une page qui demande d'ouvrir les liens
+     externes dans un nouvel onglet (link-external-newwindow, comme celle du roman de Noël) traiterait ceux de la barre
+     comme externes dès que le site est servi ailleurs que sur mogadarr.fr (un aperçu, par exemple). */
+  nav.innerHTML =
+    '<a class="bp-parcours no-external" href="' + h(p.accueil + '#envie-' + p.id) + '" title="Revenir à ce parcours sur l’accueil">' +
+      '<span class="bp-rond" style="--fond:' + h(p.fond || '') + '">' + ico('i-' + p.id) + '</span>' +
+      '<span class="bp-texte"><span class="bp-nom">' + h(p.nom) + '</span><span class="bp-etape">Étape ' + (k + 1) + ' sur ' + n + '</span></span>' +
+    '</a>' +
+    '<span class="bp-pas">' +
+      (avant
+        ? '<a class="bp-prec no-external" href="' + h(avant.page) + '" data-i="' + (k - 1) + '" aria-label="Roman précédent : ' + h(avant.titre) + '">' + ico('i-fleche', 'bp-retourne') + '<span class="bp-mot">Précédent</span></a>'
+        : '<button class="bp-prec" type="button" disabled>' + ico('i-fleche', 'bp-retourne') + '<span class="bp-mot">Précédent</span></button>') +
+      (apres
+        ? '<a class="bp-suiv no-external" href="' + h(apres.page) + '" data-i="' + (k + 1) + '" aria-label="Roman suivant : ' + h(apres.titre) + '"><span class="bp-mot">Suivant</span>' + ico('i-fleche') + '</a>'
+        : '<a class="bp-suiv bp-lettre no-external" href="' + h(lettre ? lettre.href : p.accueil + '#lettre') + '">' + ico('i-coeur') + '<span>Le Cercle des Intimes</span></a>') +
+    '</span>' +
+    '<button class="bp-fermer" type="button" aria-label="Quitter le parcours">' + ico('i-croix') + '</button>';
+  document.body.appendChild(nav);
+  document.body.classList.add('avec-parcours');
+
+  /* La barre ne recouvre jamais la page : le corps reçoit en bas une marge de sa hauteur (voir le style). */
+  function mesurer() { document.body.style.setProperty('--bp-h', nav.offsetHeight + 'px'); }
+  mesurer();
+  if ('ResizeObserver' in window) { new ResizeObserver(mesurer).observe(nav); } else { window.addEventListener('resize', mesurer); }
+
+  nav.addEventListener('click', function (ev) {
+    var pas = ev.target.closest('a[data-i]');
+    if (pas) { p.i = Number(pas.dataset.i); ecrire(p); return; }   // Précédent, Suivant : l'étape suit, puis le lien ouvre le roman voisin
+    if (ev.target.closest('.bp-fermer')) {                          // la croix : le parcours est oublié, la barre ne reviendra pas
+      oublier();
+      nav.remove();
+      document.body.classList.remove('avec-parcours');
+      document.body.style.removeProperty('--bp-h');
+    }
+  });
+})();
+</script>
 
 
 
