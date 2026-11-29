@@ -2,7 +2,11 @@
 title: "Mo Gadarr"
 # Onglet du navigateur : « Auteure de New Romance engagée – Mo Gadarr »
 pagetitle: "Auteure de New Romance engagée"
-# Page d'accueil du thème « Cocon ». Le style est dans styles/cocon.scss (bloc .co).
+# Page d'accueil du thème « Cocon ». Le haut de la page est « la scène » : une sphère qui porte les couvertures
+# des romans, et un parcours qui emmène le lecteur de roman en roman selon son envie.
+#   - le balisage : ci-dessous (section « orbite ») ;
+#   - le style : styles/cocon.scss, bloc « Accueil : la scène » (le reste de l'accueil : les autres blocs .co) ;
+#   - le script : _includes/cocon-orbite-script.html, ajouté en fin de page par include-after-body, plus bas.
 body-classes: accueil
 page-layout: custom
 # Aperçu de partage de l'accueil
@@ -14,20 +18,16 @@ twitter-card:
 listing:
   # Les listes ci-dessous sont générées automatiquement à partir des pages :
   # un nouveau roman dans romans/ (avec sa fiche dans l'en-tête) ou un nouvel article dans posts/ apparaît tout seul.
-  - id: liste-envies
-    contents: &romans
+  # liste-orbite : les romans et les envies de la scène (voir _includes/cocon-orbite.ejs).
+  - id: liste-orbite
+    contents:
       - dernier_roman/fille_pere_noel.qmd
       - dernier_roman/at_the_beginning.qmd
       - dernier_roman/prends_buche.qmd
       - "romans/*.qmd"
       - "!romans/blind.qmd"
       - "!romans/hurt.qmd"
-    template: _includes/cocon-envies.ejs
-    sort: false
-    page-size: 200
-  - id: liste-romans
-    contents: *romans
-    template: _includes/cocon-collection.ejs
+    template: _includes/cocon-orbite.ejs
     sort: false
     page-size: 200
   - id: tuile-journal
@@ -46,53 +46,77 @@ format:
   html:
     toc: false
     anchor-sections: false
+    # Ce fichier s'ajoute à celui du site (le pied de page, dans _quarto.yml) et passe après lui.
+    include-after-body:
+      - file: _includes/cocon-orbite-script.html
 ---
 
 ```{=html}
 <div class="co">
 
-<!-- ===== Ouverture : Mo à sa table d'écriture ===== -->
-<section class="ouverture" aria-labelledby="titre-ouverture">
-  <div class="formes" aria-hidden="true"><span class="forme f1"></span><span class="forme f2"></span><span class="forme f3"></span><span class="forme pois"></span></div>
-  <div class="cadre ouverture-grille">
-    <div class="ouverture-texte">
-      <!-- Annonce du moment : à mettre à jour à chaque nouveau roman -->
-      <a class="annonce" href="dernier_roman/fille_pere_noel.html">
-        <span class="annonce-etiquette">Nouveau<span class="pc-seul"> roman</span></span>
-        <span class="annonce-texte">Elle est la fille du Père Noël…</span>
-        <svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg>
-      </a>
-      <h1 id="titre-ouverture">Des romances<br>qui font <span class="script">du bien</span>.</h1>
-      <p class="chapo">Une New Romance engagée qui bouscule les cœurs.</p>
-      <div class="actions">
-        <a class="bouton bouton-cacao" href="dernier_roman/fille_pere_noel.html">Découvrir le nouveau roman <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg></span></a>
-        <a class="bouton bouton-contour" href="#romans"><span>Explorer les <span data-nb-romans>24</span>&nbsp;romans</span></a>
-      </div>
-      <p class="signature">
-        <span class="signature-nom">Mo Gadarr</span>
-        <span class="signature-role"><svg class="ico" aria-hidden="true"><use href="#i-coeur"/></svg><span>Auteure de New Romance engagée</span></span>
-      </p>
-    </div>
+<!-- ===== La scène : la sphère des romans et le parcours du lecteur ===== -->
+<section class="orbite" id="orbite" aria-labelledby="titre-ouverture" data-etat="repos">
+  <!-- La sphère. Ses cartes sont créées par le script à partir des romans (deux cartes par roman). -->
+  <div class="orb-scene" id="orbScene" aria-hidden="true">
+    <span class="orb-ombre"></span>
+    <div class="orb-monde" id="orbMonde"></div>
+  </div>
 
-    <div class="ouverture-visuel">
-      <div class="arche">
-        <span class="arche-filet" aria-hidden="true"></span>
-        <span class="arche-fond" aria-hidden="true"></span>
-        <div class="arche-img"><img src="images/cocon/mo-illustree-detouree.webp" width="870" height="1090" alt="Illustration : Mo Gadarr, boucles brunes et pull rose, écrit dans un carnet à sa table" fetchpriority="high"></div>
-        <svg class="deco deco-coeur-1" aria-hidden="true"><use href="#i-coeur"/></svg>
-        <svg class="deco deco-coeur-2" aria-hidden="true"><use href="#i-coeur"/></svg>
-        <svg class="deco deco-etoile" aria-hidden="true"><use href="#i-etoile"/></svg>
-        <svg class="deco deco-feuille" aria-hidden="true"><use href="#i-feuille"/></svg>
-        <span class="pastille pastille-logo"><img src="images/cocon/logo-mo-192.webp" alt="Logo de Mo Gadarr" width="92" height="92"></span>
-        <a class="pastille pastille-24" href="#romans"><span><strong data-nb-romans>24</strong><span>romans</span></span></a>
-        <a class="carte-nouveau" href="dernier_roman/fille_pere_noel.html">
-          <img src="images/couvertures/fille-pere-noel.jpg" width="720" height="1080" alt="Couverture du nouveau roman, Elle est la fille du Père Noël &amp; je suis le fils du Père Fouettard">
-          <span><b>Le nouveau roman</b><i>Romance de Noël</i></span>
-        </a>
-        <span class="legende"><svg class="ico" aria-hidden="true"><use href="#i-plume"/></svg>Mo, à sa table d’écriture</span>
-      </div>
+  <!-- Au repos : l'annonce du moment (à mettre à jour à chaque nouveau roman) et le titre du site -->
+  <div class="orb-texte" id="orbTexte">
+    <a class="annonce" href="dernier_roman/fille_pere_noel.html">
+      <span class="annonce-etiquette">Nouveau<span class="pc-seul"> roman</span></span>
+      <span class="annonce-texte" id="annonceTexte">Elle est la fille du Père Noël…</span>
+      <svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg>
+    </a>
+    <h1 id="titre-ouverture">Des romances<br>qui font <span class="insecable"><span class="script">du bien</span>.</span></h1>
+    <p class="chapo">Une New Romance engagée qui bouscule les cœurs.</p>
+  </div>
+  <p class="signature orb-signature">
+    <span class="signature-nom">Mo Gadarr</span>
+    <span class="signature-role"><svg class="ico" aria-hidden="true"><use href="#i-coeur"/></svg><span>Auteure de New Romance engagée</span></span>
+  </p>
+
+  <!-- Le départ du parcours : une question, une réponse par envie de lecture -->
+  <div class="orb-barre" id="orbBarre">
+    <p class="barre-question" id="barreQuestion">De quoi avez-vous envie&nbsp;?</p>
+    <div class="barre-ligne">
+      <div class="barre-envies" id="barreEnvies" role="group" aria-labelledby="barreQuestion"></div>
+      <span class="barre-sep" aria-hidden="true"></span>
+      <button class="barre-surprise" id="barreSurprise" type="button"><svg class="ico" aria-hidden="true"><use href="#i-etoile"/></svg>Surprenez-moi</button>
     </div>
   </div>
+
+  <!-- La fiche : un roman par étape du parcours (la « zone » la tient à sa place : à droite sur grand écran, en bas sinon) -->
+  <div class="orb-fiche-zone">
+  <article class="orb-fiche" id="orbFiche" aria-labelledby="ficheTitre">
+    <header class="fiche-tete">
+      <p class="fiche-parcours" id="ficheParcours"></p>
+      <button class="fiche-fermer" id="ficheFermer" type="button" aria-label="Quitter le parcours"><svg class="ico" aria-hidden="true"><use href="#i-croix"/></svg></button>
+    </header>
+    <div class="fiche-avance">
+      <ol class="fiche-progres" id="ficheProgres" aria-hidden="true"></ol>
+      <p class="fiche-etape" id="ficheEtape"></p>
+    </div>
+    <div class="fiche-corps" id="ficheCorps" aria-live="polite"></div>
+    <div class="fiche-actions" id="ficheActions"></div>
+    <footer class="fiche-pied">
+      <button class="fiche-pas" id="fichePrec" type="button"><svg class="ico retourne" aria-hidden="true"><use href="#i-fleche"/></svg>Précédent</button>
+      <button class="fiche-pas fiche-pas-suite" id="ficheSuiv" type="button">Suivant<svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg></button>
+    </footer>
+  </article>
+  </div>
+
+  <!-- Les mêmes romans, en liste : pour les lecteurs d'écran, le clavier et les moteurs de recherche.
+       La liste est écrite à partir des pages de romans (_includes/cocon-orbite.ejs) ; le script de la scène y lit ses données. -->
+  <nav class="visually-hidden" aria-label="Tous les romans">
+```
+
+::: {#liste-orbite}
+:::
+
+```{=html}
+  </nav>
 </section>
 
 <!-- ===== Bento : tout l'univers d'un coup d'œil ===== -->
@@ -145,7 +169,7 @@ format:
       <article class="tuile t-vingt" aria-labelledby="titre-vingt">
         <p class="t-vingt-chiffre" id="titre-vingt"><strong data-nb-romans>24</strong> <span>romans à découvrir</span></p>
         <p class="t-vingt-texte">Séries, comédies de Noël, romances de saison et one-shots.</p>
-        <a class="lien-fleche" href="#romans">Explorer la collection <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg></span></a>
+        <a class="lien-fleche" href="#orbite">Explorer la collection <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg></span></a>
         <span class="eventail eventail-xl" aria-hidden="true">
           <img src="images/couvertures/AT_couverture.PNG" alt="" loading="lazy" style="--i:0;--n:5">
           <img src="images/couvertures/dans-l-eau.jpg" alt="" loading="lazy" style="--i:1;--n:5">
@@ -180,37 +204,6 @@ format:
         <div class="scene" aria-hidden="true"><span class="scene-frise"></span><span class="scene-sol"></span><span class="scene-etoiles"><svg class="ico"><use href="#i-etoile"/></svg><svg class="ico"><use href="#i-etoile"/></svg><svg class="ico"><use href="#i-etoile"/></svg></span></div>
       </article>
     </div>
-  </div>
-</section>
-
-<!-- ===== Envies : trouver son prochain coup de cœur (automatique) ===== -->
-<section class="section bande envies" id="envies" aria-labelledby="titre-envies">
-  <div class="cadre">
-    <header class="entete centre">
-      <p class="surtitre">Selon l’envie du moment</p>
-      <h2 id="titre-envies">Trouver son prochain <span class="script">coup de cœur</span></h2>
-      <p class="intro">Envie de rire, de frissonner ou de fêter Noël&nbsp;? Il y a une histoire pour chaque humeur.</p>
-    </header>
-```
-
-::: {#liste-envies}
-:::
-
-```{=html}
-  </div>
-</section>
-
-<!-- ===== La collection : tous les romans, filtrables par rubrique (automatique) ===== -->
-<section class="section" id="romans" aria-labelledby="titre-romans">
-  <div class="cadre">
-```
-
-::: {#liste-romans}
-:::
-
-```{=html}
-    <p class="glisser" aria-hidden="true"><svg class="ico"><use href="#i-fleche"/></svg>Faites glisser pour voir tous les romans</p>
-    <p class="suite"><a class="lien-fleche" href="romans.html">Voir la page Romans <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg></span></a></p>
   </div>
 </section>
 
@@ -285,22 +278,10 @@ format:
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  /* Nombre de romans : compté dans la collection affichée (plus rien à mettre à jour à la main). */
-  var cartes = document.querySelectorAll('#livres .livre');
-  if (cartes.length) {
-    document.querySelectorAll('[data-nb-romans]').forEach(function (el) { el.textContent = cartes.length; });
-  }
-
-  /* Filtres de la collection, par rubrique */
-  var filtres = document.getElementById('filtres'), livres = document.getElementById('livres');
-  if (filtres && livres) {
-    filtres.addEventListener('click', function (ev) {
-      var b = ev.target.closest('.filtre');
-      if (!b) { return; }
-      filtres.querySelectorAll('.filtre').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      cartes.forEach(function (c) { c.hidden = b.dataset.rubrique !== 'tous' && c.dataset.rubrique !== b.dataset.rubrique; });
-      livres.scrollLeft = 0;
-    });
+  /* Nombre de romans : compté dans la liste des romans de la scène (plus rien à mettre à jour à la main). */
+  var nombre = document.querySelectorAll('#orbListe li').length;
+  if (nombre) {
+    document.querySelectorAll('[data-nb-romans]').forEach(function (el) { el.textContent = nombre; });
   }
 
   /* Lettre d'information : ouvre un e-mail d'inscription prêt à envoyer (fonctionnement inchangé). */
