@@ -570,10 +570,10 @@ svg.ico,.ico{width:1.15em;height:1.15em;flex:none;}
   .bento > .quarto-listing{display:contents;}
   .suite{display:flex;justify-content:center;margin-top:30px;}
   .mention.erreur{color:var(--brique);font-weight:700;}
-  /* Pied de page : il ne chevauche la section précédente que sur l'accueil (enveloppe de la lettre). */
+  /* Pied de page : il ne chevauche la section précédente que sous l'enveloppe de la lettre (page Le Cercle des Intimes). */
   .pied{margin-top:0;}
 }
-body.accueil .co .pied{margin-top:-56px;}
+body.page-lettre .co .pied{margin-top:-56px;}
 
 /* ---------- Page Romans : la bibliothèque ---------- */
 .co{
