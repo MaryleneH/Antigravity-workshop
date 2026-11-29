@@ -1,0 +1,42 @@
+```{=html}
+<%
+/* La scène de l'accueil : les romans et les envies, en deux listes que le script de la scène relit
+   (_includes/cocon-orbite-script.html). Tout vient de l'en-tête des pages de romans. */
+const envies = [
+  { id: "rire", nom: "Envie de rire", court: "Rire", fond: "#FFE7AF", vitrine: ["et-zut", "poupee-bimbo", "be-mine-valentine"] },
+  { id: "frissons", nom: "Envie de frissons", court: "Frissons", fond: "#F9BCA7", vitrine: ["cops-and-love-will-hunter", "black-feelings-1", "at_the_beginning"] },
+  { id: "noel", nom: "Envie de Noël", court: "Noël", fond: "#C8DDB8", vitrine: ["fille_pere_noel", "prends_buche", "noel-coups-bas"] },
+  { id: "evasion", nom: "Envie d’évasion", court: "Évasion", fond: "#FFD1B8", vitrine: ["dans-l-eau", "sur-le-sable", "en-pleine-nature"] },
+  { id: "emotion", nom: "Envie d’émotions", court: "Émotions", fond: "#FFB9BD", vitrine: ["be-sweeter", "my-sweet-babysitter", "jai-juste-clique"] },
+];
+const livres = items.filter((i) => i.rubrique).sort((a, b) => (a.ordre || 999) - (b.ordre || 999));
+const cle = (l) => String(l.path).split("/").pop().replace(/\.(qmd|html)$/, "");
+/* Un chemin écrit par rapport à la page du roman, ramené à la racine du site (les « .. » sont résolus). */
+const depuisPage = (l, relatif) => {
+  const morceaux = [];
+  for (const m of (String(l.path).replace(/[^/]*$/, "") + relatif).split("/")) {
+    if (m === "..") morceaux.pop(); else if (m !== ".") morceaux.push(m);
+  }
+  return morceaux.join("/");
+};
+%>
+<ul id="orbListe">
+<% for (const l of livres) { %>
+  <li data-cle="<%= cle(l) %>" data-humeurs="<%= (l.humeurs || []).join(' ') %>" data-teinte="<%= l.teinte || '#DB5B46' %>"
+      data-court="<%= l['titre-court'] || l.title %>" data-genre="<%= l.genre || '' %>" data-sujet="<%= l.sujet || '' %>"
+      data-accroche="<%= l.accroche || l.description || '' %>"<% if (l.rubrique === 'nouveaute') { %> data-nouveau<% } %>>
+    <a class="orb-page" href="<%- l.path %>" tabindex="-1"><%= l.title %></a>
+    <img class="orb-couv" src="<%- l.image %>" alt="">
+<% if (l.extrait) { %>    <a class="orb-extrait" href="<%- depuisPage(l, l.extrait) %>" tabindex="-1">Lire un extrait</a>
+<% } %>
+<% if (l.rubrique === 'nouveaute' && l.visuel) { %>    <img class="orb-visuel" src="<%- depuisPage(l, l.visuel) %>" alt="">
+<% } %>
+  </li>
+<% } %>
+</ul>
+<ul id="orbEnvies" hidden>
+<% for (const e of envies) { %>
+  <li data-envie="<%= e.id %>" data-court="<%= e.court %>" data-fond="<%= e.fond %>" data-vitrine="<%= e.vitrine.join(' ') %>"><%= e.nom %></li>
+<% } %>
+</ul>
+```
