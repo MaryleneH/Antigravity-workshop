@@ -842,6 +842,9 @@ body.page-lettre .co .pied{margin-top:-56px;}
        partie « nouveau roman », juste en dessous, disent la même chose) et les envies tiennent sur une seule ligne, que
        l'on fait défiler du doigt comme les filtres de la page Romans : la sphère gagne la place de deux rangées. */
     .orb-texte .annonce{display:none;}
+    /* La scène peut descendre à 420 px de haut : sur un écran très bas (iPhone SE dans Safari : 479 px sous le menu),
+       elle tient alors dans l'écran, envies comprises, au lieu d'en déborder par le bas. */
+    .orbite{min-height:420px;}
     .orb-barre{padding-inline:0;}
     .barre-ligne,.barre-envies{flex-wrap:nowrap;}
     .barre-ligne{justify-content:flex-start;width:100%;overflow-x:auto;padding:4px 20px 12px;scrollbar-width:none;}
@@ -862,6 +865,14 @@ body.page-lettre .co .pied{margin-top:-56px;}
     .fiche-actions .bouton{min-height:44px;}
     .fiche-pas{min-height:42px;}
     .fiche-fermer{width:38px;height:38px;}
+  }
+  /* Téléphone très bas (iPhone SE dans Safari, navigateurs intégrés des applications) : le titre et la question se
+     resserrent, pour laisser à la sphère le plus de place possible dans une scène qui tient dans l'écran. */
+  @media (max-width:640px) and (max-height:600px){
+    .orb-texte h1{font-size:1.85rem;}
+    .orb-barre{bottom:6px;gap:6px;}
+    .barre-question{font-size:1.05rem;}
+    .barre-ligne{padding-bottom:8px;}
   }
   /* ----- Téléphone tenu à l'horizontale (écran large et bas) : le titre et les envies à gauche, la sphère à droite -----
      Empilés comme en portrait, le titre, la sphère et les envies ne tiendraient pas dans si peu de hauteur : la sphère serait
