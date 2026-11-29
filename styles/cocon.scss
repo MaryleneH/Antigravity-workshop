@@ -783,14 +783,239 @@ body.accueil .co .pied{margin-top:-56px;}
   @media (min-width:641px) and (max-width:780px){
     .envie-bas{flex-direction:column;align-items:flex-start;gap:10px;}
   }
-  /* Petits téléphones : le grand titre de l'accueil suit la largeur de l'écran et garde ainsi les mêmes
-     retours à la ligne qu'à 390 px (sinon, à 360 px, le point final passait seul à la ligne) ; les autres
-     titres peuvent passer à la ligne, l'annonce se resserre. */
+  /* Petits téléphones : les titres peuvent passer à la ligne, l'annonce se resserre.
+     (Le grand titre de l'accueil a ses propres tailles : voir le bloc « Accueil : la scène ».) */
   @media (max-width:380px){
-    #titre-ouverture{font-size:min(2.7rem,12.2vw);}
     .insecable{white-space:normal;}
     .annonce{gap:8px;font-size:.8rem;}
     .annonce-etiquette{padding:7px 10px;letter-spacing:.06em;}
+  }
+}
+
+/* =====================================================================================
+   Accueil : la scène — la sphère des romans et le parcours du lecteur
+   (reprise de la maquette _maquettes/cocon-en-orbite.html ; son script : _includes/cocon-orbite-script.html)
+
+   Idée de mise en page : sous le menu, un seul écran. La sphère à droite, le titre à gauche,
+   la question du parcours en bas. Choisir une envie transforme la scène : la sphère se rapproche
+   et une fiche présente le roman de l'étape, avec Précédent / Suivant.
+   Trois états, portés par l'attribut data-etat de la section : repos, parcours, fin.
+
+   Ce bloc doit rester le dernier (juste avant la règle sur les animations réduites) : à égalité,
+   ses règles l'emportent alors sur celles du thème, comme dans la maquette.
+   ===================================================================================== */
+.co{
+  /* La scène remplit ce qui reste du premier écran sous le menu. --menu : la distance de la scène au haut de la page,
+     mesurée par le script (Quarto décale la page sous son menu, après coup) ; 96 px en attendant cette mesure. */
+  .orbite{position:relative;height:calc(100vh - var(--menu,96px));height:calc(100svh - var(--menu,96px));min-height:580px;max-height:940px;overflow:clip;
+    -webkit-user-select:none;user-select:none;}
+
+  /* En haut et en bas, la scène se fond dans la page : une carte agrandie n'est jamais coupée net. */
+  .orbite::before,.orbite::after{content:"";position:absolute;z-index:1;left:0;right:0;height:64px;pointer-events:none;}
+  .orbite::before{top:0;background:linear-gradient(to bottom,var(--creme),rgba(255,240,229,0));}
+  .orbite::after{bottom:0;height:96px;background:linear-gradient(to top,var(--creme),rgba(255,240,229,0));}
+
+  /* ----- La sphère (scène en 3D) ----- */
+  .orb-scene{position:absolute;inset:0;perspective:var(--persp,1600px);perspective-origin:var(--ox,50%) var(--oy,50%);cursor:grab;
+    touch-action:pan-y;}   /* au doigt : glisser de côté fait tourner la sphère ; de haut en bas, la page défile normalement */
+  .orb-scene.glisse{cursor:grabbing;}
+  .orb-monde{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;will-change:transform;}
+  .orb-carte{position:absolute;left:calc(var(--cw,200px) / -2);top:calc(var(--ch,300px) / -2);width:var(--cw,200px);height:var(--ch,300px);
+    transform-style:preserve-3d;cursor:pointer;}
+  /* Deux faces par carte : la couverture, et un dos uni à la teinte du roman (ce que l'on aperçoit de l'autre côté de la sphère). */
+  .orb-carte .recto,.orb-carte .verso{position:absolute;inset:0;width:100%;height:100%;max-width:none;border-radius:calc(var(--cw,200px) * .04);
+    -webkit-backface-visibility:hidden;backface-visibility:hidden;transition:opacity .5s ease;}
+  .orb-carte .recto{object-fit:cover;background:var(--t,var(--peche));box-shadow:0 0 0 1px rgba(62,36,31,.12);}
+  .orb-carte .verso{transform:rotateY(180deg);background:color-mix(in srgb,var(--t,#DB5B46) 26%,var(--peche-clair));}
+  /* Pendant un parcours : le roman de l'étape en pleine lumière, les autres romans du parcours en retrait (« attend »),
+     ceux qui n'en font pas partie presque effacés (« hors »). */
+  .orb-carte.attend .recto{opacity:.46;}
+  .orb-carte.attend .verso{opacity:.55;}
+  .orb-carte.hors .recto{opacity:.11;}
+  .orb-carte.hors .verso{opacity:.28;}
+  /* ----- La vedette : le visuel du nouveau roman, bien plus grand qu'une couverture -----
+     Une grande carte plate dépasserait de la sphère et la déformerait. La photo est donc découpée en bandes verticales
+     (.vedette-pan), chacune posée à plat sur la sphère : ensemble, elles en épousent la courbure, comme une affiche
+     collée sur un globe. Elle prend la place de six cartes (trois de large, sur les deux anneaux du milieu).
+     L'étiquette et la flèche sont dessinées « en grand » (× --k) : au repos, la sphère est vue de loin et tout y paraît --k fois plus petit. */
+  .orb-vedette{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;cursor:pointer;}
+  .vedette-pan{position:absolute;left:calc(var(--pw,100px) / -2);top:calc(var(--vh,450px) / -2);width:var(--pw,100px);height:var(--vh,450px);transform-style:preserve-3d;}
+  .vedette-pan .recto,.vedette-pan .verso{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:opacity .5s ease;}
+  .vedette-pan .recto{overflow:hidden;background-color:var(--t,var(--peche));background-repeat:no-repeat;
+    box-shadow:inset 0 calc(var(--k,3) * 2.5px) 0 var(--papier),inset 0 calc(var(--k,3) * -2.5px) 0 var(--papier);}   /* le cadre clair, en haut et en bas */
+  .vedette-pan .verso{transform:rotateY(180deg);background:color-mix(in srgb,var(--t,#DB5B46) 26%,var(--peche-clair));}
+  .vedette-pan.premier .recto{border-radius:calc(var(--k,3) * 9px) 0 0 calc(var(--k,3) * 9px);
+    box-shadow:inset 0 calc(var(--k,3) * 2.5px) 0 var(--papier),inset 0 calc(var(--k,3) * -2.5px) 0 var(--papier),inset calc(var(--k,3) * 2.5px) 0 0 var(--papier);}
+  .vedette-pan.dernier .recto{border-radius:0 calc(var(--k,3) * 9px) calc(var(--k,3) * 9px) 0;
+    box-shadow:inset 0 calc(var(--k,3) * 2.5px) 0 var(--papier),inset 0 calc(var(--k,3) * -2.5px) 0 var(--papier),inset calc(var(--k,3) * -2.5px) 0 0 var(--papier);}
+  /* L'étiquette et la flèche sont larges comme plusieurs bandes. Chaque bande en porte donc une copie complète, décalée
+     pour ne laisser voir que sa tranche (comme pour la photo) : posées par-dessus en 3D, elles passeraient derrière certaines bandes. */
+  .vedette-habillage{position:absolute;top:0;left:calc(var(--pwn,100px) * var(--i,0) * -1);width:calc(var(--pwn,100px) * var(--n,6));height:100%;transition:opacity .3s ease;}
+  .vedette-mot{position:absolute;left:calc(var(--k,3) * 12px);top:calc(var(--k,3) * 12px);padding:calc(var(--k,3) * 7px) calc(var(--k,3) * 12px);border-radius:999px;background:var(--brique);color:#fff;
+    font:700 calc(var(--k,3) * 11px)/1 var(--texte);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+  .vedette-rond{position:absolute;right:calc(var(--k,3) * 12px);bottom:calc(var(--k,3) * 12px);display:grid;place-items:center;width:calc(var(--k,3) * 36px);height:calc(var(--k,3) * 36px);border-radius:50%;background:var(--terracotta);color:#fff;}
+  .vedette-rond .ico{width:calc(var(--k,3) * 18px);height:calc(var(--k,3) * 18px);}
+  /* Pendant un parcours, la vedette s'efface comme les romans qui n'en font pas partie. */
+  .orbite:not([data-etat="repos"]) .vedette-pan .recto{opacity:.12;}
+  .orbite:not([data-etat="repos"]) .vedette-pan .verso{opacity:.28;}
+  .orbite:not([data-etat="repos"]) .vedette-habillage{opacity:0;}
+
+  /* L'ombre portée de la sphère, au repos */
+  .orb-ombre{position:absolute;left:var(--ox,50%);top:calc(var(--oy,50%) + var(--rayon,300px) * 1.13);width:calc(var(--rayon,300px) * 1.5);height:calc(var(--rayon,300px) * .15);
+    translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(62,36,31,.2),rgba(62,36,31,0));pointer-events:none;transition:opacity .4s ease;}
+  .orbite:not([data-etat="repos"]) .orb-ombre{opacity:0;}
+
+  /* ----- Au repos : l'annonce, le titre, la signature ----- */
+  /* Ces textes sont posés au-dessus de la scène : ils laissent passer les gestes, sauf sur leurs liens et leurs boutons. */
+  .orb-texte,.orb-signature,.orb-barre{pointer-events:none;}
+  .orb-texte a,.barre-ligne{pointer-events:auto;}
+  .orb-texte{position:absolute;z-index:2;left:max(40px,calc((100% - 1200px) / 2));top:clamp(14px,4.5vh,46px);width:min(470px,37%);
+    transition:opacity .4s ease .1s,translate .4s ease .1s,visibility 0s;}
+  .orb-texte .annonce{margin-bottom:22px;}
+  .orb-texte h1{font-size:clamp(2.4rem,4.1vw,3.75rem);}
+  /* Sous 380 px, le thème laisse les titres se couper (.insecable) ; pas celui-ci : « du bien. » reste d'un seul tenant. */
+  .orb-texte .insecable{white-space:nowrap;}
+  .orb-texte .chapo{margin-top:20px;}
+  .orb-signature{position:absolute;z-index:2;left:max(40px,calc((100% - 1200px) / 2));bottom:clamp(104px,18vh,156px);margin:0;
+    transition:opacity .4s ease .1s,visibility 0s;}
+  .orb-signature .signature-nom{font-size:3.7rem;}
+  .orbite:not([data-etat="repos"]) .orb-texte,
+  .orbite:not([data-etat="repos"]) .orb-signature{opacity:0;visibility:hidden;transition:opacity .25s ease,translate .25s ease,visibility 0s .25s;}
+  .orbite:not([data-etat="repos"]) .orb-texte{translate:0 -10px;}
+
+  /* ----- Le départ du parcours : la question et les cinq envies ----- */
+  .orb-barre{position:absolute;z-index:3;left:50%;bottom:clamp(12px,2.6vh,26px);translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:10px;
+    width:max-content;max-width:calc(100% - 28px);transition:opacity .3s ease,visibility 0s;}
+  .barre-question{font-family:var(--titre);font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.1;text-align:center;
+    text-shadow:0 0 12px var(--creme),0 0 5px var(--creme),0 0 2px var(--creme);}   /* reste lisible quand une carte passe derrière */
+  .orbite:not([data-etat="repos"]) .barre-question{opacity:0;visibility:hidden;}   /* on y a répondu : elle laisse sa place à la fiche */
+  .barre-ligne{display:flex;align-items:center;gap:4px;max-width:100%;padding:6px;border-radius:999px;background:rgba(255,250,245,.8);border:1px solid rgba(62,36,31,.08);
+    -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 18px 38px -22px rgba(62,36,31,.55);}
+  .barre-envies{display:flex;align-items:center;gap:4px;}
+  .envie-puce{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 15px 0 7px;border:0;border-radius:999px;background:transparent;
+    font:600 .96rem/1 var(--texte);color:var(--cacao);white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s;}
+  .envie-puce .envie-rond{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--fond,var(--peche));color:var(--cacao);}
+  .envie-puce .envie-rond .ico{width:19px;height:19px;}
+  .envie-puce i{font-style:normal;font-weight:500;font-size:.8rem;color:var(--cacao-doux);font-variant-numeric:tabular-nums;}
+  .envie-puce:hover{background:var(--peche-clair);}
+  .envie-puce[aria-pressed="true"]{background:var(--cacao);color:var(--creme);}
+  .envie-puce[aria-pressed="true"] i{color:var(--peche);}
+  .barre-sep{flex:none;width:1px;height:22px;margin-inline:6px;background:rgba(62,36,31,.16);}
+  .barre-surprise{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 12px;border:0;border-radius:999px;background:transparent;
+    font:600 .96rem/1 var(--texte);color:var(--brique);white-space:nowrap;cursor:pointer;transition:background-color .2s;}
+  .barre-surprise:hover{background:var(--peche-clair);}
+
+  /* ----- La fiche : un roman par étape -----
+     Elle est centrée dans une « zone » qui va du haut de la scène jusqu'aux envies : elle n'en sort jamais,
+     quelle que soit la longueur du titre ou la hauteur de l'écran. */
+  .orb-fiche-zone{position:absolute;z-index:4;right:max(40px,calc((100% - 1200px) / 2));top:10px;bottom:var(--sous-fiche,120px);width:min(410px,37%);
+    display:flex;align-items:center;pointer-events:none;}
+  .orb-fiche{position:relative;width:100%;max-height:100%;pointer-events:auto;
+    display:flex;flex-direction:column;gap:14px;padding:22px 26px 20px;border-radius:var(--r-l);background:var(--papier);border:1px solid rgba(62,36,31,.08);box-shadow:var(--ombre);
+    -webkit-user-select:text;user-select:text;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s;}
+  .orbite:not([data-etat="repos"]) .orb-fiche{opacity:1;visibility:visible;transition:opacity .45s ease .2s,visibility 0s;}
+  /* L'en-tête et les boutons de la fiche restent toujours visibles ; si la place manque (petit écran), seul le texte défile. */
+  .orb-fiche > *{flex:none;}
+  .orb-fiche > .fiche-corps{flex:0 1 auto;min-height:3.4em;overflow-y:auto;overscroll-behavior:contain;}
+  .orb-fiche.libre .fiche-progres{display:none;}
+  .fiche-tete{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .fiche-parcours{display:flex;align-items:center;gap:10px;font-size:.98rem;font-weight:700;}
+  .fiche-parcours .envie-rond{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--fond,var(--peche));}
+  .fiche-parcours .envie-rond .ico{width:20px;height:20px;}
+  .fiche-fermer{display:grid;place-items:center;flex:none;width:42px;height:42px;margin:-4px -10px -4px 0;border:0;border-radius:50%;background:transparent;color:var(--cacao);cursor:pointer;transition:background-color .2s;}
+  .fiche-fermer:hover{background:var(--peche-clair);}
+  .fiche-fermer .ico{width:20px;height:20px;}
+  .fiche-avance{display:flex;align-items:center;gap:12px;}
+  .fiche-progres{display:flex;flex:1;gap:4px;margin:0;padding:0;list-style:none;}
+  .fiche-progres li{flex:1;height:5px;border-radius:3px;background:rgba(62,36,31,.14);}
+  .fiche-progres li.vu{background:var(--cacao-doux);}
+  .fiche-progres li.ici{background:var(--terracotta);}
+  .fiche-etape{flex:none;font-size:.86rem;font-weight:600;color:var(--cacao-doux);font-variant-numeric:tabular-nums;}
+  .fiche-corps{display:flex;flex-direction:column;gap:9px;}
+  .orb-fiche h2{font-size:clamp(1.42rem,2.05vw,1.78rem);line-height:1.14;}
+  /* Quarto donne 1 rem de marge au premier h2 de la première section d'une page : c'est le titre de la fiche. */
+  .orb-fiche h2{margin-top:0 !important;}
+  .fiche-genre{font-size:.95rem;font-weight:600;color:var(--brique);}
+  .fiche-sujet{display:flex;align-items:center;gap:8px;font-size:.92rem;color:var(--cacao-doux);}
+  .fiche-sujet .ico{color:var(--terracotta);}
+  .fiche-accroche{font-size:1.02rem;line-height:1.5;text-wrap:pretty;}
+  .fiche-actions{display:flex;flex-direction:column;gap:8px;}
+  .fiche-boutons{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;}
+  .fiche-actions .bouton{min-height:50px;}
+  .fiche-extrait{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;color:var(--brique);text-underline-offset:.2em;}
+  .fiche-suite{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-top:10px;border-top:1px solid rgba(62,36,31,.1);font-size:.9rem;color:var(--cacao-doux);}
+  .fiche-suite .envie-puce{min-height:38px;padding:0 13px 0 5px;font-size:.88rem;background:var(--creme);}
+  .fiche-suite .envie-puce:hover{background:var(--peche-clair);}
+  .fiche-suite .envie-puce .envie-rond{width:28px;height:28px;}
+  .fiche-autre{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;font:700 1rem/1 var(--texte);color:var(--brique);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;}
+  .fiche-pied{display:flex;justify-content:space-between;gap:10px;}
+  .fiche-pas{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:1.5px solid rgba(62,36,31,.22);border-radius:999px;background:transparent;
+    font:600 .95rem/1 var(--texte);color:var(--cacao);cursor:pointer;transition:background-color .2s;}
+  .fiche-pas:hover{background:var(--peche-clair);}
+  .fiche-pas-suite{margin-left:auto;border-color:transparent;background:var(--peche);}
+  .fiche-pas-suite:hover{background:var(--peche-vif);}
+  .fiche-pas[disabled]{opacity:.38;cursor:default;background:transparent;}
+  .fiche-pas[hidden]{display:none;}
+  .ico.retourne{rotate:180deg;}
+
+  /* ----- Écrans peu hauts (ordinateur portable) ----- */
+  @media (min-width:1024px) and (max-height:760px){
+    .orb-texte h1{font-size:clamp(2.3rem,3.7vw,3.3rem);}
+    .orb-texte .annonce{margin-bottom:16px;}
+    .orb-signature{display:none;}
+    .orb-fiche{gap:10px;padding:16px 24px 15px;}
+    .orb-fiche h2{font-size:1.36rem;}
+    .fiche-accroche{font-size:.97rem;line-height:1.45;}
+    .fiche-actions .bouton{min-height:46px;}
+  }
+
+  /* ----- Tablette et téléphone : le titre en haut, la sphère au milieu, les envies en bas ----- */
+  @media (max-width:1023px){
+    .orbite{min-height:560px;}
+    .orb-texte{left:40px;right:40px;top:8px;width:auto;}
+    .orb-texte .annonce{margin-bottom:14px;}
+    .orb-texte h1{font-size:clamp(2.1rem,6.4vw,3.4rem);}
+    .orb-texte .chapo{margin-top:12px;max-width:none;font-size:1.08rem;}
+    .orb-signature{display:none;}
+    .orb-barre{left:0;right:0;translate:none;width:auto;max-width:none;bottom:12px;padding-inline:14px;}
+    .barre-ligne{flex-wrap:wrap;justify-content:center;gap:7px;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;}
+    .barre-envies{flex-wrap:wrap;justify-content:center;gap:7px;}
+    .barre-sep{display:none;}
+    .envie-puce,.barre-surprise{min-height:44px;background:var(--papier);border:1px solid rgba(62,36,31,.1);box-shadow:var(--ombre-douce);}
+    .envie-puce{padding:0 13px 0 6px;}
+    .envie-puce .envie-rond{width:30px;height:30px;}
+    /* La fiche devient un volet posé en bas de l'écran ; les envies lui laissent la place. */
+    .orb-fiche-zone{left:12px;right:12px;top:auto;bottom:12px;width:auto;height:var(--volet,62%);align-items:flex-end;}
+    .orb-fiche{gap:10px;padding:16px 18px 14px;border-radius:26px;}
+    .orbite:not([data-etat="repos"]) .orb-barre{opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s;}
+    .orb-fiche h2{font-size:clamp(1.3rem,5.4vw,1.6rem);}
+    .fiche-accroche{font-size:.98rem;line-height:1.45;}
+    .fiche-actions .bouton{min-height:48px;padding:8px 22px;line-height:1.2;text-align:center;}
+    .fiche-etape{font-size:.82rem;}
+  }
+  @media (max-width:640px){
+    .orb-texte{left:20px;right:20px;}
+    .orb-texte h1{font-size:clamp(2rem,9.4vw,2.7rem);}
+    .orb-texte .chapo{font-size:1rem;}
+    .barre-question{font-size:1.18rem;}
+    .envie-puce i{display:none;}
+  }
+  /* Téléphone à l'écran court (ou navigateur intégré d'une application) : la sphère passe avant la phrase d'accroche. */
+  @media (max-width:640px) and (max-height:690px){
+    .orb-texte .chapo{display:none;}
+    .orb-texte .annonce{margin-bottom:10px;}
+    .orb-fiche{gap:8px;padding:12px 16px;}
+    /* Le titre et l'accroche : un peu plus petits ici que dans la maquette. Le site écrit 6 % plus gros
+       (17 px de base contre 16), et sur ces écrans la fiche n'a pas la place d'un texte plus gros. */
+    .orb-fiche h2{font-size:1.15rem;}
+    .fiche-corps{gap:6px;}
+    .fiche-accroche{font-size:.875rem;line-height:1.4;}
+    .fiche-actions .bouton{min-height:44px;}
+    .fiche-pas{min-height:42px;}
+    .fiche-fermer{width:38px;height:38px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .orb-carte .recto,.orb-carte .verso,.vedette-pan .recto,.vedette-pan .verso,.vedette-habillage,.orb-texte,.orb-signature,.orb-barre,.orb-fiche,.orb-ombre{transition:none !important;}
   }
 }
 
