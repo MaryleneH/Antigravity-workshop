@@ -142,7 +142,9 @@ format:
 
 <script>
 /* La lettre d'information a désormais sa propre page (Le Cercle des Intimes) : les anciens liens vers le bas
-   de l'accueil (index.html#lettre, #newsletter) y mènent toujours. */
-if (/^#(lettre|newsletter)$/.test(window.location.hash)) { window.location.replace('cercle-des-intimes.html'); }
+   de l'accueil (index.html#lettre, #newsletter) y mènent toujours, à l'arrivée comme depuis l'accueil déjà ouvert. */
+function versLaLettre() { if (/^#(lettre|newsletter)$/.test(window.location.hash)) { window.location.replace('cercle-des-intimes.html'); } }
+versLaLettre();
+window.addEventListener('hashchange', versLaLettre);
 </script>
 ```
