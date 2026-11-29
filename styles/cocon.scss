@@ -929,6 +929,16 @@ body.accueil .co .pied{margin-top:-56px;}
     .orb-texte .chapo{font-size:1rem;}
     .barre-question{font-size:1.18rem;}
     .envie-puce i{display:none;}
+    /* Sur téléphone, c'est la hauteur qui limite la sphère : on lui rend de la place. L'annonce s'efface (la vedette et la
+       partie « nouveau roman », juste en dessous, disent la même chose) et les envies tiennent sur une seule ligne, que
+       l'on fait défiler du doigt comme les filtres de la page Romans : la sphère gagne la place de deux rangées. */
+    .orb-texte .annonce{display:none;}
+    .orb-barre{padding-inline:0;}
+    .barre-ligne,.barre-envies{flex-wrap:nowrap;}
+    .barre-ligne{justify-content:flex-start;width:100%;overflow-x:auto;padding:4px 20px 12px;scrollbar-width:none;}
+    .barre-ligne::-webkit-scrollbar{display:none;}
+    .barre-ligne > :first-child{margin-left:auto;}   /* la ligne reste centrée si tout tient, et calée à gauche quand elle défile */
+    .barre-ligne > :last-child{margin-right:auto;}
   }
   /* Téléphone à l'écran court (ou navigateur intégré d'une application) : la sphère passe avant la phrase d'accroche. */
   @media (max-width:640px) and (max-height:690px){
