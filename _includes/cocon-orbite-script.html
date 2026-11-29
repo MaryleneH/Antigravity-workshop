@@ -49,6 +49,24 @@
       '<span class="envie-rond">' + ico('i-' + it.id) + '</span>' + h(it.court) + '<i>' + it.etapes.length + '</i></button>';
   }).join('');
 
+  /* ----- La mémoire du parcours, pour la barre de parcours des pages de romans -----
+     À chaque étape d'un parcours par envie, la scène note ce parcours dans la mémoire de l'onglet (sessionStorage). Sur la page
+     d'un roman ou d'un extrait du parcours, la barre de parcours (_includes/barre-parcours.html) le retrouve et propose la suite.
+     Les adresses sont des chemins lus sur la page, aucune n'est écrite en dur : le site marche aussi servi ailleurs qu'à la racine.
+     La mémoire peut être refusée (navigation privée, réglages du navigateur) : il n'y a alors pas de barre, rien d'autre ne change. */
+  var MEMOIRE = 'mg-parcours';
+  function chemin(adresse) { return adresse ? new URL(adresse, location.href).pathname : null; }
+  function memoriser(it, i) {
+    try {
+      sessionStorage.setItem(MEMOIRE, JSON.stringify({ id: it.id, nom: it.nom, fond: it.fond, i: i, accueil: location.pathname,
+        etapes: it.etapes.map(function (l) { return { titre: l.titre, page: chemin(l.page), extrait: chemin(l.extrait) }; }) }));
+    } catch (e) { /* mémoire refusée : pas de barre de parcours */ }
+  }
+  function oublier() { try { sessionStorage.removeItem(MEMOIRE); } catch (e) { /* idem */ } }
+  /* La page du Cercle des Intimes, où mène la fin de tout parcours : son adresse est celle du lien du menu. */
+  var lienLettre = document.querySelector('a[href$="cercle-des-intimes.html"]');
+  var LETTRE = lienLettre ? lienLettre.href : chemin('cercle-des-intimes.html');
+
   /* ----- La sphère -----
      Quatre anneaux de cartes. Chaque roman figure sur deux cartes diamétralement opposées :
      de quelque côté que l'on regarde la sphère, toute la collection est sur sa face visible. */
@@ -233,6 +251,7 @@
     if (it.libre) { i = (i % n + n) % n; }   // promenade libre : après le dernier roman, on revient au premier
     i = Math.max(0, Math.min(i, n));          // i === n : la fin du parcours
     etat.iti = it; etat.i = i; etat.fin = i === n;
+    if (it.libre) { oublier(); } else { memoriser(it, i); }   // la promenade libre n'a pas de suite : pas de barre de parcours
     var livre = etat.fin ? null : it.etapes[i], devant = livre ? carteProche(livre) : null;
     cartes.forEach(function (c) {
       var membre = it.libre || it.etapes.indexOf(c.livre) >= 0;
@@ -247,6 +266,7 @@
   }
   function quitter() {
     etat.iti = null; etat.fin = false;
+    oublier();   // parcours abandonné : la barre ne doit pas réapparaître plus tard sur les pages de ses romans
     cartes.forEach(function (c) { c.el.classList.remove('hors', 'attend'); });
     document.querySelectorAll('#barreEnvies .envie-puce').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     orbite.dataset.etat = 'repos';
@@ -281,7 +301,7 @@
       /* Dernière étape de tout parcours : la lettre d'information. */
       texte = '<h2 id="ficheTitre">Vous avez fait le tour</h2>' +
         '<p class="fiche-accroche">' + h('Vous avez vu les ' + romans(n) + ' de ce parcours. Soyez les premiers informés des nouvelles sorties et du contenu exclusif.') + '</p>';
-      actions = '<div class="fiche-boutons"><a class="bouton bouton-cacao" href="/cercle-des-intimes.html">' + ico('i-coeur') + 'Rejoindre le Cercle des Intimes</a></div>' +
+      actions = '<div class="fiche-boutons"><a class="bouton bouton-cacao" href="' + h(LETTRE) + '">' + ico('i-coeur') + 'Rejoindre le Cercle des Intimes</a></div>' +
         '<button class="fiche-autre" type="button" data-autre>Choisir une autre envie</button>';
     }
     $('#ficheCorps').innerHTML = texte;
