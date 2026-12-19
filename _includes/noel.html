@@ -1,0 +1,161 @@
+<!-- Le décor de Noël : une couche de décorations posée sur le site, sans rien y changer.
+     - La guirlande lumineuse sous le menu, le bonnet sur le logo, une neige légère, le pied de page enneigé avec ses
+       vœux, et sur l'accueil un nœud de ruban sur la carte du nouveau roman.
+     - Il s'allume tout seul du 1er décembre au 6 janvier (date de l'appareil du visiteur), chaque année.
+       Pour le voir à une autre date : ajouter ?noel=1 à l'adresse d'une page ; ?noel=0 le cache.
+     - Les décorations ne prennent aucune place dans la page et ne captent aucun clic : elles sont ajoutées par ce script
+       (rien dans les pages elles-mêmes), ignorées par les lecteurs d'écran, absentes à l'impression. La neige ne tombe
+       pas si le visiteur a demandé moins d'animations, ni sur la page qui a déjà sa neige, ni sur les filtres photo.
+     - Pour retirer le décor : enlever ce fichier et styles/noel.scss de _quarto.yml.
+     Style : styles/noel.scss (toutes ses règles commencent par html.noel). -->
+<script>
+(function () {
+  'use strict';
+  var demande = /[?&]noel=([01])/.exec(location.search);
+  var jour = new Date(), mois = jour.getMonth(), quantieme = jour.getDate();
+  var saison = mois === 11 || (mois === 0 && quantieme <= 6);
+  if (demande ? demande[1] === '0' : !saison) { return; }
+  document.documentElement.classList.add('noel');
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Tirages réguliers d'une page à l'autre (même pied de page enneigé à chaque visite). */
+  function hasard(graine) { return function () { graine |= 0; graine = graine + 0x6D2B79F5 | 0; var t = Math.imul(graine ^ graine >>> 15, 1 | graine); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function decor(balise, classe, parent, avant) {
+    var el = document.createElement(balise); el.className = classe; el.setAttribute('aria-hidden', 'true');
+    if (avant) { parent.insertBefore(el, parent.firstChild); } else { parent.appendChild(el); }
+    return el;
+  }
+  function redessiner(cible, dessin) {
+    var attente = 0;
+    function plus_tard() { if (!attente) { attente = requestAnimationFrame(function () { attente = 0; dessin(); }); } }
+    dessin();
+    if ('ResizeObserver' in window) { new ResizeObserver(plus_tard).observe(cible); } else { window.addEventListener('resize', plus_tard); }
+  }
+  var r1 = function (n) { return Math.round(n * 10) / 10; };
+
+  /* ---------- 1. La guirlande lumineuse, accrochée sous la pilule du menu ---------- */
+  var menu = document.querySelector('#quarto-header > nav.navbar');
+  if (menu) {
+    /* En tête du menu : le menu déroulant du téléphone, ajouté après, passe devant elle. */
+    var guirlande = decor('div', 'noel-guirlande', menu, true);
+    var COULEURS = ['rouge', 'or', 'vert', 'rose'], TEINTE = { rouge: '#E5402C', or: '#FFC23A', vert: '#4C9E57', rose: '#FF7D97' };
+    redessiner(menu, function () {
+      var W = menu.offsetWidth, H = menu.offsetHeight; if (!W || !H) { return; }
+      /* Sur téléphone, le titre de la page commence juste sous le menu : la guirlande y est plus courte et plus haute,
+         pour ne jamais toucher le texte. */
+      var petit = window.innerWidth <= 640 || W < 600, e = petit ? 0.64 : 1;   // 640 px : la mise en page « téléphone » du site
+      var debut = H * 0.3, fin = W - H * 0.3;                 // la guirlande part et finit sur les bouts arrondis
+      var n = Math.max(2, Math.round((fin - debut) / (petit ? 56 : 94))), pas = (fin - debut) / n;
+      var creux = petit ? 2.5 : 7.5, haut = petit ? 2 : 3;     // profondeur de chaque feston ; le fil longe le bord
+      guirlande.style.top = 'calc(100% - ' + (petit ? 7 : 4) + 'px)';
+      var fil = 'M' + r1(debut) + ' ' + haut, ampoules = '', k = 0;
+      for (var i = 0; i < n; i++) {
+        var a = debut + i * pas, b = a + pas, c = a + pas / 2, cy = haut + 2 * creux;
+        fil += ' Q' + r1(c) + ' ' + cy + ' ' + r1(b) + ' ' + haut;
+        [0.3, 0.7].forEach(function (t) {
+          var x = (1 - t) * (1 - t) * a + 2 * (1 - t) * t * c + t * t * b;
+          var y = (1 - t) * (1 - t) * haut + 2 * (1 - t) * t * cy + t * t * haut;
+          var pente = Math.atan2(2 * (1 - t) * (cy - haut) + 2 * t * (haut - cy), 2 * (1 - t) * (c - a) + 2 * t * (b - c)) * 180 / Math.PI;
+          var coul = COULEURS[k % COULEURS.length];
+          ampoules += '<g class="noel-ampoule noel-' + coul + '" style="--i:' + k + '" transform="translate(' + r1(x) + ' ' + r1(y) + ') rotate(' + r1(pente * 0.55) + ') scale(' + e + ')">' +
+            '<circle class="noel-halo" cx="0" cy="8" r="9" fill="url(#noel-halo-' + coul + ')"/>' +
+            '<rect class="noel-douille" x="-2.3" y="-0.6" width="4.6" height="3.8" rx="1.1"/>' +
+            '<path class="noel-verre" fill="' + TEINTE[coul] + '" d="M0 2.6C3.7 2.6 4.3 6.4 3.5 8.9C2.8 11.1 1.3 12.8 0 12.8S-2.8 11.1-3.5 8.9C-4.3 6.4-3.7 2.6 0 2.6Z"/>' +
+            '<ellipse class="noel-reflet" cx="-1.3" cy="6.5" rx="0.9" ry="1.9"/></g>';
+          k++;
+        });
+      }
+      var hauteur = Math.ceil(haut + creux + 14 * e + 8);
+      var halos = COULEURS.map(function (coul) {
+        return '<radialGradient id="noel-halo-' + coul + '"><stop offset="0" stop-color="' + TEINTE[coul] + '" stop-opacity=".55"/><stop offset="1" stop-color="' + TEINTE[coul] + '" stop-opacity="0"/></radialGradient>';
+      }).join('');
+      guirlande.style.height = hauteur + 'px';
+      guirlande.innerHTML = '<svg xmlns="' + NS + '" width="' + W + '" height="' + hauteur + '" viewBox="0 0 ' + W + ' ' + hauteur + '" focusable="false">' +
+        '<defs>' + halos + '</defs><path class="noel-fil" d="' + fil + '"/>' + ampoules + '</svg>';
+    });
+  }
+
+  /* ---------- 2. Le bonnet de Père Noël, sur le logo ---------- */
+  var logo = document.querySelector('#quarto-header .navbar-brand-logo');
+  if (logo && logo.parentElement) {
+    /* Le bonnet est posé à côté du lien du logo, et non dedans : ce lien coupe tout ce qui dépasse de son cadre
+       (overflow:hidden), ce qui aurait coupé le haut du bonnet. Sa place suit celle du portrait.
+       Le bord de fourrure couvre le haut du portrait ; la pointe retombe sur le côté, sans dépasser du haut de l'écran. */
+    var porteLogo = logo.parentElement, bonnet = decor('span', 'noel-bonnet', porteLogo);
+    redessiner(porteLogo, function () {
+      var portrait = [].filter.call(logo.querySelectorAll('img'), function (i) { return i.offsetWidth > 0; })[0] || logo;
+      var a = portrait.getBoundingClientRect(), c = porteLogo.getBoundingClientRect(); if (!a.width) { return; }
+      bonnet.style.width = r1(a.width * 0.96) + 'px';
+      bonnet.style.left = r1(a.left - c.left - a.width * 0.04) + 'px';
+      bonnet.style.top = r1(a.top - c.top - a.width * 0.3) + 'px';
+    });
+    bonnet.innerHTML =
+      '<svg xmlns="' + NS + '" viewBox="0 0 64 48" focusable="false">' +
+      '<defs><linearGradient id="noel-bonnet-rouge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EA4632"/><stop offset="1" stop-color="#A8231A"/></linearGradient>' +
+      '<radialGradient id="noel-bonnet-fourrure" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFE3DC"/></radialGradient></defs>' +
+      '<path d="M8 33C10 20 18 8 31 5C41 2.5 50 7 55 17L52.5 19C49 13 44.5 10.5 40 11.5C45 17.5 47.5 25 48 33Z" fill="url(#noel-bonnet-rouge)"/>' +
+      '<path d="M40 11.5C45 17.5 47.5 25 48 33L42.5 33C42 25.5 40 18.5 35.5 12.8Z" fill="#000" opacity=".13"/>' +
+      '<rect x="4" y="29" width="46" height="12" rx="6" fill="url(#noel-bonnet-fourrure)"/>' +
+      '<circle cx="55" cy="19.5" r="5.6" fill="url(#noel-bonnet-fourrure)"/></svg>';
+  }
+
+  /* ---------- 3. Une neige légère, qui tombe derrière la page ---------- */
+  /* Pas de neige si le visiteur préfère moins d'animations, ni sur la page qui a déjà la sienne (le roman de Noël),
+     ni sur les pages qui filment avec la caméra (les filtres photo : on les reconnaît à leur appel à getUserMedia). */
+  var ce_script = document.currentScript;   // il contient lui-même le mot : on ne le compte pas
+  var filme = [].some.call(document.scripts, function (s) { return s !== ce_script && s.textContent.indexOf('getUserMedia') > -1; });
+  if (!calme && !filme && !document.querySelector('.fpn-snow')) {
+    var neige = decor('div', 'noel-neige', document.body), tirage = hasard(1225);
+    var nombre = Math.max(10, Math.min(22, Math.round(window.innerWidth / 65))), flocons = '';
+    for (var f = 0; f < nombre; f++) {
+      var duree = 14 + tirage() * 12;
+      flocons += '<span class="noel-flocon" style="--x:' + r1(tirage() * 100) + 'vw;--t:' + r1(duree) + 's;--d:-' + r1(tirage() * duree) +
+        's;--s:' + r1(4 + tirage() * 5) + 'px;--o:' + (0.55 + tirage() * 0.35).toFixed(2) + ';--dx:' + Math.round(tirage() * 70 - 35) + 'px"></span>';
+    }
+    neige.innerHTML = flocons;
+  }
+
+  /* ---------- 4. Le pied de page enneigé, et les vœux ---------- */
+  var pied = document.querySelector('.co .pied');
+  if (pied) {
+    var neigePied = decor('div', 'noel-neige-pied', pied, true);
+    redessiner(pied, function () {
+      var W = pied.offsetWidth; if (!W) { return; }
+      var petit = W < 640, base = petit ? 9 : 12, t = hasard(2512), x = 0;
+      var pts = [[W, base]];
+      while (x < W) { x += (petit ? 30 : 40) + t() * (petit ? 36 : 54); pts.push([W - Math.min(x, W), base + 5 + t() * (petit ? 10 : 15)]); pts.push([W - Math.min(x + 16 + t() * 18, W), base]); x += 16 + t() * 18; }
+      var d = 'M0 0H' + W + 'V' + base, prec = pts[0];
+      for (var i = 1; i < pts.length; i++) { var p = pts[i], mx = (prec[0] + p[0]) / 2; d += ' Q' + r1(prec[0]) + ' ' + r1(prec[1]) + ' ' + r1(mx) + ' ' + r1((prec[1] + p[1]) / 2); prec = p; }
+      d += ' L0 ' + r1(prec[1]) + 'Z';
+      var hauteur = base + (petit ? 18 : 24);
+      neigePied.style.height = hauteur + 'px';
+      /* Blanc en haut, à peine bleuté au bord des coulures : du relief, sans contour. */
+      neigePied.innerHTML = '<svg xmlns="' + NS + '" width="' + W + '" height="' + hauteur + '" viewBox="0 0 ' + W + ' ' + hauteur + '" focusable="false">' +
+        '<defs><linearGradient id="noel-neige-degrade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#FFFDFB"/><stop offset="1" stop-color="#D9E4F5"/></linearGradient></defs>' +
+        '<path d="' + d + '" fill="url(#noel-neige-degrade)"/></svg>';
+    });
+    var marque = pied.querySelector('.pied-marque');
+    if (marque) {
+      var voeux = document.createElement('p'); voeux.className = 'noel-voeux';
+      voeux.innerHTML = '<svg class="noel-etoile" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Joyeuses fêtes';
+      marque.appendChild(voeux);
+    }
+  }
+
+  /* ---------- 5. Sur l'accueil : un nœud de ruban sur la carte du nouveau roman ---------- */
+  var cadreNouveau = document.querySelector('.section.nouveau .cadre');
+  if (cadreNouveau && cadreNouveau.querySelector('.t-nouv')) {
+    decor('span', 'noel-noeud', cadreNouveau).innerHTML =
+      '<svg xmlns="' + NS + '" viewBox="0 0 100 82" focusable="false">' +
+      '<defs><linearGradient id="noel-ruban" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A3"/><stop offset="1" stop-color="#E9AE3C"/></linearGradient>' +
+      '<linearGradient id="noel-ruban-sombre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C35A"/><stop offset="1" stop-color="#C98A22"/></linearGradient></defs>' +
+      '<path d="M46 44L31 78L40 72.5L45.5 81L53 46Z" fill="url(#noel-ruban-sombre)"/>' +
+      '<path d="M54 44L69 78L60 72.5L54.5 81L47 46Z" fill="url(#noel-ruban-sombre)"/>' +
+      '<path d="M50 38C37 19 13 12 7.5 26C3 37.5 21 48.5 50 42Z" fill="url(#noel-ruban)"/>' +
+      '<path d="M50 38C63 19 87 12 92.5 26C97 37.5 79 48.5 50 42Z" fill="url(#noel-ruban)"/>' +
+      '<path d="M50 39.5C40 27 25 22.5 18 28C26 26.5 38 31 50 41.5ZM50 39.5C60 27 75 22.5 82 28C74 26.5 62 31 50 41.5Z" fill="#C98A22" opacity=".45"/>' +
+      '<rect x="42.5" y="31.5" width="15" height="15" rx="5" fill="url(#noel-ruban-sombre)"/></svg>';
+  }
+})();
+</script>
