@@ -1,0 +1,75 @@
+/*-- scss:rules --*/
+/* =====================================================================================
+   Décor de Noël — posé par _includes/noel.html, qui l'allume du 1er décembre au 6 janvier.
+   Toutes les règles commencent par html.noel : le reste de l'année, cette feuille n'a aucun effet.
+   Les décorations sont posées par-dessus la page (position absolue ou fixe) : elles ne prennent aucune place,
+   et pointer-events:none laisse passer les clics vers ce qu'elles survolent.
+   ===================================================================================== */
+
+/* ---------- La guirlande lumineuse, accrochée sous la pilule du menu ---------- */
+html.noel .noel-guirlande{position:absolute;left:0;right:0;top:calc(100% - 4px);pointer-events:none;}
+html.noel .noel-guirlande svg{display:block;overflow:visible;}
+html.noel .noel-fil{fill:none;stroke:#2F5B45;stroke-width:1.5;stroke-linecap:round;}
+html.noel .noel-douille{fill:#2F5B45;}
+html.noel .noel-reflet{fill:#fff;opacity:.6;}
+/* Les ampoules scintillent doucement, chacune à son rythme (décalage selon leur rang). */
+html.noel .noel-verre{animation:noel-verre 3.4s ease-in-out infinite;animation-delay:calc(var(--i) * -1.37s);}
+html.noel .noel-halo{animation:noel-halo 3.4s ease-in-out infinite;animation-delay:calc(var(--i) * -1.37s);}
+@keyframes noel-verre{
+  0%,100%{opacity:1;}
+  50%{opacity:.68;}
+}
+@keyframes noel-halo{
+  0%,100%{opacity:1;}
+  50%{opacity:.2;}
+}
+
+/* ---------- Le bonnet de Père Noël, sur le logo ---------- */
+/* Place et taille données par le script, d'après celles du portrait. */
+html.noel #quarto-header .navbar-brand-container{position:relative;}
+html.noel .noel-bonnet{position:absolute;left:0;top:0;width:44px;pointer-events:none;rotate:-8deg;filter:drop-shadow(0 3px 3px rgba(62,36,31,.28));}
+html.noel .noel-bonnet svg{display:block;width:100%;height:auto;}
+
+/* ---------- Une neige légère ---------- */
+/* La neige tombe DERRIÈRE la page : z-index:-1 la place juste au-dessus du fond crème, sous les textes, les images et
+   les cartes. Elle ne passe donc jamais devant un mot. Hors animation (impression, mouvement réduit), les flocons
+   restent invisibles : opacity:0 hors de leur chute. */
+html.noel .noel-neige{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
+html.noel .noel-flocon{position:absolute;top:0;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 40% 38%,#fff 0 38%,rgba(160,186,232,.95) 70%,rgba(160,186,232,0) 100%);
+  animation:noel-chute var(--t) linear var(--d) infinite;will-change:transform;}
+@keyframes noel-chute{
+  0%{transform:translate3d(0,-4vh,0);opacity:0;}
+  10%{opacity:var(--o);}
+  50%{transform:translate3d(var(--dx),50vh,0);}
+  90%{opacity:var(--o);}
+  100%{transform:translate3d(0,104vh,0);opacity:0;}
+}
+
+/* ---------- Le pied de page enneigé, et les vœux ---------- */
+/* La neige suit l'arrondi du haut du pied de page (border-radius hérité). */
+html.noel .noel-neige-pied{position:absolute;left:0;right:0;top:0;z-index:1;border-radius:inherit;overflow:hidden;pointer-events:none;}
+html.noel .noel-neige-pied svg{display:block;}
+html.noel .pied-marque .noel-voeux{display:flex;align-items:center;gap:10px;max-width:none;margin-top:18px;font-family:var(--script);font-size:2.3rem;line-height:1;color:var(--beurre);}
+html.noel .noel-etoile{width:18px;height:18px;flex:none;fill:var(--beurre);}
+
+/* ---------- Le nœud de ruban, sur la carte du nouveau roman (accueil) ---------- */
+/* Posé sur le coin haut droit de la carte : la carte fait au plus 980 px, centrée dans son cadre. */
+html.noel .section.nouveau .cadre{position:relative;}
+html.noel .noel-noeud{position:absolute;z-index:2;top:0;left:calc(50% + min(490px, 50%));width:86px;translate:-80% -44%;rotate:10deg;pointer-events:none;
+  filter:drop-shadow(0 8px 10px rgba(62,20,10,.32));transition:translate .3s;}
+html.noel .noel-noeud svg{display:block;width:100%;height:auto;}
+html.noel .section.nouveau .cadre:has(.t-nouv:hover) .noel-noeud{translate:-80% calc(-44% - 4px);}   /* suit la carte qui se soulève */
+@media (max-width:640px){   /* plus petit et plus au coin : les étiquettes de la carte vont presque jusqu'au bord */
+  html.noel .noel-noeud{width:56px;translate:-66% -54%;}
+  html.noel .section.nouveau .cadre:has(.t-nouv:hover) .noel-noeud{translate:-66% calc(-54% - 4px);}
+}
+
+/* ---------- Moins d'animations, impression ---------- */
+@media (prefers-reduced-motion:reduce){
+  html.noel .noel-neige{display:none;}
+  html.noel .noel-verre,html.noel .noel-halo{animation:none;}
+}
+@media print{
+  html.noel .noel-guirlande,html.noel .noel-bonnet,html.noel .noel-neige,html.noel .noel-neige-pied,html.noel .noel-noeud,html.noel .noel-voeux{display:none !important;}
+}
