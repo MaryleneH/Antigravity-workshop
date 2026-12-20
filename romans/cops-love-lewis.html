@@ -889,7 +889,8 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <!-- Le décor de Noël : une couche de décorations posée sur le site, sans rien y changer.
      - La guirlande lumineuse sous le menu, le bonnet sur le logo, une neige légère (flocons et cristaux), des boules
-       suspendues dans les marges du haut (grands écrans), le pied de page enneigé avec un brin de houx et ses vœux,
+       suspendues en haut de la page (dans les marges sur grand écran, sous le menu sur téléphone et tablette), le pied
+       de page enneigé avec un brin de houx et ses vœux,
        et sur l'accueil la carte du nouveau roman, enneigée, avec un nœud de ruban.
      - Il s'allume tout seul du 1er décembre au 6 janvier (date de l'appareil du visiteur), chaque année.
        Pour le voir à une autre date : ajouter ?noel=1 à l'adresse d'une page ; ?noel=0 le cache.
@@ -1089,33 +1090,53 @@ document.addEventListener('DOMContentLoaded', () => {
       '<rect x="42.5" y="31.5" width="15" height="15" rx="5" fill="url(#noel-ruban-sombre)"/></svg>';
   }
 
-  /* ---------- 6. Des boules de Noël suspendues dans les marges du haut (grands écrans seulement) ---------- */
-  /* Elles pendent du haut de la page, de part et d'autre du contenu, et défilent avec elle. La place libre varie d'une
-     page à l'autre : on la mesure sur la page elle-même, en sondant la marge du bord de l'écran vers le centre jusqu'au
-     premier élément du contenu (texte, image, bloc) présent dans les 200 premiers pixels. Les boules pendent dans la
-     bande libre, à 16 px au moins du contenu, balancement compris. Une boule ne s'affiche que si elle tient dans cette
-     bande : marge étroite, moins de boules ; trop étroite, aucune de ce côté. */
+  /* ---------- 6. Des boules de Noël suspendues en haut de la page ---------- */
+  /* Grands écrans (1100 px et plus) : elles pendent du haut de la page, de part et d'autre du contenu, et défilent avec
+     elle. La place libre varie d'une page à l'autre : on la mesure sur la page elle-même, en sondant la marge du bord de
+     l'écran vers le centre jusqu'au premier élément du contenu (texte, image, bloc) présent dans les 200 premiers pixels.
+     Les boules pendent dans la bande libre, à 16 px au moins du contenu, balancement compris. Une boule ne s'affiche que
+     si elle tient dans cette bande : marge étroite, moins de boules ; trop étroite, aucune de ce côté.
+     Téléphone et tablette, et grand écran dont les marges sont trop étroites pour la moindre boule : elles pendent sous
+     la pilule du menu, comme accrochées à la guirlande (le haut de leur fil est caché derrière la pilule), dans la place
+     libre juste dessous, le plus souvent à côté du titre. Même règle : une boule n'est accrochée que si elle reste à
+     16 px au moins du contenu, et son fil à 8 px, balancement compris ; sinon, elle n'apparaît pas. Elles défilent
+     aussi avec la page. */
   if (menu) {
     var TONS = { rouge: ['#FF8A6E', '#E5402C', '#8F1F12'], or: ['#FFF1B8', '#FFC23A', '#B97A10'], vert: ['#A8DDA0', '#4C9E57', '#22562C'], rose: ['#FFD0DA', '#FF7D97', '#B8445E'] };
     /* côté (g, d) ; place dans la marge (0 : côté bord de l'écran, 1 : côté contenu) ; longueur du fil ; diamètre ; couleur */
     var BOULES = [['g', 0.15, 96, 30, 'or'], ['g', 0.5, 150, 36, 'rouge'], ['g', 0.86, 60, 26, 'vert'],
                   ['d', 0.14, 70, 28, 'rose'], ['d', 0.5, 128, 34, 'vert'], ['d', 0.86, 86, 30, 'rouge']];
+    /* Téléphone et tablette : longueur du fil visible sous la pilule ; diamètre ; couleur. Les boules sont essayées dans
+       cet ordre, chacune à la première place libre en partant du bord de l'écran : au plus quatre, trois d'un même côté,
+       jamais deux de la même couleur d'un même côté.
+       Fils longs et courts mêlés : là où la place est profonde, de longs fils ; sous un titre proche, de courts. */
+    var BOULES_TEL = [[84, 26, 'rouge'], [40, 22, 'or'], [126, 24, 'vert'], [58, 20, 'rose'], [104, 22, 'or'], [28, 22, 'vert'], [150, 26, 'rose'], [70, 24, 'rouge'],
+                      [18, 18, 'or'], [20, 18, 'rouge']];   // les deux dernières, toutes petites : quand le contenu commence juste sous le menu
+    var CACHE = 12;   // le haut du fil, caché derrière la pilule
     var boules = decor('div', 'noel-boules', document.body);
     var contenu = '<svg width="0" height="0" focusable="false"><defs>' + Object.keys(TONS).map(function (c) {
       var t = TONS[c];
       return '<radialGradient id="noel-boule-' + c + '" cx=".36" cy=".32" r=".78"><stop offset="0" stop-color="' + t[0] + '"/><stop offset=".45" stop-color="' + t[1] + '"/><stop offset="1" stop-color="' + t[2] + '"/></radialGradient>';
     }).join('') + '<linearGradient id="noel-calotte" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B98B2E"/><stop offset=".5" stop-color="#F6D77A"/><stop offset="1" stop-color="#B98B2E"/></linearGradient></defs></svg>';
-    BOULES.forEach(function (b, k) {
-      var L = b[2], D = b[3], w = D + 4, cx = w / 2, h = L + D + 6, cy = L + 4 + D / 2, rx = r1(cx - D * 0.18), ry = r1(cy - D * 0.2);
-      contenu += '<span class="noel-boule" style="width:' + w + 'px;--b:' + r1(3.8 + (k % 3) * 0.7) + 's;--bd:-' + r1(k * 1.3) + 's">' +
+    /* Une boule : son fil (longueur L), l'anneau, la boule de diamètre D, son reflet et sa calotte dorée. Celles du
+       téléphone restent cachées tant qu'elles n'ont pas de place. */
+    function boule(L, D, couleur, k, classe) {
+      var w = D + 4, cx = w / 2, h = L + D + 6, cy = L + 4 + D / 2, rx = r1(cx - D * 0.18), ry = r1(cy - D * 0.2);
+      return '<span class="noel-boule' + classe + '" style="width:' + w + 'px;--b:' + r1(3.8 + (k % 3) * 0.7) + 's;--bd:-' + r1(k * 1.3) + 's' + (classe ? ';display:none' : '') + '">' +
         '<svg xmlns="' + NS + '" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" focusable="false">' +
         '<path class="noel-fil-boule" d="M' + cx + ' 0V' + (L + 0.2) + '"/><circle class="noel-fil-boule" cx="' + cx + '" cy="' + (L + 1.6) + '" r="1.5"/>' +
-        '<circle cx="' + cx + '" cy="' + cy + '" r="' + D / 2 + '" fill="url(#noel-boule-' + b[4] + ')"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + D / 2 + '" fill="url(#noel-boule-' + couleur + ')"/>' +
         '<ellipse cx="' + rx + '" cy="' + ry + '" rx="' + r1(D * 0.13) + '" ry="' + r1(D * 0.075) + '" transform="rotate(-38 ' + rx + ' ' + ry + ')" fill="#fff" opacity=".55"/>' +
         '<rect x="' + r1(cx - D * 0.17) + '" y="' + (L + 2.4) + '" width="' + r1(D * 0.34) + '" height="' + r1(Math.max(4, D * 0.17)) + '" rx="1.2" fill="url(#noel-calotte)"/></svg></span>';
-    });
+    }
+    BOULES.forEach(function (b, k) { contenu += boule(b[2], b[3], b[4], k, ''); });
+    BOULES_TEL.forEach(function (b, k) { contenu += boule(CACHE + b[0], b[1], b[2], k, ' noel-boule-tel'); });
+    /* Les deux jeux de boules sont dans le même bloc : les dégradés définis en tête restent ainsi toujours affichés
+       (un dégradé SVG placé dans un bloc masqué ne colore plus rien). */
     boules.innerHTML = contenu; boules.style.display = 'none';
-    var lesBoules = [].slice.call(boules.querySelectorAll('.noel-boule')), enAttente = false, mesure = '', largeur = 0, minuterie = 0;
+    var lesBoules = [].slice.call(boules.querySelectorAll('.noel-boule:not(.noel-boule-tel)'));
+    var lesBoulesTel = [].slice.call(boules.querySelectorAll('.noel-boule-tel'));
+    var enAttente = false, mesure = '', largeur = 0, minuterie = 0, mondeAvant = null, essais = 0;
     /* Largeur libre de la marge, depuis le bord de l'écran. Une colonne est libre si, sur toute sa hauteur, on ne touche
        que le fond (la page, ou un bloc pleine largeur) ; le menu, au centre, arrête la sonde de toute façon. On avance de
        24 px en 24 px, puis on revient de 8 px en 8 px dans le dernier pas : trois fois moins de points à sonder. */
@@ -1135,9 +1156,119 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       return W / 2;
     }
+
+    /* Téléphone et tablette. Ce qui occupe le haut de la page, jusqu'à « bas » (en pixels de la page) : les rectangles
+       des lignes de texte (au plus près des mots, pas tout le bloc qui les contient), des images, dessins et boutons, et
+       des boîtes peintes (fond, bordure, ombre) moins larges que l'écran ; plus larges, ce sont des fonds de page. Le
+       menu et le décor de Noël n'en font pas partie. */
+    function transparente(couleur) { return couleur === 'transparent' || /, 0\)$/.test(couleur); }
+    function peinte(s) {
+      return s.backgroundImage !== 'none' || s.boxShadow !== 'none' || !transparente(s.backgroundColor) ||
+        ['Top', 'Right', 'Bottom', 'Left'].some(function (c) {
+          return parseFloat(s['border' + c + 'Width']) > 0 && s['border' + c + 'Style'] !== 'none' && !transparente(s['border' + c + 'Color']);
+        });
+    }
+    function occupants(bas, W) {
+      var liste = [], sy = window.scrollY, plage = document.createRange();
+      function noter(r) { if (r.width > 0 && r.height > 0 && r.top + sy < bas) { liste.push({ g: r.left, d: r.right, h: r.top + sy, b: r.bottom + sy }); } }
+      var marche = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+        if (n.nodeType === 3) {
+          if (/\S/.test(n.data)) { plage.selectNodeContents(n); [].forEach.call(plage.getClientRects(), noter); }
+          return NodeFilter.FILTER_SKIP;
+        }
+        var classe = n.getAttribute('class') || '';
+        if (n.id === 'quarto-header' || /(^|\s)(noel-|visually-hidden|sr-only)/.test(classe) || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(n.tagName)) { return NodeFilter.FILTER_REJECT; }
+        var r = n.getBoundingClientRect();
+        /* Texte réservé aux lecteurs d'écran : une boîte d'un pixel qui coupe tout ce qu'elle contient. Ses lignes de
+           texte gardent pourtant leur largeur : on ne les compte pas. */
+        if (r.width <= 1 && r.height <= 1 && (r.width || r.height) && getComputedStyle(n).overflow !== 'visible') { return NodeFilter.FILTER_REJECT; }
+        /* Décor de fond d'une page (halo, neige dessinée…) : caché aux lecteurs d'écran et sans clic. Les boules peuvent
+           passer devant, comme devant le fond de la page. */
+        if (n.getAttribute('aria-hidden') === 'true' && getComputedStyle(n).pointerEvents === 'none') { return NodeFilter.FILTER_REJECT; }
+        /* Un monde en 3D (la sphère de livres de l'accueil) tourne sans cesse : on compte toute la place que ses éléments
+           occupent ensemble, pas leur place à l'instant de la mesure (entre deux couvertures, une boule serait vite
+           rattrapée par la rotation). */
+        if (getComputedStyle(n).transformStyle === 'preserve-3d') {
+          var u = { left: r.width ? r.left : Infinity, right: r.width ? r.right : -Infinity, top: r.width ? r.top : Infinity, bottom: r.width ? r.bottom : -Infinity };
+          [].forEach.call(n.querySelectorAll('*'), function (e) {
+            var q = e.getBoundingClientRect();
+            if (q.width && q.height) { u.left = Math.min(u.left, q.left); u.right = Math.max(u.right, q.right); u.top = Math.min(u.top, q.top); u.bottom = Math.max(u.bottom, q.bottom); }
+          });
+          if (u.right > u.left) { u.width = u.right - u.left; u.height = u.bottom - u.top; noter(u); liste.monde = { g: u.left, d: u.right, h: u.top + sy, b: u.bottom + sy }; }
+          return NodeFilter.FILTER_REJECT;
+        }
+        if (r.width && r.height && r.top + sy < bas) {
+          if (n instanceof SVGElement || /^(IMG|VIDEO|CANVAS|IFRAME|INPUT|SELECT|TEXTAREA|BUTTON)$/.test(n.tagName)) { noter(r); return NodeFilter.FILTER_REJECT; }
+          if (r.width < W * 0.95 && peinte(getComputedStyle(n))) { noter(r); }
+        }
+        return NodeFilter.FILTER_SKIP;   // on continue dans ses enfants
+      } });
+      while (marche.nextNode()) { /* tout est relevé au passage */ }
+      return liste;
+    }
+    /* Une boule (fil visible l, diamètre D) pendue en c tient-elle sous la pilule, dont le bas est à « haut » ? Son fil
+       (8 px de marge) et sa boule (16 px) ne doivent toucher aucun occupant, balancement de 3° compris. */
+    function tient(occ, c, haut, l, D) {
+      var ecartFil = (CACHE + l) * 0.0523, ecart = (CACHE + l + 4 + D / 2) * 0.0523;
+      var zones = [{ g: c - ecartFil - 8, d: c + ecartFil + 8, h: haut, b: haut + l },
+                   { g: c - D / 2 - ecart - 16, d: c + D / 2 + ecart + 16, h: haut + l - 14, b: haut + l + D + 22 }];
+      return !occ.some(function (o) { return zones.some(function (z) { return o.g < z.d && o.d > z.g && o.h < z.b && o.b > z.h; }); });
+    }
+    /* Deux boules voisines ne se heurtent pas, balancement compris : à la même hauteur, leurs boules restent à 4 px l'une
+       de l'autre ; sinon, le fil de la plus basse passe à 4 px de la plus haute. */
+    function seHeurtent(posees, p) {
+      return posees.some(function (a) {
+        var dx = Math.abs(a.c - p.c);
+        if (a.l < p.l + p.D + 6 && p.l < a.l + a.D + 6) { return dx < (a.D + p.D) / 2 + a.ecart + p.ecart + 4; }
+        var haute = a.l < p.l ? a : p;
+        return dx < haute.D / 2 + 2 * haute.ecart + 4;
+      });
+    }
+    function placerSousLeMenu(W) {
+      var cle = 'tel ' + W + ' ' + document.documentElement.scrollHeight;
+      if (cle === mesure && boules.style.display !== 'none') { return; }
+      mesure = cle; largeur = W;
+      lesBoules.forEach(function (el) { el.style.display = 'none'; });
+      /* Le menu est fixé en haut de l'écran : sa place, page tout en haut, se lit sans tenir compte du défilement. Les fils
+         partent de 12 px à l'intérieur de la pilule, là où son bord arrondi les cache encore. */
+      var entete = document.getElementById('quarto-header'), haut = (entete ? entete.offsetTop : 0) + menu.offsetTop + menu.offsetHeight;
+      var bordG = menu.offsetLeft + 12, bordD = menu.offsetLeft + menu.offsetWidth - 12;
+      var occ = occupants(haut + 240, W), posees = [], parCote = { g: 0, d: 0 };
+      /* La sphère de l'accueil grandit pendant ses deux premières secondes : on attend qu'elle ait pris sa taille (moins
+         de 3 px d'écart entre deux mesures prises à 0,3 s d'intervalle, trois secondes au plus) avant d'accrocher les
+         boules. */
+      if (occ.monde) {
+        var stable = mondeAvant && ['g', 'd', 'h', 'b'].every(function (k) { return Math.abs(occ.monde[k] - mondeAvant[k]) <= 3; });
+        mondeAvant = occ.monde;
+        if (!stable && essais++ < 10) { mesure = ''; clearTimeout(minuterie); minuterie = setTimeout(placer, 300); return; }
+        essais = 0;
+      }
+      lesBoulesTel.forEach(function (el, k) {
+        var b = BOULES_TEL[k], l = b[0], D = b[1], ecart = (CACHE + l + 4 + D / 2) * 0.0523, demi = D / 2 + ecart, place = null;
+        if (posees.length < 4) {
+          (parCote.d <= parCote.g ? ['d', 'g'] : ['g', 'd']).some(function (cote) {
+            if (parCote[cote] >= 3 || posees.some(function (a) { return a.cote === cote && a.couleur === b[2]; })) { return false; }
+            var depart = cote === 'd' ? Math.min(W - 10 - demi, bordD) : Math.max(10 + demi, bordG);
+            for (var i = 0; i < W / 2; i += 2) {
+              var p = { c: cote === 'd' ? depart - i : depart + i, l: l, D: D, ecart: ecart, cote: cote, couleur: b[2] };
+              if (cote === 'd' ? p.c < W / 2 : p.c > W / 2) { break; }   // chaque côté garde sa moitié de l'écran
+              if (tient(occ, p.c, haut, l, D) && !seHeurtent(posees, p)) { place = p; return true; }
+            }
+            return false;
+          });
+        }
+        el.style.display = place ? '' : 'none';
+        if (place) {
+          posees.push(place); parCote[place.cote]++;
+          el.style.left = r1(place.c - (D + 4) / 2) + 'px'; el.style.top = (haut - CACHE) + 'px';
+        }
+      });
+      boules.style.display = '';
+    }
+
     function placer() {
       var W = document.documentElement.clientWidth;
-      if (window.innerWidth < 1100) { boules.style.display = 'none'; largeur = W; return; }   // marges trop étroites de toute façon
+      if (window.innerWidth < 1100) { placerSousLeMenu(W); return; }   // téléphone et tablette : pas de marges assez larges
       /* La sonde lit la page à l'écran : elle attend que la page soit tout en haut. */
       if (window.scrollY > 2) {
         if (!enAttente) {
@@ -1147,10 +1278,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       var cle = W + ' ' + document.documentElement.scrollHeight;   // rien n'a changé depuis la dernière mesure : on garde
-      if (cle === mesure && boules.style.display !== 'none') { return; }
+      if ((cle === mesure || 'tel ' + cle === mesure) && boules.style.display !== 'none') { return; }
       mesure = cle; largeur = W;
       var bandes = { g: libre('g', W), d: libre('d', W) }, posees = { g: [], d: [] };
-      boules.style.display = '';
       /* De chaque côté : la boule du milieu d'abord, puis celle du bord de l'écran, puis celle du côté du contenu. Une
          boule n'est accrochée que si elle tient dans la bande et ne heurte pas une boule déjà accrochée (ni sa boule,
          ni son fil) : quand la marge est étroite, il y en a moins, jamais en grappe serrée. */
@@ -1169,6 +1299,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (montre) { posees[b[0]].push({ c: c, L: L, D: D, ecart: ecart }); }
         el.style.left = r1((b[0] === 'g' ? c : W - c) - parseFloat(el.style.width) / 2) + 'px';
       });
+      /* Marges trop étroites pour la moindre boule (petit ordinateur, tablette en paysage) : elles pendent sous le menu,
+         comme sur téléphone. Les boules du téléphone restent affichées pendant la mesure (la sonde passe au travers) :
+         celles qui gardent leur place ne reprennent pas leur balancement depuis le début. */
+      if (posees.g.length || posees.d.length) { lesBoulesTel.forEach(function (el) { el.style.display = 'none'; }); boules.style.display = ''; } else { placerSousLeMenu(W); }
     }
     /* Quand la largeur change (fenêtre redimensionnée, tablette tournée), les boules se cachent et sont replacées un quart
        de seconde après la fin du changement. Si seule la hauteur de la page change (images chargées), elles restent
