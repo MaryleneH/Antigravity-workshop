@@ -65,6 +65,6 @@ format:
       - file: _includes/pied-de-page.html
       # La barre de parcours : elle ne s'affiche que sur les pages des romans d'un parcours commencé sur l'accueil.
       - file: _includes/barre-parcours.html
-      # Le décor de Noël : guirlande, bonnet, neige, pied de page enneigé (du 1er décembre au 6 janvier).
+      # Le décor de Noël : guirlande, bonnet, neige, boules, pied de page enneigé (du 1er décembre au 6 janvier).
       # Pour le retirer : enlever cette ligne et styles/noel.scss ci-dessus.
       - file: _includes/noel.html

@@ -45,11 +45,26 @@ html.noel .noel-flocon{position:absolute;top:0;left:var(--x);width:var(--s);heig
   90%{opacity:var(--o);}
   100%{transform:translate3d(0,104vh,0);opacity:0;}
 }
+/* Un flocon sur trois est un cristal à six branches : blanc bordé de bleu pâle (visible sur le fond crème),
+   il tourne lentement en tombant (rotate s'ajoute au transform de la chute). */
+html.noel .noel-cristal{border-radius:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath stroke='%2396B2E2' stroke-width='2.6' d='M0 0L0 -10.6M0 -6.4L-2.4 -8.8M0 -6.4L2.4 -8.8M0 -3.3L-1.6 -4.9M0 -3.3L1.6 -4.9M0 0L9.2 -5.3M5.5 -3.2L6.4 -6.5M5.5 -3.2L8.8 -2.3M2.9 -1.7L3.4 -3.8M2.9 -1.7L5 -1.1M0 0L9.2 5.3M5.5 3.2L8.8 2.3M5.5 3.2L6.4 6.5M2.9 1.6L5 1.1M2.9 1.6L3.4 3.8M0 0L0 10.6M0 6.4L2.4 8.8M0 6.4L-2.4 8.8M0 3.3L1.6 4.9M0 3.3L-1.6 4.9M0 0L-9.2 5.3M-5.5 3.2L-6.4 6.5M-5.5 3.2L-8.8 2.3M-2.9 1.7L-3.4 3.8M-2.9 1.7L-5 1.1M0 0L-9.2 -5.3M-5.5 -3.2L-8.8 -2.3M-5.5 -3.2L-6.4 -6.5M-2.9 -1.7L-5 -1.1M-2.9 -1.7L-3.4 -3.8'/%3E%3Cpath stroke='%23fff' stroke-width='1.1' d='M0 0L0 -10.6M0 -6.4L-2.4 -8.8M0 -6.4L2.4 -8.8M0 -3.3L-1.6 -4.9M0 -3.3L1.6 -4.9M0 0L9.2 -5.3M5.5 -3.2L6.4 -6.5M5.5 -3.2L8.8 -2.3M2.9 -1.7L3.4 -3.8M2.9 -1.7L5 -1.1M0 0L9.2 5.3M5.5 3.2L8.8 2.3M5.5 3.2L6.4 6.5M2.9 1.6L5 1.1M2.9 1.6L3.4 3.8M0 0L0 10.6M0 6.4L2.4 8.8M0 6.4L-2.4 8.8M0 3.3L1.6 4.9M0 3.3L-1.6 4.9M0 0L-9.2 5.3M-5.5 3.2L-6.4 6.5M-5.5 3.2L-8.8 2.3M-2.9 1.7L-3.4 3.8M-2.9 1.7L-5 1.1M0 0L-9.2 -5.3M-5.5 -3.2L-8.8 -2.3M-5.5 -3.2L-6.4 -6.5M-2.9 -1.7L-5 -1.1M-2.9 -1.7L-3.4 -3.8'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  animation:noel-chute var(--t) linear var(--d) infinite,noel-tourne var(--r) linear infinite var(--sens,normal);}
+@keyframes noel-tourne{
+  from{rotate:0deg;}
+  to{rotate:360deg;}
+}
 
-/* ---------- Le pied de page enneigé, et les vœux ---------- */
-/* La neige suit l'arrondi du haut du pied de page (border-radius hérité). */
-html.noel .noel-neige-pied{position:absolute;left:0;right:0;top:0;z-index:1;border-radius:inherit;overflow:hidden;pointer-events:none;}
-html.noel .noel-neige-pied svg{display:block;}
+/* ---------- Le pied de page enneigé, son brin de houx, et les vœux ---------- */
+/* La neige suit l'arrondi du haut du bloc (border-radius hérité) : pied de page, et carte du nouveau roman sur l'accueil. */
+html.noel .noel-neige-pied,html.noel .noel-neige-carte{position:absolute;left:0;right:0;top:0;z-index:1;border-radius:inherit;overflow:hidden;pointer-events:none;}
+html.noel .noel-neige-pied svg,html.noel .noel-neige-carte svg{display:block;}
+/* Le houx est posé sur la neige du coin gauche, au-dessus du nom (le texte du pied de page commence 76 px plus bas). */
+html.noel .noel-houx{position:absolute;z-index:2;top:2px;left:58px;width:64px;pointer-events:none;rotate:-8deg;filter:drop-shadow(0 2px 2px rgba(30,10,5,.3));}
+html.noel .noel-houx svg{display:block;width:100%;height:auto;}
+@media (max-width:640px){
+  html.noel .noel-houx{top:0;left:30px;width:48px;}
+}
 html.noel .pied-marque .noel-voeux{display:flex;align-items:center;gap:10px;max-width:none;margin-top:18px;font-family:var(--script);font-size:2.3rem;line-height:1;color:var(--beurre);}
 html.noel .noel-etoile{width:18px;height:18px;flex:none;fill:var(--beurre);}
 
@@ -65,11 +80,29 @@ html.noel .section.nouveau .cadre:has(.t-nouv:hover) .noel-noeud{translate:-80% 
   html.noel .section.nouveau .cadre:has(.t-nouv:hover) .noel-noeud{translate:-66% calc(-54% - 4px);}
 }
 
+/* ---------- Les boules suspendues, dans les marges du haut (grands écrans) ---------- */
+/* Le script les place dans la marge libre de chaque page, de part et d'autre du contenu, et les cache si elle est trop
+   étroite. Elles apparaissent en fondu, puis chacune se balance doucement autour de son point d'accroche. */
+html.noel .noel-boules{position:absolute;top:0;left:0;width:100%;height:0;z-index:3;pointer-events:none;animation:noel-apparait .9s ease-out both;}
+@keyframes noel-apparait{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+html.noel .noel-boule{position:absolute;top:0;transform-origin:50% 0;filter:drop-shadow(0 6px 6px rgba(62,36,31,.18));
+  animation:noel-balance var(--b) ease-in-out var(--bd) infinite alternate;}
+html.noel .noel-boule svg{display:block;}
+html.noel .noel-fil-boule{fill:none;stroke:#B8954A;stroke-width:1;}
+@keyframes noel-balance{
+  from{rotate:-3deg;}
+  to{rotate:3deg;}
+}
+
 /* ---------- Moins d'animations, impression ---------- */
 @media (prefers-reduced-motion:reduce){
   html.noel .noel-neige{display:none;}
-  html.noel .noel-verre,html.noel .noel-halo{animation:none;}
+  html.noel .noel-verre,html.noel .noel-halo,html.noel .noel-boules,html.noel .noel-boule{animation:none;}
 }
 @media print{
-  html.noel .noel-guirlande,html.noel .noel-bonnet,html.noel .noel-neige,html.noel .noel-neige-pied,html.noel .noel-noeud,html.noel .noel-voeux{display:none !important;}
+  html.noel .noel-guirlande,html.noel .noel-bonnet,html.noel .noel-neige,html.noel .noel-neige-pied,html.noel .noel-neige-carte,
+  html.noel .noel-houx,html.noel .noel-noeud,html.noel .noel-voeux,html.noel .noel-boules{display:none !important;}
 }
