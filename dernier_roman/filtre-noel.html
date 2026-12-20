@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-11b8d802087eb6f8185d820c735e1dee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ba8018876fd221458cd2e4ecb10f0b5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -235,6 +235,9 @@ ul.task-list li input[type="checkbox"] {
     <img id="xf-sticker" src="../images/filtre-noel/wendy-dante.webp" alt="Wendy et Dante" draggable="false" width="900" height="910">
     <canvas id="xf-fx" aria-hidden="true"></canvas>
     <div class="xf-handle" id="xf-handle" aria-hidden="true"></div>
+    <div class="xf-relance" id="xf-relance" hidden="">
+      <button type="button" class="xf-btn xf-btn-primary" id="xf-relance-btn">▶ Lancer la caméra</button>
+    </div>
     <div class="xf-captured" id="xf-captured">
       <!-- Image transparente, remplacée par la photo au moment de la capture -->
       <img id="xf-captured-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Votre photo de Noël avec Wendy et Dante">
@@ -352,6 +355,10 @@ ul.task-list li input[type="checkbox"] {
     align-items: center; justify-content: center; background: #070A18;
 }
 .xf-captured img { width: 100%; height: 100%; object-fit: contain; }
+/* Bouton de secours, au milieu de la scène : quand Safari iOS refuse de lancer la vidéo sans un toucher. */
+.xf-relance { position: absolute; inset: 0; z-index: 15; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.xf-relance[hidden] { display: none !important; }
+.xf-relance .xf-btn { pointer-events: auto; }
 
 @keyframes xf-flash { 0% { opacity: 0; } 20% { opacity: 0.85; } 100% { opacity: 0; } }
 .xf-flash { position: absolute; inset: 0; background: #fff; pointer-events: none; z-index: 30; animation: xf-flash 0.4s ease-out forwards; }
@@ -443,7 +450,9 @@ body.quarto-light .xf-btn-ghost:hover { color: #2A1E24; }
   var camCtrls = $('xf-cam-controls'), dlCtrls = $('xf-dl-controls'), dlLink = $('xf-download');
   var shareBtn = $('xf-share-btn'), resumeBtn = $('xf-resume-btn'), statusEl = $('xf-status');
   var captured = $('xf-captured'), capturedImg = $('xf-captured-img');
+  var relance = $('xf-relance'), relanceBtn = $('xf-relance-btn');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MSG_PLACER = '✦ Glissez Wendy & Dante à côté de vous, puis capturez !';
 
   var stream = null, running = false, lastT = 0, lastDataUrl = null;
   var camp = 'noelie';
@@ -641,7 +650,60 @@ body.quarto-light .xf-btn-ghost:hover { color: #2A1E24; }
   function showLive(on) {
     var d = on ? 'block' : 'none';
     video.style.display = sticker.style.display = fx.style.display = handle.style.display = d;
+    if (!on) relance.hidden = true;
   }
+  function photoAffichee() { return captured.style.display === 'flex'; }
+
+  // Lecture de la vidéo. Sur iPhone en mode économie d'énergie, Safari refuse de lancer une vidéo, même muette,
+  // si ce n'est pas pendant un toucher du visiteur : l'aperçu restait noir (la photo aussi), sans aucun message.
+  // La vidéo est donc lancée pendant le toucher sur « Activer la caméra » (voir plus bas) ; si elle reste bloquée,
+  // le bouton « Lancer la caméra » apparaît au milieu de la scène et la lance d'un toucher.
+  function lancerVideo() {
+    var p = video.play();
+    if (p && p.then) {
+      p.then(null, function (err) {
+        if (stream && video.paused && !photoAffichee() && !(err && err.name === 'AbortError')) relance.hidden = false;
+      });
+    }
+  }
+  video.addEventListener('playing', function () { relance.hidden = true; });
+  video.addEventListener('pause', function () {   // iOS met la vidéo en pause (appel, autre appli…)
+    if (stream && !photoAffichee() && video.style.display === 'block') relance.hidden = false;
+  });
+  relanceBtn.addEventListener('click', function () {
+    var p = video.play();
+    if (p && p.then) {
+      p.then(function () { setStatus(MSG_PLACER); }, function () {
+        setStatus('⚠ La caméra ne démarre pas : touchez « Arrêter », puis « Activer la caméra ».');
+      });
+    }
+  });
+
+  // Retour d'une autre appli. Sur iPhone, passer dans Photos, Messages… interrompt la caméra : au retour, sa piste
+  // peut être coupée ou rester muette, et l'aperçu restait figé sur la dernière image (la photo suivante aussi).
+  // Au retour, la vidéo repart ; sinon la caméra est arrêtée proprement et le visiteur invité à la relancer.
+  function cameraInterrompue() {
+    if (!stream) return;
+    var photo = photoAffichee(), texte = statusEl.textContent;   // une photo affichée reste là, avec son message
+    stopCamera();
+    setStatus(photo ? texte : '📷 La caméra s’est mise en pause : touchez « Activer la caméra » pour la relancer.');
+  }
+  function verifierCamera() {
+    if (!stream || document.visibilityState === 'hidden') return;
+    var piste = stream.getVideoTracks()[0];
+    if (!piste || piste.readyState === 'ended' || piste.muted) { cameraInterrompue(); return; }
+    if (video.paused && !photoAffichee()) lancerVideo();
+  }
+  var retour;
+  document.addEventListener('visibilitychange', function () {
+    clearTimeout(retour);
+    // iOS rend la caméra un court instant après le retour : on lui laisse ce temps avant de vérifier.
+    if (document.visibilityState === 'visible' && stream) retour = setTimeout(verifierCamera, 1200);
+  });
+
+  // Navigateur intégré à une appli (Instagram, Facebook, TikTok…) : la caméra y est souvent indisponible.
+  var dansUneAppli = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Snapchat|LinkedInApp|Line\//.test(navigator.userAgent);
+  var OUVRIR_AILLEURS = ' Ouvrez la page dans Safari ou Chrome (depuis une appli : menu ⋯, « Ouvrir dans le navigateur »).';
   function fontsReady() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
     return Promise.all([
@@ -652,9 +714,12 @@ body.quarto-light .xf-btn-ghost:hover { color: #2A1E24; }
 
   startBtn.addEventListener('click', function () {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setStatus('⚠ Votre navigateur ne permet pas l\'accès à la caméra (une connexion sécurisée est nécessaire).');
+      setStatus('⚠ Ce navigateur ne permet pas d’utiliser la caméra.' + OUVRIR_AILLEURS);
       return;
     }
+    // Lancée pendant ce toucher, la vidéo garde le droit de jouer, même en mode économie d'énergie sur iPhone :
+    // elle démarrera d'elle-même dès que la caméra répondra.
+    var p0 = video.play(); if (p0 && p0.catch) p0.catch(function () {});
     startBtn.disabled = true; startBtn.textContent = '…Chargement';
     setStatus('Connexion à la caméra…');
     navigator.mediaDevices.getUserMedia({
@@ -662,24 +727,30 @@ body.quarto-light .xf-btn-ghost:hover { color: #2A1E24; }
     }).then(function (s) {
       stream = s;
       video.srcObject = s;
-      var p = video.play(); if (p && p.catch) p.catch(function () {});
       startOv.style.display = 'none';
       showLive(true);
       sizeFx(); resetPos();
+      lancerVideo();
+      var piste = s.getVideoTracks()[0];   // caméra reprise par une autre appli : la piste se termine
+      if (piste) piste.addEventListener('ended', function () { if (stream === s) cameraInterrompue(); });
       captureBtn.hidden = false; stopBtn.hidden = false; startBtn.hidden = true;
       fontsReady().then(startLoop);
-      setStatus('✦ Glissez Wendy & Dante à côté de vous, puis capturez !');
+      setStatus(MSG_PLACER);
     }).catch(function (err) {
       startBtn.disabled = false; startBtn.textContent = '✨ Activer la caméra';
-      var msg = err && err.name === 'NotAllowedError' ? 'Autorisation refusée : vérifiez les permissions de la caméra.'
-              : err && err.name === 'NotFoundError' ? 'Aucune caméra détectée sur cet appareil.'
+      var nom = err && err.name;
+      var msg = nom === 'NotAllowedError' ? 'Accès à la caméra refusé : autorisez la caméra pour ce site dans les réglages du navigateur, puis réessayez.' + (dansUneAppli ? OUVRIR_AILLEURS : '')
+              : nom === 'NotFoundError' ? 'Aucune caméra détectée sur cet appareil.'
+              : nom === 'NotReadableError' ? 'La caméra est déjà utilisée par une autre application : fermez-la, puis réessayez.'
               : 'Impossible d\'accéder à la caméra' + (err && err.message ? ' : ' + err.message : '.');
       setStatus('⚠ ' + msg);
     });
   });
 
   function stopCamera() {
+    clearTimeout(retour);
     if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+    video.srcObject = null;
     stopLoop(); showLive(false);
     captureBtn.hidden = stopBtn.hidden = true; startBtn.hidden = false;
     startBtn.disabled = false; startBtn.textContent = '✨ Activer la caméra';
@@ -690,6 +761,12 @@ body.quarto-light .xf-btn-ghost:hover { color: #2A1E24; }
 
   // ---------- Capture ----------
   captureBtn.addEventListener('click', function () {
+    // Pas d'image de la caméra (vidéo bloquée ou en pause) : pas de photo noire ou figée. Ce toucher la relance.
+    if (video.paused || video.readyState < 2 || !video.videoWidth) {
+      lancerVideo();
+      setStatus('⚠ La caméra n’envoyait pas d’image : elle redémarre, capturez à nouveau dans un instant.');
+      return;
+    }
     var flash = document.createElement('div');
     flash.className = 'xf-flash'; stage.appendChild(flash);
     setTimeout(function () { if (flash.parentNode) flash.parentNode.removeChild(flash); }, 500);
@@ -721,6 +798,7 @@ body.quarto-light .xf-btn-ghost:hover { color: #2A1E24; }
     dlLink.href = lastDataUrl; dlLink.setAttribute('download', fname);
     captured.style.display = 'flex';
     stopLoop(); showLive(false);
+    video.pause();   // la caméra reste prête ; « Reprendre » relance la vidéo
     camCtrls.hidden = true; dlCtrls.hidden = false;
     shareBtn.hidden = !canShareFile(fname);
     setStatus('✦ Votre photo est prête ! Sur mobile, un appui long sur l\'image permet aussi de l\'enregistrer.');
@@ -729,7 +807,7 @@ body.quarto-light .xf-btn-ghost:hover { color: #2A1E24; }
   resumeBtn.addEventListener('click', function () {
     captured.style.display = 'none';
     dlCtrls.hidden = true; camCtrls.hidden = false;
-    if (stream) { showLive(true); sizeFx(); applyPos(); startLoop(); setStatus('✦ Glissez Wendy & Dante à côté de vous, puis capturez !'); }
+    if (stream) { showLive(true); sizeFx(); applyPos(); startLoop(); lancerVideo(); setStatus(MSG_PLACER); }
     else stopCamera();
   });
 
@@ -1483,18 +1561,25 @@ body.quarto-light .xf-btn-ghost:hover { color: #2A1E24; }
       '<circle cx="55" cy="19.5" r="5.6" fill="url(#noel-bonnet-fourrure)"/></svg>';
   }
 
-  /* ---------- 3. Une neige légère, qui tombe derrière la page : des flocons, et un sur trois est un cristal ---------- */
+  /* ---------- 3. Une neige légère, qui tombe derrière la page : des flocons, dont des cristaux ---------- */
   /* Pas de neige si le visiteur préfère moins d'animations, ni sur la page qui a déjà la sienne (le roman de Noël),
      ni sur les pages qui filment avec la caméra (les filtres photo : on les reconnaît à leur appel à getUserMedia). */
   var filme = [].some.call(document.scripts, function (s) { return s !== ce_script && s.textContent.indexOf('getUserMedia') > -1; });
   if (!calme && !filme && !document.querySelector('.fpn-snow')) {
     var neige = decor('div', 'noel-neige', document.body), tirage = hasard(1225);
-    var nombre = Math.max(12, Math.min(28, Math.round(window.innerWidth / 55))), flocons = '';
+    var nombre = Math.max(12, Math.min(28, Math.round(window.innerWidth / 55))), flocons = '', sens = 0;
+    /* Sur téléphone, la page couvre presque tout l'écran et la neige ne se voit que dans les espaces libres : un flocon
+       sur deux y est un cristal, plus grand (15 à 21 px au lieu de 10 à 16). 640 px : la mise en page « téléphone ». */
+    var telephone = window.innerWidth <= 640;
     for (var f = 0; f < nombre; f++) {
-      var duree = 14 + tirage() * 12, cristal = f % 3 === 1;
-      flocons += '<span class="noel-flocon' + (cristal ? ' noel-cristal' : '') + '" style="--x:' + r1(tirage() * 100) + 'vw;--t:' + r1(duree) + 's;--d:-' + r1(tirage() * duree) +
-        's;--s:' + r1(cristal ? 10 + tirage() * 6 : 4 + tirage() * 5) + 'px;--o:' + (cristal ? 0.75 + tirage() * 0.2 : 0.55 + tirage() * 0.35).toFixed(2) +
-        ';--dx:' + Math.round(tirage() * 70 - 35) + 'px' + (cristal ? ';--r:' + r1(7 + tirage() * 8) + 's;--sens:' + (f % 2 ? 'reverse' : 'normal') : '') + '"></span>';
+      var duree = 14 + tirage() * 12, cristal = telephone ? f % 2 === 1 : f % 3 === 1;
+      /* Sur téléphone, les cristaux tombent loin des bords de l'écran (dérive de ±35 px comprise), pour ne jamais en
+         sortir à moitié ; sur grand écran, partout (les marges, de chaque côté de la page, sont là où on les voit). */
+      flocons += '<span class="noel-flocon' + (cristal ? ' noel-cristal' : '') + '" style="--x:' + r1(cristal && telephone ? 8 + tirage() * 78 : tirage() * 100) + 'vw;--t:' + r1(duree) + 's;--d:-' + r1(tirage() * duree) +
+        's;--s:' + r1(cristal ? (telephone ? 15 : 10) + tirage() * 6 : 4 + tirage() * 5) + 'px;--o:' + (cristal ? 0.75 + tirage() * 0.2 : 0.55 + tirage() * 0.35).toFixed(2) +
+        ';--dx:' + Math.round(tirage() * 70 - 35) + 'px' +
+        /* Un tour en 7 à 15 s, un cristal sur deux dans l'autre sens : --tour est l'angle atteint à mi-chute. */
+        (cristal ? ';--tour:' + (sens++ % 2 ? '' : '-') + r1(180 * duree / (7 + tirage() * 8)) + 'deg' : '') + '"></span>';
     }
     neige.innerHTML = flocons;
   }

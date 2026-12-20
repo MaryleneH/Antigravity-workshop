@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-11b8d802087eb6f8185d820c735e1dee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-9ba8018876fd221458cd2e4ecb10f0b5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1031,18 +1031,25 @@ ul.task-list li input[type="checkbox"] {
       '<circle cx="55" cy="19.5" r="5.6" fill="url(#noel-bonnet-fourrure)"/></svg>';
   }
 
-  /* ---------- 3. Une neige légère, qui tombe derrière la page : des flocons, et un sur trois est un cristal ---------- */
+  /* ---------- 3. Une neige légère, qui tombe derrière la page : des flocons, dont des cristaux ---------- */
   /* Pas de neige si le visiteur préfère moins d'animations, ni sur la page qui a déjà la sienne (le roman de Noël),
      ni sur les pages qui filment avec la caméra (les filtres photo : on les reconnaît à leur appel à getUserMedia). */
   var filme = [].some.call(document.scripts, function (s) { return s !== ce_script && s.textContent.indexOf('getUserMedia') > -1; });
   if (!calme && !filme && !document.querySelector('.fpn-snow')) {
     var neige = decor('div', 'noel-neige', document.body), tirage = hasard(1225);
-    var nombre = Math.max(12, Math.min(28, Math.round(window.innerWidth / 55))), flocons = '';
+    var nombre = Math.max(12, Math.min(28, Math.round(window.innerWidth / 55))), flocons = '', sens = 0;
+    /* Sur téléphone, la page couvre presque tout l'écran et la neige ne se voit que dans les espaces libres : un flocon
+       sur deux y est un cristal, plus grand (15 à 21 px au lieu de 10 à 16). 640 px : la mise en page « téléphone ». */
+    var telephone = window.innerWidth <= 640;
     for (var f = 0; f < nombre; f++) {
-      var duree = 14 + tirage() * 12, cristal = f % 3 === 1;
-      flocons += '<span class="noel-flocon' + (cristal ? ' noel-cristal' : '') + '" style="--x:' + r1(tirage() * 100) + 'vw;--t:' + r1(duree) + 's;--d:-' + r1(tirage() * duree) +
-        's;--s:' + r1(cristal ? 10 + tirage() * 6 : 4 + tirage() * 5) + 'px;--o:' + (cristal ? 0.75 + tirage() * 0.2 : 0.55 + tirage() * 0.35).toFixed(2) +
-        ';--dx:' + Math.round(tirage() * 70 - 35) + 'px' + (cristal ? ';--r:' + r1(7 + tirage() * 8) + 's;--sens:' + (f % 2 ? 'reverse' : 'normal') : '') + '"></span>';
+      var duree = 14 + tirage() * 12, cristal = telephone ? f % 2 === 1 : f % 3 === 1;
+      /* Sur téléphone, les cristaux tombent loin des bords de l'écran (dérive de ±35 px comprise), pour ne jamais en
+         sortir à moitié ; sur grand écran, partout (les marges, de chaque côté de la page, sont là où on les voit). */
+      flocons += '<span class="noel-flocon' + (cristal ? ' noel-cristal' : '') + '" style="--x:' + r1(cristal && telephone ? 8 + tirage() * 78 : tirage() * 100) + 'vw;--t:' + r1(duree) + 's;--d:-' + r1(tirage() * duree) +
+        's;--s:' + r1(cristal ? (telephone ? 15 : 10) + tirage() * 6 : 4 + tirage() * 5) + 'px;--o:' + (cristal ? 0.75 + tirage() * 0.2 : 0.55 + tirage() * 0.35).toFixed(2) +
+        ';--dx:' + Math.round(tirage() * 70 - 35) + 'px' +
+        /* Un tour en 7 à 15 s, un cristal sur deux dans l'autre sens : --tour est l'angle atteint à mi-chute. */
+        (cristal ? ';--tour:' + (sens++ % 2 ? '' : '-') + r1(180 * duree / (7 + tirage() * 8)) + 'deg' : '') + '"></span>';
     }
     neige.innerHTML = flocons;
   }
