@@ -86,9 +86,10 @@ html.noel .section.nouveau .cadre:has(.t-nouv:hover) .noel-noeud{translate:-80% 
   html.noel .section.nouveau .cadre:has(.t-nouv:hover) .noel-noeud{translate:-66% calc(-54% - 4px);}
 }
 
-/* ---------- Les boules suspendues, dans les marges du haut (grands écrans) ---------- */
-/* Le script les place dans la marge libre de chaque page, de part et d'autre du contenu, et les cache si elle est trop
-   étroite. Elles apparaissent en fondu, puis chacune se balance doucement autour de son point d'accroche. */
+/* ---------- Les boules suspendues, en haut de la page ---------- */
+/* Le script les place dans la marge libre de chaque page, de part et d'autre du contenu (grands écrans), ou sous la
+   pilule du menu, dans la place libre à côté du titre (téléphone et tablette), et cache celles qui ne tiennent pas.
+   Elles apparaissent en fondu, puis chacune se balance doucement autour de son point d'accroche. */
 html.noel .noel-boules{position:absolute;top:0;left:0;width:100%;height:0;z-index:3;pointer-events:none;animation:noel-apparait .9s ease-out both;}
 @keyframes noel-apparait{
   from{opacity:0;}
