@@ -271,6 +271,14 @@ ul.task-list li input[type="checkbox"] {
     width: 100%; height: 100%; object-fit: contain;
 }
 
+/* Bouton de secours, au milieu de la scène : quand Safari iOS refuse de lancer la vidéo sans un toucher. */
+.ar-relance {
+    position: absolute; inset: 0; z-index: 15; display: flex;
+    align-items: center; justify-content: center; pointer-events: none;
+}
+.ar-relance[hidden] { display: none !important; }
+.ar-relance .ar-btn { pointer-events: auto; }
+
 /* Start overlay */
 #start-overlay {
     position: absolute; inset: 0; display: flex; flex-direction: column;
@@ -433,6 +441,9 @@ body.quarto-light .ar-back a:hover {
     <video id="cam-video" autoplay="" playsinline="" muted=""></video>
     <img id="book-overlay" src="../images/couvertures/AT_couverture.PNG" alt="AT The Beginning" draggable="false">
     <div class="resize-hint" id="resize-handle"></div>
+    <div class="ar-relance" id="ar-relance" hidden="">
+      <button type="button" class="ar-btn ar-btn-primary" id="ar-relance-btn" style="touch-action:manipulation;">▶ Lancer la caméra</button>
+    </div>
     <!-- Captured photo shown here after capture (image transparente en attendant) -->
     <div id="captured-view">
       <img id="captured-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Votre photo AT">
@@ -481,12 +492,79 @@ body.quarto-light .ar-back a:hover {
   var camCtrls  = document.getElementById('camera-controls');
   var dlCtrls   = document.getElementById('download-controls');
   var dlLink    = document.getElementById('download-link');
+  var relance    = document.getElementById('ar-relance');
+  var relanceBtn = document.getElementById('ar-relance-btn');
   var stream    = null;
+  var MSG_PLACER = '✦ Glissez le livre à côté de vous, puis capturez !';
 
   function setStatus(t) { statusEl.textContent = t; }
+  function showLive(on) {
+    video.style.display = book.style.display = resizeH.style.display = on ? 'block' : 'none';
+    if (!on) relance.hidden = true;
+  }
+  function photoAffichee() { return capturedView.style.display === 'flex'; }
+
+  // Lecture de la vidéo. Sur iPhone en mode économie d'énergie, Safari refuse de lancer une vidéo, même muette,
+  // si ce n'est pas pendant un toucher du visiteur : l'aperçu restait noir (la photo aussi), sans aucun message.
+  // La vidéo est donc lancée pendant le toucher sur « Activer la caméra » (voir plus bas) ; si elle reste bloquée,
+  // le bouton « Lancer la caméra » apparaît au milieu de la scène et la lance d'un toucher.
+  function lancerVideo() {
+    var p = video.play();
+    if (p && p.then) {
+      p.then(null, function (err) {
+        if (stream && video.paused && !photoAffichee() && !(err && err.name === 'AbortError')) relance.hidden = false;
+      });
+    }
+  }
+  video.addEventListener('playing', function () { relance.hidden = true; });
+  video.addEventListener('pause', function () {   // iOS met la vidéo en pause (appel, autre appli…)
+    if (stream && !photoAffichee() && video.style.display === 'block') relance.hidden = false;
+  });
+  relanceBtn.addEventListener('click', function () {
+    var p = video.play();
+    if (p && p.then) {
+      p.then(function () { setStatus(MSG_PLACER); }, function () {
+        setStatus('⚠ La caméra ne démarre pas : touchez « Arrêter », puis « Activer la caméra ».');
+      });
+    }
+  });
+
+  // Retour d'une autre appli. Sur iPhone, passer dans Photos, Messages… interrompt la caméra : au retour, sa piste
+  // peut être coupée ou rester muette, et l'aperçu restait figé sur la dernière image (la photo suivante aussi).
+  // Au retour, la vidéo repart ; sinon la caméra est arrêtée proprement et le visiteur invité à la relancer.
+  function cameraInterrompue() {
+    if (!stream) return;
+    var photo = photoAffichee(), texte = statusEl.textContent;   // une photo affichée reste là, avec son message
+    window.stopCamera();
+    setStatus(photo ? texte : '📷 La caméra s’est mise en pause : touchez « Activer la caméra » pour la relancer.');
+  }
+  function verifierCamera() {
+    if (!stream || document.visibilityState === 'hidden') return;
+    var piste = stream.getVideoTracks()[0];
+    if (!piste || piste.readyState === 'ended' || piste.muted) { cameraInterrompue(); return; }
+    if (video.paused && !photoAffichee()) lancerVideo();
+  }
+  var retour;
+  document.addEventListener('visibilitychange', function () {
+    clearTimeout(retour);
+    // iOS rend la caméra un court instant après le retour : on lui laisse ce temps avant de vérifier.
+    if (document.visibilityState === 'visible' && stream) retour = setTimeout(verifierCamera, 1200);
+  });
+
+  // Navigateur intégré à une appli (Instagram, Facebook, TikTok…) : la caméra y est souvent indisponible.
+  var dansUneAppli = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Snapchat|LinkedInApp|Line\//.test(navigator.userAgent);
+  var OUVRIR_AILLEURS = ' Ouvrez la page dans Safari ou Chrome (depuis une appli : menu ⋯, « Ouvrir dans le navigateur »).';
 
   // Start camera
   startBtn.addEventListener('click', function () {
+    // Sans cette vérification, le bouton restait bloqué sur « …Chargement » dans ces navigateurs.
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setStatus('⚠ Ce navigateur ne permet pas d’utiliser la caméra.' + OUVRIR_AILLEURS);
+      return;
+    }
+    // Lancée pendant ce toucher, la vidéo garde le droit de jouer, même en mode économie d'énergie sur iPhone :
+    // elle démarrera d'elle-même dès que la caméra répondra.
+    var p0 = video.play(); if (p0 && p0.catch) p0.catch(function () {});
     startBtn.disabled = true;
     startBtn.textContent = '…Chargement';
     setStatus('Connexion à la caméra…');
@@ -496,49 +574,57 @@ body.quarto-light .ar-back a:hover {
     }).then(function (s) {
       stream = s;
       video.srcObject = s;
-      video.play();
       overlay.style.display   = 'none';
-      video.style.display     = 'block';
-      book.style.display      = 'block';
-      resizeH.style.display   = 'block';
+      showLive(true);
+      lancerVideo();
+      var piste = s.getVideoTracks()[0];   // caméra reprise par une autre appli : la piste se termine
+      if (piste) piste.addEventListener('ended', function () { if (stream === s) cameraInterrompue(); });
       captBtn.style.display   = 'inline-flex';
       stopBtn.style.display   = 'inline-flex';
       startBtn.style.display  = 'none';
-      setStatus('✦ Glissez le livre à côté de vous, puis capturez !');
+      setStatus(MSG_PLACER);
     }).catch(function (err) {
       startBtn.disabled = false;
       startBtn.textContent = '✨ Activer la caméra';
-      setStatus('⚠ ' + (err.name === 'NotAllowedError' ? 'Autorisation refusée — vérifiez les permissions.' : err.message));
+      var nom = err && err.name;
+      var msg = nom === 'NotAllowedError' ? 'Accès à la caméra refusé : autorisez la caméra pour ce site dans les réglages du navigateur, puis réessayez.' + (dansUneAppli ? OUVRIR_AILLEURS : '')
+              : nom === 'NotFoundError' ? 'Aucune caméra détectée sur cet appareil.'
+              : nom === 'NotReadableError' ? 'La caméra est déjà utilisée par une autre application : fermez-la, puis réessayez.'
+              : 'Impossible d\'accéder à la caméra' + (err && err.message ? ' : ' + err.message : '.');
+      setStatus('⚠ ' + msg);
     });
   });
 
   // Stop camera
   window.stopCamera = function () {
+    clearTimeout(retour);
     if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
-    video.style.display = book.style.display = resizeH.style.display = 'none';
+    video.srcObject = null;
+    showLive(false);
     captBtn.style.display = stopBtn.style.display = 'none';
     startBtn.style.display = 'inline-flex';
     startBtn.disabled = false; startBtn.textContent = '✨ Activer la caméra';
     overlay.style.display = 'flex'; setStatus('');
   };
+  window.addEventListener('pagehide', function () { if (stream) window.stopCamera(); });
 
   // Resume camera after reviewing photo
   window.resumeCamera = function () {
     capturedView.style.display = 'none';
     dlCtrls.style.display = 'none';
     camCtrls.style.display = 'flex';
-    if (stream) {
-      video.style.display  = 'block';
-      book.style.display   = 'block';
-      resizeH.style.display = 'block';
-    } else {
-      window.stopCamera();
-    }
-    setStatus('✦ Glissez le livre à côté de vous, puis capturez !');
+    if (stream) { showLive(true); lancerVideo(); setStatus(MSG_PLACER); }
+    else window.stopCamera();
   };
 
   // Capture
   window.capturePhoto = function () {
+    // Pas d'image de la caméra (vidéo bloquée ou en pause) : pas de photo noire ou figée. Ce toucher la relance.
+    if (video.paused || video.readyState < 2 || !video.videoWidth) {
+      lancerVideo();
+      setStatus('⚠ La caméra n’envoyait pas d’image : elle redémarre, capturez à nouveau dans un instant.');
+      return;
+    }
     var flash = document.createElement('div');
     flash.className = 'ar-flash';
     stage.appendChild(flash);
@@ -588,11 +674,13 @@ body.quarto-light .ar-back a:hover {
 
     capturedImg.src = dataUrl;
     capturedView.style.display = 'flex';
-    video.style.display = book.style.display = resizeH.style.display = 'none';
+    showLive(false);
+    video.pause();   // la caméra reste prête ; « Reprendre » relance la vidéo
     dlLink.href = dataUrl;
     camCtrls.style.display = 'none';
     dlCtrls.style.display  = 'flex';
-    setStatus('✦ Votre photo est prête ! Appuyez sur "Enregistrer" pour la sauvegarder.');
+    // Sur iPhone, « Enregistrer » range la photo dans Fichiers ; l'appui long propose « Enregistrer dans Photos ».
+    setStatus('✦ Votre photo est prête ! Sur mobile, un appui long sur l\'image permet aussi de l\'enregistrer.');
   };
 
   // ── Drag (mouse + touch) ──────────────────────────────────────
