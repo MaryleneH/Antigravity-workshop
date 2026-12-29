@@ -81,9 +81,9 @@ html.noel .noel-noeud{position:absolute;z-index:2;top:0;left:calc(50% + min(490p
   filter:drop-shadow(0 8px 10px rgba(62,20,10,.32));transition:translate .3s;}
 html.noel .noel-noeud svg{display:block;width:100%;height:auto;}
 html.noel .section.nouveau .cadre:has(.t-nouv:hover) .noel-noeud{translate:-80% calc(-44% - 4px);}   /* suit la carte qui se soulève */
-@media (max-width:640px){   /* plus petit et plus au coin : les étiquettes de la carte vont presque jusqu'au bord */
-  html.noel .noel-noeud{width:56px;translate:-66% -54%;}
-  html.noel .section.nouveau .cadre:has(.t-nouv:hover) .noel-noeud{translate:-66% calc(-54% - 4px);}
+@media (max-width:640px){   /* plus petit et plus au coin : les étiquettes de la carte vont presque jusqu'au bord. Les 6 px le gardent dans l'écran : au-delà, la page s'élargirait. */
+  html.noel .noel-noeud{width:56px;translate:calc(-66% - 6px) -54%;}
+  html.noel .section.nouveau .cadre:has(.t-nouv:hover) .noel-noeud{translate:calc(-66% - 6px) calc(-54% - 4px);}
 }
 
 /* ---------- Les boules suspendues, en haut de la page ---------- */
