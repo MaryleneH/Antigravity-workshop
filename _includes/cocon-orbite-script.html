@@ -19,6 +19,11 @@
      Propre au site : les couvertures, les itinéraires par envie de lecture et la fiche de chaque étape.
      ========================================================================== */
   var orbite = $('#orbite'), scene = $('#orbScene'), monde = $('#orbMonde'), fiche = $('#orbFiche');
+  /* Dans le monde (que la mise en scène place, approche et recule), deux objets tournent chacun à leur allure :
+     le globe des romans parus et, autour de lui, l'anneau des romans à paraître. */
+  var globe = document.createElement('div'), anneau = document.createElement('div');
+  globe.className = 'orb-globe'; anneau.className = 'orb-anneau';
+  monde.appendChild(globe); monde.appendChild(anneau);
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;   // le visiteur a demandé moins d'animations
   /* Téléphone tenu à l'horizontale (écran large et bas) : la scène prend la disposition du grand écran.
      Même requête que dans la feuille de style (styles/cocon.scss, « Téléphone tenu à l'horizontale ») : les deux doivent rester identiques. */
@@ -34,6 +39,14 @@
       couv: li.querySelector('.orb-couv').src, page: li.querySelector('.orb-page').href,
       extrait: extrait ? extrait.href : null, visuel: visuel ? visuel.src : null, nouveau: 'nouveau' in li.dataset };
   });
+  /* Les romans à paraître (a-paraitre.yml) : ils voyagent sur l'anneau, et le parcours « Envie d'avant-première » les présente un à un.
+     Ils n'ont pas encore de page : leur fiche propose d'être prévenu de la sortie. */
+  var aVenir = Array.prototype.map.call(document.querySelectorAll('#orbAvant li'), function (li) {
+    var suite = li.querySelector('.orb-suite');
+    return { cle: li.dataset.cle, titre: li.querySelector('.orb-titre').textContent.trim(), genre: li.dataset.genre, accroche: li.dataset.accroche,
+      humeurs: [], teinte: li.dataset.teinte, mois: li.dataset.mois, sortie: li.dataset.sortie, couv: li.querySelector('.orb-couv').src, page: null,
+      suite: suite ? { href: suite.href, texte: suite.textContent.trim() } : null };
+  });
   function livreParCle(cle) { return livres.filter(function (l) { return l.cle === cle; })[0]; }
 
   /* Les itinéraires : un par envie. D'abord les romans en vitrine, puis les autres dans l'ordre de la collection. */
@@ -43,6 +56,7 @@
     return { id: li.dataset.envie, nom: li.textContent.trim(), court: li.dataset.court, fond: li.dataset.fond,
       etapes: tete.filter(function (l) { return tous.indexOf(l) >= 0; }).concat(tous.filter(function (l) { return tete.indexOf(l) < 0; })) };
   }).filter(function (it) { return it.etapes.length; });
+  if (aVenir.length) { itineraires.unshift({ id: 'avant-premiere', nom: 'Envie d’avant-première', court: 'Avant-première', fond: '#FFBEDB', etapes: aVenir, avant: true }); }
   /* La promenade libre (toucher une couverture, « Surprenez-moi ») : tous les romans, sans début ni fin. */
   var TOUS = { id: 'tous', nom: 'Tous les romans', libre: true, etapes: livres };
   function itineraire(id) { return itineraires.filter(function (x) { return x.id === id; })[0]; }
@@ -95,52 +109,83 @@
         el.dataset.i = cartes.length;
         el.style.setProperty('--t', livre.teinte);
         el.innerHTML = '<img class="recto" src="' + livre.couv + '" alt="" draggable="false" decoding="async"><span class="verso"></span>';
-        monde.appendChild(el);
-        // Les deux anneaux du milieu sont alignés (la vedette recouvre les mêmes cartes sur l'un et l'autre) ;
-        // ceux du haut et du bas sont décalés d'une demi-carte, comme des briques.
+        globe.appendChild(el);
+        // Les deux anneaux du milieu sont alignés ; ceux du haut et du bas sont décalés d'une demi-carte, comme des briques.
         cartes.push({ el: el, livre: livre, anneau: anneau, lon: (j + (anneau < 2 ? 0.5 : 0)) * 180 / taille, lat: 0 });
       }
     });
   })();
 
-  /* ----- La vedette -----
-     Le visuel du nouveau roman (l'auteure, ses personnages, le livre), bien plus grand qu'une couverture : il prend la place
-     de six cartes, trois de large sur les deux anneaux du milieu. Pour ne pas déformer le globe, la photo est découpée en
-     bandes verticales, chacune tangente à la sphère (voir mesurer). Hors saison, il suffit de ne pas définir de vedette. */
-  var PANS = 6, CADRAGE = (4 / 3) / (3 / 2);   // six bandes ; la vedette est au format 4 × 3, le visuel au format 3 × 2 : on en montre 89 % en largeur
-  var vedette = (function () {
-    var livre = livres.filter(function (l) { return l.nouveau && l.visuel; })[0], visuel = livre && livre.visuel;
-    if (!livre || !visuel) { return null; }
+  /* ----- Le nouveau roman, sur le globe -----
+     Son visuel (l'auteure, ses personnages, le livre) prend la place de deux couvertures côte à côte. Pour épouser la courbure
+     du globe, cette carte est découpée en bandes verticales, chacune posée à plat sur la sphère (voir mesurer).
+     De l'autre côté du globe, sa couverture porte la mention « Nouveau » : quand l'une s'éloigne, l'autre arrive. */
+  var PANS = 4, vedette = null;
+  function pas(k) { return 360 / cartes.filter(function (c) { return c.anneau === k; }).length; }   // d'une carte à la suivante sur l'anneau k, en degrés
+  (function () {
+    var livre = livres.filter(function (l) { return l.nouveau && l.visuel; })[0];
+    if (!livre) { return; }
+    var ancre = cartes.filter(function (c) { return c.livre === livre && c.anneau < 2; })[0] || cartes[0];
     var el = document.createElement('div'), html = '';
     el.className = 'orb-vedette';
     el.style.setProperty('--t', livre.teinte);
     for (var k = 0; k < PANS; k++) {
-      // Chaque bande montre sa tranche de la photo : même image, agrandie à la largeur de toutes les bandes, décalée d'une bande à chaque fois.
-      var x = (PANS * (1 - CADRAGE) / (2 * CADRAGE) + k) / (PANS / CADRAGE - 1) * 100;
-      html += '<span class="vedette-pan' + (k === 0 ? ' premier' : k === PANS - 1 ? ' dernier' : '') + '" style="--i:' + k + ';--n:' + PANS + '">' +
-        '<span class="recto" style="background-image:url(\'' + visuel + '\');background-size:' + (PANS * 100 / CADRAGE).toFixed(2) + '% 100%;background-position:' + x.toFixed(3) + '% 0">' +
-        // l'étiquette et la flèche : une copie par bande, dont seule la tranche de cette bande se voit (voir le style)
-        '<span class="vedette-habillage"><span class="vedette-mot">Nouveau roman</span><span class="vedette-rond">' + ico('i-fleche') + '</span></span></span>' +
-        '<span class="verso"></span></span>';
+      // Chaque bande porte une copie de l'affiche entière (photo, cadre, étiquette), décalée pour ne laisser voir que sa tranche.
+      html += '<span class="vedette-pan" style="--i:' + k + '"><span class="recto"><span class="vedette-affiche" style="--n:' + PANS + '">' +
+        '<span class="vedette-photo"><img src="' + livre.visuel + '" alt="" draggable="false" decoding="async"></span><span class="vedette-mot">Nouveau roman</span></span></span><span class="verso"></span></span>';
     }
     el.innerHTML = html;
-    monde.appendChild(el);
-    // Elle se pose sur la première carte de son roman ; les cartes qu'elle recouvre sont retirées (leur roman garde sa carte d'en face).
-    var ancre = cartes.filter(function (c) { return c.livre === livre && c.anneau < 2; })[0] || cartes[0];
+    globe.appendChild(el);
+    vedette = { el: el, livre: livre, anneau: ancre.anneau, lon: ancre.lon + pas(ancre.anneau) / 2 };
+    // Les deux cartes qu'elle recouvre sont retirées (leurs romans gardent leur carte d'en face).
     cartes.forEach(function (c) {
-      if (c.anneau > 1) { return; }
-      var pas = 360 / cartes.filter(function (x) { return x.anneau === c.anneau; }).length;
-      c.cachee = Math.abs(ecart(c.lon, ancre.lon)) < pas * 1.5 - 0.1;
-      c.el.hidden = c.cachee;
+      if (c.anneau === vedette.anneau && Math.abs(ecart(c.lon, vedette.lon)) < pas(c.anneau) * 0.9) { c.cachee = c.el.hidden = true; }
+      if (c.livre === livre) { c.el.insertAdjacentHTML('beforeend', '<span class="carte-neuf">Nouveau</span>'); }
     });
-    return { el: el, livre: livre, lon: ancre.lon, envie: livre.humeurs[0] };   // la toucher lance le parcours de sa première envie, par ce roman
+  })();
+
+  /* ----- L'anneau des prochaines sorties -----
+     Autour du globe, incliné comme l'anneau de Saturne : un bandeau de libraire (la bande de papier qui ceint les nouveautés) où
+     se lit la date de chaque sortie, et les romans à paraître, en relief, qui voyagent dessus. L'anneau tourne plus vite que le
+     globe, dans le même sens : la date passe, son roman la suit. Liste vide : pas d'anneau, le globe reste seul.
+     Le bandeau est un cercle de facettes. Comme pour l'affiche ci-dessus, un texte plus large qu'une facette y figure en plusieurs
+     copies, chacune décalée d'une facette. */
+  var FACETTES = 48, DELTA = 360 / FACETTES;
+  var tomes = [], facettes = [], placeMot = 0;   // placeMot : la place d'une date sur le bandeau, en degrés
+  (function () {
+    var n = aVenir.length, reps = Math.max(1, Math.round(360 / n / 120)), html = '';   // un ou deux romans : leur date revient plusieurs fois autour du globe
+    if (!n) { return; }
+    var mots = [];
+    placeMot = 360 / n / reps - 32;
+    aVenir.forEach(function (livre, j) {
+      for (var r = 0; r < reps; r++) {   // la date finit juste avant le roman (ou juste avant sa place, pour les répétitions)
+        mots.push({ j: j, fin: j * 360 / n - 15 - r * 360 / n / reps, html: (n > 3 ? '' : 'À paraître en ') + '<b>' + h(livre.sortie) + '</b>' });
+      }
+    });
+    for (var i = 0; i < FACETTES; i++) {
+      var a = i * DELTA, dedans = '', proche = 0, dm = 999;
+      aVenir.forEach(function (_, j) { var d = Math.abs(ecart(a, j * 360 / n - 180 / n)); if (d < dm) { dm = d; proche = j; } });   // le roman qu'annonce cette facette
+      mots.forEach(function (m) {
+        var u = ecart(m.fin, a) / DELTA + 0.5;   // où finit le texte, en largeurs de facette depuis le bord gauche de celle-ci
+        if (u > -0.2 && u < 100 / DELTA) { dedans += '<span class="bandeau-mot" style="--u:' + u.toFixed(4) + '">' + m.html + '</span>'; }
+      });
+      html += '<span class="bandeau" data-livre="' + proche + '">' + dedans + '</span>';
+    }
+    anneau.innerHTML = html + aVenir.map(function (livre, j) {
+      return '<div class="orb-tome" data-livre="' + j + '" style="--t:' + livre.teinte + '"><span class="tome-ombre"></span>' +
+        '<span class="tome-quatre"></span><span class="tome-tete"></span><span class="tome-pages"></span><span class="tome-dos">Mo Gadarr</span>' +
+        '<span class="tome-une"><img src="' + livre.couv + '" alt="" draggable="false" decoding="async"></span></div>';
+    }).join('');
+    facettes = Array.prototype.map.call(anneau.querySelectorAll('.bandeau'), function (el, i) { return { el: el, a: i * DELTA, dos: false }; });
+    tomes = Array.prototype.map.call(anneau.querySelectorAll('.orb-tome'), function (el, j) { return { el: el, livre: aVenir[j], a: j * 360 / n, dos: false, loin: false }; });
   })();
 
   /* ----- Mesures -----
      Les cartes sont dessinées à la taille de la couverture mise en avant, puis toute la sphère est reculée :
      au repos elle paraît petite, et quand elle s'approche la couverture reste nette
      (une petite image agrandie par la perspective serait floue). */
-  var geo = { R: 0, P: 0, repos: {}, avant: {}, fin: {} };   // trois positions de la sphère : au repos, une couverture en avant, en fin de parcours
+  var geo = { R: 0, P: 0, repos: {}, avant: {}, tome: {}, fin: {} };   // positions de la sphère : au repos, une couverture en avant, un roman de l'anneau en avant, en fin de parcours
+  var TAILLE = 1.42, ORBITE = 1.31, BANDEAU = 1.13;   // l'anneau : taille d'un roman (en largeurs de couverture), son rayon et celui du bandeau (en rayons du globe)
   function mesurer() {
     /* La scène remplit ce qui reste du premier écran sous le menu (--menu, dans la feuille de style). Quarto décale lui-même
        la page sous son menu, après coup, et ajoute une marge sur grand écran : on mesure donc la distance de la scène au haut de la page. */
@@ -196,19 +241,30 @@
       c.lat = (c.anneau < 2 ? lat1 : lat2) * (c.anneau % 2 ? -1 : 1);
       c.el.style.transform = 'rotateY(' + c.lon.toFixed(3) + 'deg) rotateX(' + c.lat.toFixed(3) + 'deg) translateZ(' + geo.R.toFixed(1) + 'px)';
     });
+    orbite.style.setProperty('--k', K.toFixed(3));
     if (vedette) {
-      // Demi-largeur de la vedette, en degrés : un peu moins que les trois cartes qu'elle remplace.
-      var demi = 1.5 * 360 / (n1 || 1) - 6.5, angle = 2 * demi / PANS;
-      var pw = 2 * geo.R * Math.tan(angle / 2 * Math.PI / 180);          // largeur d'une bande : deux bandes voisines se touchent exactement
-      var vh = PANS * pw * 0.75;                                          // hauteur de la photo (format 4 × 3)
-      orbite.style.setProperty('--pwn', pw.toFixed(2) + 'px');            // largeur exacte d'une bande (sert à décaler l'étiquette et la flèche)
-      orbite.style.setProperty('--pw', (pw + 1.5).toFixed(1) + 'px');     // la bande elle-même déborde de 1,5 px : pas de filet clair entre deux bandes
-      orbite.style.setProperty('--vh', Math.round(vh) + 'px');
-      orbite.style.setProperty('--k', K.toFixed(3));
-      vedette.el.style.transform = 'rotateY(' + vedette.lon.toFixed(3) + 'deg)';
-      Array.prototype.forEach.call(vedette.el.querySelectorAll('.vedette-pan'), function (pan, i) {
+      // Demi-largeur de la carte, en degrés : elle laisse à ses voisines le même intervalle que les couvertures entre elles.
+      var rad = Math.PI / 180, demiL = Math.atan(wr / 2) / rad, p = pas(vedette.anneau);
+      var arc = function (d) { return 2 * Math.asin(Math.cos(lat1 * rad) * Math.sin(d / 2 * rad)) / rad; };   // distance, sur la sphère, de deux cartes d'un même anneau
+      var angle = 2 * (arc(1.5 * p) - arc(p) + demiL) / PANS;
+      orbite.style.setProperty('--pwn', (2 * geo.R * Math.tan(angle / 2 * rad)).toFixed(2) + 'px');   // largeur d'une bande : deux bandes voisines se touchent exactement
+      vedette.el.style.transform = 'rotateY(' + vedette.lon.toFixed(3) + 'deg) rotateX(' + (vedette.anneau ? -lat1 : lat1).toFixed(3) + 'deg)';
+      Array.prototype.forEach.call(vedette.el.children, function (pan, i) {
         pan.style.transform = 'rotateY(' + ((i - (PANS - 1) / 2) * angle).toFixed(3) + 'deg) translateZ(' + geo.R.toFixed(1) + 'px)';
       });
+    }
+    if (tomes.length) {
+      var rb = geo.R * BANDEAU, ep = CW * TAILLE * 0.15;
+      [['--fw', 2 * rb * Math.tan(DELTA / 2 * Math.PI / 180)], ['--fh', geo.R * 0.155], ['--tw', CW * TAILLE], ['--te', ep]].forEach(function (v) {
+        orbite.style.setProperty(v[0], v[1].toFixed(2) + 'px');
+      });
+      // La date la plus longue tient toujours entre deux romans : si besoin, tout le texte du bandeau rapetisse.
+      orbite.style.setProperty('--mot', 1);
+      var plusLong = Math.max.apply(null, Array.prototype.map.call(anneau.querySelectorAll('.bandeau-mot'), function (m) { return m.offsetWidth; }));
+      orbite.style.setProperty('--mot', Math.min(1, placeMot / DELTA * 2 * rb * Math.tan(DELTA / 2 * Math.PI / 180) / plusLong).toFixed(3));
+      facettes.forEach(function (x) { x.el.style.transform = 'rotateY(' + x.a + 'deg) translateZ(' + rb.toFixed(1) + 'px)'; });
+      // Son tour venu, un roman de l'anneau vient se placer exactement là où les parcours placent leurs couvertures, à la même taille.
+      geo.tome = { x: geo.repos.x + (ax - geo.repos.x) * TAILLE, y: geo.repos.y + (ay - geo.repos.y) * TAILLE, zoom: geo.P * (1 - TAILLE) - geo.R * ORBITE - ep / 2 };
     }
   }
 
@@ -216,23 +272,29 @@
   var pose = { rx: -14, ry: -40, zoom: 0, x: 0, y: 0 }, cible = { rx: -10, ry: 0, zoom: 0, x: 0, y: 0 };   // où est la sphère, où elle va
   var elan = { x: 0, y: 0 }, souris = { x: 0, y: 0, dx: 0, dy: 0 };
   var etat = { iti: null, i: 0, fin: false };   // itinéraire en cours, numéro de l'étape, parcours terminé
-  var TOUR = calme ? 0 : 0.05;   // au repos, la sphère tourne lentement (degrés par image)
+  var TOUR = calme ? 0 : -0.05;   // au repos, la sphère tourne lentement (degrés par image), vers la gauche : la suite arrive par la droite, comme on lit
+  /* L'anneau : son angle (a), son inclinaison (rx : vu d'un peu haut ; rz : penché), et vers quoi ils vont. Un roman de l'anneau est de face à l'angle 0. */
+  var PENTE = { rx: -17, rz: -11 }, TOUR_ANNEAU = calme ? 0 : -0.1;
+  var ronde = { a: 0, rx: PENTE.rx, rz: PENTE.rz }, versRonde = { a: 0, rx: PENTE.rx, rz: PENTE.rz };
   var dernier = performance.now(), visible = true, demande = false;
 
   function enAvant() { return !!etat.iti && !etat.fin; }
   function adoucir(k, f) { return calme ? 1 : 1 - Math.pow(1 - k, f); }   // même allure quel que soit le rythme d'affichage de l'écran
   function ecart(a, b) { return ((a - b) % 360 + 540) % 360 - 180; }       // plus court chemin de l'angle b à l'angle a
   function viser(p) { cible.zoom = p.zoom; cible.x = p.x; cible.y = p.y; }
-  function auRepos() { cible.rx = -10; viser(etat.fin ? geo.fin : geo.repos); }
+  function auRepos() { cible.rx = -10; versRonde.rx = PENTE.rx; versRonde.rz = PENTE.rz; viser(etat.fin ? geo.fin : geo.repos); }
 
   function image(t) {
     demande = false;
-    var f = Math.min(4, (t - dernier) / 16.67), avant = enAvant();
+    var f = Math.min(4, (t - dernier) / 16.67), avant = enAvant(), surAnneau = avant && etat.iti.avant;
     dernier = t;
-    if (!avant) {
-      // Au repos, la sphère s'attarde quand la vedette est de face (trois fois plus lente) et se rattrape quand elle est derrière.
+    if (!avant || surAnneau) {
+      // Au repos, la sphère s'attarde quand la photo du nouveau roman est de face (trois fois plus lente) et se rattrape quand elle est derrière.
       var allure = vedette ? 0.3 + 0.7 * (1 - Math.cos(ecart(cible.ry, -vedette.lon) * Math.PI / 180)) : 1;
       cible.ry += (TOUR * allure + elan.y) * f; cible.rx += elan.x * f;
+      if (!surAnneau) {   // l'anneau, lui, s'attarde quand un roman passe devant
+        versRonde.a += (TOUR_ANNEAU * (0.45 + (tomes.length > 1 ? 0.7 : 1.6) * (1 - Math.cos(tomes.length * versRonde.a * Math.PI / 180))) + elan.y) * f;
+      }
       elan.y *= Math.pow(0.94, f); elan.x *= Math.pow(0.9, f);
       cible.rx = Math.max(-34, Math.min(34, cible.rx));
     }
@@ -240,9 +302,30 @@
     var k = adoucir(avant ? 0.075 : 0.085, f), kz = adoucir(avant ? 0.07 : 0.06, f), penche = avant ? 3 : 6;
     pose.rx += (cible.rx - pose.rx) * k; pose.ry += (cible.ry - pose.ry) * k;
     pose.zoom += (cible.zoom - pose.zoom) * kz; pose.x += (cible.x - pose.x) * kz; pose.y += (cible.y - pose.y) * kz;
-    monde.style.transform = 'translate3d(' + pose.x.toFixed(1) + 'px,' + pose.y.toFixed(1) + 'px,' + pose.zoom.toFixed(1) + 'px) ' +
-      'rotateX(' + (pose.rx - souris.dy * penche).toFixed(2) + 'deg) rotateY(' + (pose.ry + souris.dx * penche * 1.3).toFixed(2) + 'deg)';
+    monde.style.transform = 'translate3d(' + pose.x.toFixed(1) + 'px,' + pose.y.toFixed(1) + 'px,' + pose.zoom.toFixed(1) + 'px)';
+    globe.style.transform = 'rotateX(' + (pose.rx - souris.dy * penche).toFixed(2) + 'deg) rotateY(' + (pose.ry + souris.dx * penche * 1.3).toFixed(2) + 'deg)';
+    if (tomes.length) { tournerAnneau(t, adoucir(0.06, f), penche); }
     boucle();
+  }
+  function tournerAnneau(t, k, penche) {
+    ronde.a += (versRonde.a - ronde.a) * k; ronde.rx += (versRonde.rx - ronde.rx) * k; ronde.rz += (versRonde.rz - ronde.rz) * k;
+    var angle = ronde.a + souris.dx * penche * 1.8;   // il suit le pointeur un peu plus que le globe : l'écart entre les deux donne la profondeur
+    anneau.style.transform = 'rotateZ(' + ronde.rz.toFixed(2) + 'deg) rotateX(' + (ronde.rx - souris.dy * penche * 1.5).toFixed(2) + 'deg) rotateY(' + angle.toFixed(2) + 'deg)';
+    // Une facette passée de l'autre côté montre l'envers du bandeau, sans texte (la perspective avance un peu ce moment : d'où le seuil).
+    var seuil = geo.R * BANDEAU / Math.max(1, geo.P - pose.zoom);
+    facettes.forEach(function (x) {
+      var dos = Math.cos((x.a + angle) * Math.PI / 180) < seuil;
+      if (dos !== x.dos) { x.dos = dos; x.el.classList.toggle('envers', dos); }
+    });
+    tomes.forEach(function (x, j) {
+      // Un roman regarde vers l'extérieur de l'anneau, mais se tourne vers nous tant qu'il est de notre côté ; et il flotte doucement.
+      var a = (x.a + angle) * Math.PI / 180, vague = calme ? 0 : Math.sin(t / 1150 + j * 2.1), tourne = enAvant() ? 11 + vague * 5 : -42 * Math.sin(a);
+      x.el.style.transform = 'rotateY(' + x.a + 'deg) translate3d(0,' + (vague * geo.R * 0.018).toFixed(1) + 'px,' + (geo.R * ORBITE).toFixed(1) + 'px) rotateY(' + tourne.toFixed(2) + 'deg)';
+      // Le titre au dos ne s'affiche que si l'on voit assez le dos pour le lire ; l'ombre, que si le globe est derrière.
+      var dos = ecart(x.a + angle + tourne, 0) > 24, loin = Math.cos(a) < 0.4;
+      if (dos !== x.dos) { x.dos = dos; x.el.classList.toggle('de-dos', dos); }
+      if (loin !== x.loin) { x.loin = loin; x.el.classList.toggle('loin', loin); }
+    });
   }
   function boucle() { if (visible && !demande) { demande = true; requestAnimationFrame(image); } }
   /* Hors de l'écran (le visiteur a fait défiler la page), la sphère s'arrête : rien ne tourne pour rien. */
@@ -265,9 +348,10 @@
     if (it.libre) { i = (i % n + n) % n; }   // promenade libre : après le dernier roman, on revient au premier
     i = Math.max(0, Math.min(i, n));          // i === n : la fin du parcours
     etat.iti = it; etat.i = i; etat.fin = i === n;
-    if (it.libre) { oublier(); } else { memoriser(it, i); }   // la promenade libre n'a pas de suite : pas de barre de parcours
+    orbite.toggleAttribute('data-avant', !!it.avant);   // l'anneau ne reste en scène que pendant le parcours des romans à paraître
+    if (it.libre || it.avant) { oublier(); } else { memoriser(it, i); }   // pas de barre de parcours sans suite (promenade libre) ni sans page (romans à paraître)
     adresse(it);
-    var livre = etat.fin ? null : it.etapes[i], devant = livre ? carteProche(livre) : null;
+    var livre = etat.fin ? null : it.etapes[i], tome = livre && it.avant ? tomes[i] : null, devant = livre && !tome ? carteProche(livre) : null;
     cartes.forEach(function (c) {
       var membre = it.libre || it.etapes.indexOf(c.livre) >= 0;
       c.el.classList.toggle('hors', !membre);
@@ -275,15 +359,18 @@
     });
     elan.x = elan.y = 0;
     if (devant) { cible.ry = pose.ry + ecart(-devant.lon, pose.ry); cible.rx = -devant.lat; viser(geo.avant); } else { auRepos(); }
+    tomes.forEach(function (x) { x.el.classList.toggle('attend', !!tome && x !== tome); });
+    if (tome) { viser(geo.tome); versRonde.a = ronde.a + ecart(-tome.a, ronde.a); versRonde.rx = versRonde.rz = 0; }   // l'anneau se redresse et l'amène devant nous
     orbite.dataset.etat = etat.fin ? 'fin' : 'parcours';
     document.querySelectorAll('#barreEnvies .envie-puce').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.envie === it.id); });
     ecrireFiche(it, i, livre);
   }
   function quitter() {
     etat.iti = null; etat.fin = false;
+    orbite.removeAttribute('data-avant');
     oublier();   // parcours abandonné : la barre ne doit pas réapparaître plus tard sur les pages de ses romans
     adresse(null);
-    cartes.forEach(function (c) { c.el.classList.remove('hors', 'attend'); });
+    cartes.concat(tomes).forEach(function (c) { c.el.classList.remove('hors', 'attend'); });
     document.querySelectorAll('#barreEnvies .envie-puce').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     orbite.dataset.etat = 'repos';
     auRepos();
@@ -294,19 +381,24 @@
   function ecrireFiche(it, i, livre) {
     var n = it.etapes.length, texte, actions;
     fiche.classList.toggle('libre', !!it.libre);
-    $('#ficheParcours').innerHTML = (it.libre ? '' : '<span class="envie-rond" style="--fond:' + it.fond + '">' + ico('i-' + it.id) + '</span>') + h(it.nom);
+    $('#ficheParcours').innerHTML = (it.libre ? '' : '<span class="envie-rond" style="--fond:' + it.fond + '">' + ico('i-' + it.id) + '</span>') +
+      (livre && livre.mois ? '<span class="fiche-nom">' + h(it.nom) + '</span><span class="fiche-quand">Prévu en ' + h(livre.mois) + '</span>' : h(it.nom));   // la date en tête sur téléphone (voir le style)
     $('#ficheProgres').innerHTML = it.libre ? '' : it.etapes.map(function (_, k) {
       return '<li class="' + (etat.fin || k < i ? 'vu' : k === i ? 'ici' : '') + '"></li>';
     }).join('');
     $('#ficheEtape').textContent = etat.fin ? 'Parcours terminé' : (it.libre ? '' : 'Étape ') + (i + 1) + ' sur ' + n;
     if (livre) {
       var miens = itineraires.filter(function (x) { return x.etapes.indexOf(livre) >= 0; });
-      texte = (livre.nouveau ? '<p class="etiquettes"><span class="etiquette etiquette-beurre">Nouveau</span></p>' : '') +
+      texte = (livre.mois ? '<p class="etiquettes"><span class="etiquette etiquette-avant">Prévu en ' + h(livre.mois) + '</span></p>' :
+        livre.nouveau ? '<p class="etiquettes"><span class="etiquette etiquette-beurre">Nouveau</span></p>' : '') +
         '<h2 id="ficheTitre">' + h(livre.titre) + '</h2>' +
         '<p class="fiche-genre">' + h(livre.genre) + '</p>' +
         (livre.sujet ? '<p class="fiche-sujet">' + ico('i-coeur') + '<span>Sujet de société : ' + h(livre.sujet.toLowerCase()) + '</span></p>' : '') +
         '<p class="fiche-accroche">' + h(livre.accroche) + '</p>';
-      actions = '<div class="fiche-boutons"><a class="bouton bouton-cacao" href="' + h(livre.page) + '">Découvrir le roman ' + fleche + '</a>' +
+      actions = livre.mois ?
+        '<div class="fiche-boutons"><a class="bouton bouton-cacao" href="' + h(LETTRE) + '">' + ico('i-coeur') + '<span>Me prévenir<span class="pc-seul"> de la sortie</span></span></a>' +
+        (livre.suite ? '<a class="fiche-extrait" href="' + h(livre.suite.href) + '">' + ico('i-plume') + h(livre.suite.texte) + '</a>' : '') + '</div>' :
+        '<div class="fiche-boutons"><a class="bouton bouton-cacao" href="' + h(livre.page) + '">Découvrir le roman ' + fleche + '</a>' +
         (livre.extrait ? '<a class="fiche-extrait" href="' + h(livre.extrait) + '">' + ico('i-plume') + 'Lire un extrait</a>' : '') + '</div>' +
         /* Promenade libre : on propose de continuer par un parcours auquel ce roman appartient. */
         (it.libre && miens.length ? '<p class="fiche-suite"><span>Suivre un parcours :</span>' + miens.map(function (x) {
@@ -356,10 +448,16 @@
      Pendant un parcours : glisser vers la gauche ou la droite passe à l'étape suivante ou précédente. */
   var appui = null, bouge = 0, px = 0, py = 0, x0 = 0;
   function toucher(x, y) {
-    var el = document.elementsFromPoint(x, y).filter(function (n) { return n.closest && n.closest('.orb-carte, .orb-vedette'); })[0];
-    if (!el) { return; }
-    if (el.closest('.orb-vedette')) {   // la vedette : son roman, première étape de son parcours
-      var it = itineraire(vedette.envie) || TOUS;
+    // elementFromPoint, au singulier : la liste complète (elementsFromPoint) n'est pas triée en profondeur, elle donnerait parfois une carte de l'autre face du globe.
+    var el = document.elementFromPoint(x, y);
+    if (!el || !el.closest('.orb-carte, .orb-vedette, .orb-anneau')) { return; }
+    if (el.closest('.orb-anneau')) {   // un roman à paraître, ou sa date sur le bandeau : son parcours commence par lui
+      var annonce = el.closest('[data-livre]');
+      if (annonce) { aller(itineraire('avant-premiere'), +annonce.dataset.livre); }
+      return;
+    }
+    if (el.closest('.orb-vedette')) {   // la photo du nouveau roman : le parcours de sa première envie, par ce roman
+      var it = itineraire(vedette.livre.humeurs[0]) || TOUS;
       aller(it, Math.max(0, it.etapes.indexOf(vedette.livre)));
       return;
     }
@@ -381,7 +479,7 @@
     px = ev.clientX; py = ev.clientY; bouge += Math.abs(dx) + Math.abs(dy);
     if (bouge > 6 && !enAvant()) {
       scene.classList.add('glisse');
-      cible.ry += dx * 0.25; elan.y = dx * 0.04;
+      cible.ry += dx * 0.25; versRonde.a += dx * 0.25; elan.y = dx * 0.04;
       if (ev.pointerType === 'mouse') { cible.rx -= dy * 0.2; elan.x = -dy * 0.02; }   // au doigt, le geste vertical fait défiler la page
     }
   });
@@ -399,7 +497,7 @@
   /* ----- Mise en place ----- */
   function ajuster() {   // après un changement de taille de fenêtre, ou quand les polices sont arrivées (le titre change de hauteur)
     mesurer();
-    if (enAvant()) { viser(geo.avant); } else { auRepos(); }
+    if (enAvant()) { viser(etat.iti.avant ? geo.tome : geo.avant); } else { auRepos(); }
     pose.x = cible.x; pose.y = cible.y;
   }
   window.addEventListener('resize', ajuster);
@@ -411,7 +509,9 @@
   }
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(ajuster); }
   mesurer(); auRepos();
-  if (vedette) { cible.ry = -vedette.lon - 14; pose.ry = calme ? cible.ry : cible.ry - 32; }   // à l'ouverture, la vedette se présente de face
+  /* À l'ouverture : la photo du nouveau roman en haut à gauche du globe ; devant, en bas à droite, le premier roman à paraître, sa date juste avant lui. */
+  if (vedette) { cible.ry = -20 - vedette.lon; pose.ry = calme ? cible.ry : cible.ry + 32; }
+  versRonde.a = 22; ronde.a = calme ? 22 : 150;   // l'anneau arrive en tournant
   pose.x = cible.x; pose.y = cible.y; pose.zoom = calme ? cible.zoom : cible.zoom * 1.8;   // et la sphère arrive de loin
   boucle();
 

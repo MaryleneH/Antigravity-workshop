@@ -8,7 +8,8 @@ pagetitle: "Auteure de New Romance engagée"
 #      en roman selon son envie.
 #      - le balisage : ci-dessous (section « orbite ») ;
 #      - le style : styles/cocon.scss, bloc « Accueil : la scène » ;
-#      - le script : _includes/cocon-orbite-script.html, ajouté en fin de page par include-after-body, plus bas.
+#      - le script : _includes/cocon-orbite-script.html, ajouté en fin de page par include-after-body, plus bas ;
+#      - les prochaines sorties, qui tournent autour de la sphère : a-paraitre.yml (style : styles/a-paraitre.scss).
 #   2. Le nouveau roman (section « nouveau ») : à mettre à jour à chaque nouveau roman, comme l'annonce de la scène.
 body-classes: accueil
 page-layout: custom
@@ -21,7 +22,7 @@ twitter-card:
 listing:
   # La liste ci-dessous est générée automatiquement à partir des pages : un nouveau roman dans romans/ (avec sa fiche
   # dans l'en-tête) apparaît tout seul sur la sphère.
-  # liste-orbite : les romans et les envies de la scène (voir _includes/cocon-orbite.ejs).
+  # liste-orbite : les romans, les romans à paraître et les envies de la scène (voir _includes/cocon-orbite.ejs).
   - id: liste-orbite
     contents:
       - dernier_roman/fille_pere_noel.qmd
@@ -30,6 +31,7 @@ listing:
       - "romans/*.qmd"
       - "!romans/blind.qmd"
       - "!romans/hurt.qmd"
+      - a-paraitre.yml
     template: _includes/cocon-orbite.ejs
     sort: false
     page-size: 200
@@ -47,7 +49,7 @@ format:
 
 <!-- ===== La scène : la sphère des romans et le parcours du lecteur ===== -->
 <section class="orbite" id="orbite" aria-labelledby="titre-ouverture" data-etat="repos">
-  <!-- La sphère. Ses cartes sont créées par le script à partir des romans (deux cartes par roman). -->
+  <!-- La sphère. Le script crée ses cartes à partir des romans (deux cartes par roman) et, autour d'elle, l'anneau des prochaines sorties. -->
   <div class="orb-scene" id="orbScene" aria-hidden="true">
     <span class="orb-ombre"></span>
     <div class="orb-monde" id="orbMonde"></div>

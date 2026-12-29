@@ -1,0 +1,84 @@
+---
+title: "Mes prochaines sorties\u00A0: premier semestre 2027"
+date: 2026-12-29
+categories: [Actualités, À venir]
+description: "Trois histoires, trois univers, mais toujours la même passion : celle de vous raconter l’amour sous toutes ses formes."
+# Vignette du blog : les trois couvertures ; aperçus réseaux : le haut de l'affiche de Mo
+image: ../images/a-paraitre/eventail-2027.jpg
+open-graph:
+  image: ../images/a-paraitre/bandeau-2027.jpg
+twitter-card:
+  image: ../images/a-paraitre/bandeau-2027.jpg
+---
+
+::: {.editorial-figure}
+::: {.editorial-img-wrapper}
+![](../images/a-paraitre/bandeau-2027.jpg){fig-alt="Mo Gadarr en pull rose, et les mots « Mes prochaines sorties, premier semestre 2027 »"}
+:::
+:::
+
+::: {.editorial-intro-lead}
+Une nouvelle année se profile et, avec elle, de nouvelles histoires, de nouveaux personnages, des suites très attendues et, je l’espère, beaucoup d’émotions à partager avec vous !
+:::
+
+Voici le programme prévisionnel de mes sorties pour les six premiers mois de 2027 :
+
+::: {.sortie-article}
+![](../images/a-paraitre/affiche-love-room.jpg){fig-alt="Affiche Janvier 2027 : Amour, love room et quiproquo"}
+
+::: {.sortie-mots}
+## Janvier
+
+### Amour, love room et quiproquo
+
+Une romance pleine d’humour, de situations improbables et de tensions amoureuses !
+:::
+:::
+
+::: {.sortie-article}
+![](../images/a-paraitre/affiche-at.jpg){fig-alt="Affiche Février / Mars 2027 : AT The End"}
+
+::: {.sortie-mots}
+## Février / Mars
+
+### AT The End
+
+C’est la suite et la fin du parcours d’Athénaïs, mais est-ce vraiment la fin ou le début d’autre chose ? Une feuille froissée l’est-elle pour toujours ?
+
+[Lire le tome 1](../dernier_roman/at_the_beginning.qmd)
+:::
+:::
+
+::: {.sortie-article}
+![](../images/a-paraitre/affiche-pete.jpg){fig-alt="Affiche Mai / Juin 2027 : COPS and Love, Pete l’écorché vif"}
+
+::: {.sortie-mots}
+## Mai / Juin
+
+### COPS and Love — Pete Hunter, l’écorché vif
+
+Vous avez lu les aventures de Lewis et vous m’avez détestée. Pete doit parler. Un héros tourmenté, des blessures profondes et des émotions encore plus intenses.
+
+[Lire Lewis](../romans/cops-love-lewis.qmd)
+:::
+:::
+
+Trois histoires, trois univers, mais toujours la même passion : celle de vous raconter l’amour sous toutes ses formes.
+
+Ce calendrier reste prévisionnel, car les aléas de la vie d’autrice, de prof et de maman ne sont jamais bien loin ! 😅
+
+Alors, laquelle de ces trois sorties attendez-vous le plus ? ❤️
+
+Mo Gadarr
+
+```{=html}
+<div class="post-cta" style="display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; align-items:center; margin:2.5rem 0 1rem;">
+  <a href="../cercle-des-intimes.html" class="btn-primary">Me prévenir des sorties</a>
+</div>
+
+<div class="back-home" style="margin-top:2rem;">
+  <a href="../blog.html" class="btn-back" role="button" aria-label="Retour aux articles de blog">
+    <span class="arrow">←</span> Retour aux articles de blog
+  </a>
+</div>
+```

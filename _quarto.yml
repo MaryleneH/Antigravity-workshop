@@ -9,6 +9,7 @@ project:
     - "images/partage/*"
     - "images/filtre-noel/*"
     - "images/cocon/*"
+    - "images/a-paraitre/*"
 
 website:
   title: "Mo Gadarr"
@@ -56,6 +57,8 @@ format:
       - styles/cocon-pages.scss
       # Décor de Noël (allumé du 1er décembre au 6 janvier) : voir _includes/noel.html.
       - styles/noel.scss
+      # Les prochaines sorties (accueil et article du blog) : voir a-paraitre.yml.
+      - styles/a-paraitre.scss
     mainfont: "Figtree"
     include-in-header:
       - file: _includes/head-icons.html
