@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -44,10 +44,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9ba8018876fd221458cd2e4ecb10f0b5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9da25be1cdcb3b1b005d93fc5dce4435.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -218,6 +218,8 @@ ul.task-list li input[type="checkbox"] {
     <symbol id="i-noel" viewbox="0 0 24 24"><path d="M12 3.200 15.800 8h-2l3.500 4.400h-2.200L18.800 17H5.200l3.700-4.600H6.700L10.200 8h-2ZM12 17v3.800" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
     <symbol id="i-evasion" viewbox="0 0 24 24"><circle cx="12" cy="9" r="3.400" fill="none" stroke="currentColor" stroke-width="1.9"></circle><path d="M12 2.600v1.300M5.600 9H4.300M19.700 9h-1.300M7.500 4.500l.9.900M16.500 4.500l-.9.900M3.500 16.200c1.400-1.300 2.900-1.300 4.300 0s2.800 1.300 4.200 0 2.900-1.300 4.300 0 2.800 1.300 4.200 0M5.500 20c1.100-1 2.200-1 3.300 0s2.200 1 3.200 0 2.200-1 3.300 0 2.200 1 3.200 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path></symbol>
     <symbol id="i-emotion" viewbox="0 0 24 24"><path d="M12 20.200s-7.500-4.900-7.500-10.500A4.500 4.500 0 0 1 12 7.200a4.500 4.500 0 0 1 7.500 2.500c0 5.600-7.500 10.500-7.500 10.500Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"></path></symbol>
+    <!-- Les romans à paraître : un calendrier et son cœur -->
+    <symbol id="i-avant-premiere" viewbox="0 0 24 24"><path d="M5.500 6h13A1.500 1.500 0 0 1 20 7.500v11a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500v-11A1.500 1.500 0 0 1 5.500 6ZM8.200 3.800v4M15.800 3.800v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 17.600s-3.500-2.300-3.500-4.900a2.050 2.050 0 0 1 3.500-1.300 2.050 2.050 0 0 1 3.500 1.300c0 2.600-3.500 4.900-3.500 4.900Z" fill="currentColor"></path></symbol>
   </defs>
 </svg>
 
@@ -1185,10 +1187,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (n.getAttribute('aria-hidden') === 'true' && getComputedStyle(n).pointerEvents === 'none') { return NodeFilter.FILTER_REJECT; }
         /* Un monde en 3D (la sphère de livres de l'accueil) tourne sans cesse : on compte toute la place que ses éléments
            occupent ensemble, pas leur place à l'instant de la mesure (entre deux couvertures, une boule serait vite
-           rattrapée par la rotation). */
+           rattrapée par la rotation). L'anneau des prochaines sorties ne compte pas : ses livres voyagent tout autour
+           du globe, la mesure ne se stabiliserait jamais, et ils passent plus bas que les boules. */
         if (getComputedStyle(n).transformStyle === 'preserve-3d') {
           var u = { left: r.width ? r.left : Infinity, right: r.width ? r.right : -Infinity, top: r.width ? r.top : Infinity, bottom: r.width ? r.bottom : -Infinity };
           [].forEach.call(n.querySelectorAll('*'), function (e) {
+            if (e.closest('.orb-anneau')) { return; }
             var q = e.getBoundingClientRect();
             if (q.width && q.height) { u.left = Math.min(u.left, q.left); u.right = Math.max(u.right, q.right); u.top = Math.min(u.top, q.top); u.bottom = Math.max(u.bottom, q.bottom); }
           });
@@ -1234,11 +1238,12 @@ document.addEventListener('DOMContentLoaded', () => {
       var occ = occupants(haut + 240, W), posees = [], parCote = { g: 0, d: 0 };
       /* La sphère de l'accueil grandit pendant ses deux premières secondes : on attend qu'elle ait pris sa taille (moins
          de 3 px d'écart entre deux mesures prises à 0,3 s d'intervalle, trois secondes au plus) avant d'accrocher les
-         boules. */
+         boules. Deux images au moins sont dessinées entre deux mesures : sur un appareil lent, la sphère semblerait
+         sinon arrêtée alors qu'elle grandit encore. */
       if (occ.monde) {
         var stable = mondeAvant && ['g', 'd', 'h', 'b'].every(function (k) { return Math.abs(occ.monde[k] - mondeAvant[k]) <= 3; });
         mondeAvant = occ.monde;
-        if (!stable && essais++ < 10) { mesure = ''; clearTimeout(minuterie); minuterie = setTimeout(placer, 300); return; }
+        if (!stable && essais++ < 10) { mesure = ''; clearTimeout(minuterie); minuterie = setTimeout(function () { requestAnimationFrame(function () { requestAnimationFrame(placer); }); }, 300); return; }
         essais = 0;
       }
       lesBoulesTel.forEach(function (el, k) {
