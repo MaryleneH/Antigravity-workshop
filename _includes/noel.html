@@ -298,10 +298,12 @@
         if (n.getAttribute('aria-hidden') === 'true' && getComputedStyle(n).pointerEvents === 'none') { return NodeFilter.FILTER_REJECT; }
         /* Un monde en 3D (la sphère de livres de l'accueil) tourne sans cesse : on compte toute la place que ses éléments
            occupent ensemble, pas leur place à l'instant de la mesure (entre deux couvertures, une boule serait vite
-           rattrapée par la rotation). */
+           rattrapée par la rotation). L'anneau des prochaines sorties ne compte pas : ses livres voyagent tout autour
+           du globe, la mesure ne se stabiliserait jamais, et ils passent plus bas que les boules. */
         if (getComputedStyle(n).transformStyle === 'preserve-3d') {
           var u = { left: r.width ? r.left : Infinity, right: r.width ? r.right : -Infinity, top: r.width ? r.top : Infinity, bottom: r.width ? r.bottom : -Infinity };
           [].forEach.call(n.querySelectorAll('*'), function (e) {
+            if (e.closest('.orb-anneau')) { return; }
             var q = e.getBoundingClientRect();
             if (q.width && q.height) { u.left = Math.min(u.left, q.left); u.right = Math.max(u.right, q.right); u.top = Math.min(u.top, q.top); u.bottom = Math.max(u.bottom, q.bottom); }
           });
@@ -347,11 +349,12 @@
       var occ = occupants(haut + 240, W), posees = [], parCote = { g: 0, d: 0 };
       /* La sphère de l'accueil grandit pendant ses deux premières secondes : on attend qu'elle ait pris sa taille (moins
          de 3 px d'écart entre deux mesures prises à 0,3 s d'intervalle, trois secondes au plus) avant d'accrocher les
-         boules. */
+         boules. Deux images au moins sont dessinées entre deux mesures : sur un appareil lent, la sphère semblerait
+         sinon arrêtée alors qu'elle grandit encore. */
       if (occ.monde) {
         var stable = mondeAvant && ['g', 'd', 'h', 'b'].every(function (k) { return Math.abs(occ.monde[k] - mondeAvant[k]) <= 3; });
         mondeAvant = occ.monde;
-        if (!stable && essais++ < 10) { mesure = ''; clearTimeout(minuterie); minuterie = setTimeout(placer, 300); return; }
+        if (!stable && essais++ < 10) { mesure = ''; clearTimeout(minuterie); minuterie = setTimeout(function () { requestAnimationFrame(function () { requestAnimationFrame(placer); }); }, 300); return; }
         essais = 0;
       }
       lesBoulesTel.forEach(function (el, k) {

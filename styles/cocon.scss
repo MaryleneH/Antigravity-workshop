@@ -658,46 +658,45 @@ body.page-lettre .co .pied{margin-top:-56px;}
   .orb-scene{position:absolute;inset:0;perspective:var(--persp,1600px);perspective-origin:var(--ox,50%) var(--oy,50%);cursor:grab;
     touch-action:pan-y;}   /* au doigt : glisser de côté fait tourner la sphère ; de haut en bas, la page défile normalement */
   .orb-scene.glisse{cursor:grabbing;}
-  .orb-monde{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;will-change:transform;}
+  /* Le monde est placé, approché et reculé par le script ; dedans, le globe des romans et l'anneau des prochaines sorties
+     (styles/a-paraitre.scss) tournent chacun à leur allure. */
+  .orb-monde,.orb-globe,.orb-anneau{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;will-change:transform;}
   .orb-carte{position:absolute;left:calc(var(--cw,200px) / -2);top:calc(var(--ch,300px) / -2);width:var(--cw,200px);height:var(--ch,300px);
     transform-style:preserve-3d;cursor:pointer;}
   /* Deux faces par carte : la couverture, et un dos uni à la teinte du roman (ce que l'on aperçoit de l'autre côté de la sphère). */
   .orb-carte .recto,.orb-carte .verso{position:absolute;inset:0;width:100%;height:100%;max-width:none;border-radius:calc(var(--cw,200px) * .04);
     -webkit-backface-visibility:hidden;backface-visibility:hidden;transition:opacity .5s ease;}
   .orb-carte .recto{object-fit:cover;background:var(--t,var(--peche));box-shadow:0 0 0 1px rgba(62,36,31,.12);}
-  .orb-carte .verso{transform:rotateY(180deg);background:color-mix(in srgb,var(--t,#DB5B46) 26%,var(--peche-clair));}
+  /* Le dos est uni : il est dessiné quatre fois plus petit, puis agrandi. À l'œil, rien ne change ; la mémoire graphique que la sphère demande au téléphone baisse presque de moitié. */
+  .orb-carte .verso{inset:auto;left:37.5%;top:37.5%;width:25%;height:25%;border-radius:calc(var(--cw,200px) * .01);transform:rotateY(180deg) scale(4);background:color-mix(in srgb,var(--t,#DB5B46) 26%,var(--peche-clair));}
   /* Pendant un parcours : le roman de l'étape en pleine lumière, les autres romans du parcours en retrait (« attend »),
      ceux qui n'en font pas partie presque effacés (« hors »). */
   .orb-carte.attend .recto{opacity:.46;}
   .orb-carte.attend .verso{opacity:.55;}
   .orb-carte.hors .recto{opacity:.11;}
   .orb-carte.hors .verso{opacity:.28;}
-  /* ----- La vedette : le visuel du nouveau roman, bien plus grand qu'une couverture -----
-     Une grande carte plate dépasserait de la sphère et la déformerait. La photo est donc découpée en bandes verticales
-     (.vedette-pan), chacune posée à plat sur la sphère : ensemble, elles en épousent la courbure, comme une affiche
-     collée sur un globe. Elle prend la place de six cartes (trois de large, sur les deux anneaux du milieu).
-     L'étiquette et la flèche sont dessinées « en grand » (× --k) : au repos, la sphère est vue de loin et tout y paraît --k fois plus petit. */
+  /* ----- Le nouveau roman : son visuel, à la place de deux couvertures -----
+     Une carte plate de cette largeur dépasserait de la sphère et la déformerait. Elle est donc découpée en bandes verticales
+     (.vedette-pan), chacune posée à plat sur la sphère : ensemble, elles en épousent la courbure, comme une affiche collée
+     sur un globe. Chaque bande est une fenêtre sur une copie de l'affiche entière (.vedette-affiche : photo, cadre, étiquette).
+     Le cadre et l'étiquette sont dessinés « en grand » (× --k) : au repos, la sphère est vue de loin et tout y paraît --k fois plus petit. */
   .orb-vedette{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;cursor:pointer;}
-  .vedette-pan{position:absolute;left:calc(var(--pw,100px) / -2);top:calc(var(--vh,450px) / -2);width:var(--pw,100px);height:var(--vh,450px);transform-style:preserve-3d;}
+  /* La bande déborde de 1,5 px sur ses voisines : pas de filet clair entre deux bandes. */
+  .vedette-pan{position:absolute;left:calc(var(--pwn,100px) / -2 - .75px);top:calc(var(--ch,300px) / -2);width:calc(var(--pwn,100px) + 1.5px);height:var(--ch,300px);transform-style:preserve-3d;}
   .vedette-pan .recto,.vedette-pan .verso{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:opacity .5s ease;}
-  .vedette-pan .recto{overflow:hidden;background-color:var(--t,var(--peche));background-repeat:no-repeat;
-    box-shadow:inset 0 calc(var(--k,3) * 2.5px) 0 var(--papier),inset 0 calc(var(--k,3) * -2.5px) 0 var(--papier);}   /* le cadre clair, en haut et en bas */
+  .vedette-pan .recto{top:calc(var(--k,3) * -12px);overflow:hidden;}   /* un peu de place au-dessus : l'étiquette est à cheval sur le bord, pour ne cacher aucun visage */
   .vedette-pan .verso{transform:rotateY(180deg);background:color-mix(in srgb,var(--t,#DB5B46) 26%,var(--peche-clair));}
-  .vedette-pan.premier .recto{border-radius:calc(var(--k,3) * 9px) 0 0 calc(var(--k,3) * 9px);
-    box-shadow:inset 0 calc(var(--k,3) * 2.5px) 0 var(--papier),inset 0 calc(var(--k,3) * -2.5px) 0 var(--papier),inset calc(var(--k,3) * 2.5px) 0 0 var(--papier);}
-  .vedette-pan.dernier .recto{border-radius:0 calc(var(--k,3) * 9px) calc(var(--k,3) * 9px) 0;
-    box-shadow:inset 0 calc(var(--k,3) * 2.5px) 0 var(--papier),inset 0 calc(var(--k,3) * -2.5px) 0 var(--papier),inset calc(var(--k,3) * -2.5px) 0 0 var(--papier);}
-  /* L'étiquette et la flèche sont larges comme plusieurs bandes. Chaque bande en porte donc une copie complète, décalée
-     pour ne laisser voir que sa tranche (comme pour la photo) : posées par-dessus en 3D, elles passeraient derrière certaines bandes. */
-  .vedette-habillage{position:absolute;top:0;left:calc(var(--pwn,100px) * var(--i,0) * -1);width:calc(var(--pwn,100px) * var(--n,6));height:100%;transition:opacity .3s ease;}
-  .vedette-mot{position:absolute;left:calc(var(--k,3) * 12px);top:calc(var(--k,3) * 12px);padding:calc(var(--k,3) * 7px) calc(var(--k,3) * 12px);border-radius:999px;background:var(--brique);color:#fff;
-    font:700 calc(var(--k,3) * 11px)/1 var(--texte);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
-  .vedette-rond{position:absolute;right:calc(var(--k,3) * 12px);bottom:calc(var(--k,3) * 12px);display:grid;place-items:center;width:calc(var(--k,3) * 36px);height:calc(var(--k,3) * 36px);border-radius:50%;background:var(--terracotta);color:#fff;}
-  .vedette-rond .ico{width:calc(var(--k,3) * 18px);height:calc(var(--k,3) * 18px);}
-  /* Pendant un parcours, la vedette s'efface comme les romans qui n'en font pas partie. */
+  .vedette-affiche{--l:calc(var(--pwn,100px) * var(--n,4));position:absolute;top:0;bottom:0;left:calc(var(--pwn,100px) * var(--i,0) * -1 + .75px);width:var(--l);}
+  .vedette-photo{position:absolute;inset:calc(var(--k,3) * 12px) 0 0;overflow:hidden;border:calc(var(--k,3) * 2.5px) solid var(--papier);border-radius:calc(var(--k,3) * 7px);background:var(--papier);}
+  .vedette-photo img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:calc(var(--k,3) * 4.5px);background:var(--t,var(--peche));}
+  .vedette-mot,.carte-neuf{position:absolute;border-radius:999px;background:var(--brique);color:#fff;font-family:var(--texte);font-weight:700;line-height:1;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;}
+  .vedette-mot{left:calc(var(--k,3) * 9px);top:calc(var(--k,3) * 12px);translate:0 -50%;font-size:min(calc(var(--k,3) * 12px),calc(var(--l) * .062));padding:.6em 1em;}
+  /* Sa couverture, de l'autre côté du globe : la même étiquette, à l'échelle d'une carte. Pendant un parcours, la couverture se montre sans elle. */
+  .carte-neuf{left:6%;top:4%;font-size:min(calc(var(--k,3) * 10px),calc(var(--cw,200px) * .115));padding:.6em .9em;transform:translateZ(1px);-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:opacity .3s ease;}
+  /* Pendant un parcours, elle s'efface comme les romans qui n'en font pas partie. */
   .orbite:not([data-etat="repos"]) .vedette-pan .recto{opacity:.12;}
   .orbite:not([data-etat="repos"]) .vedette-pan .verso{opacity:.28;}
-  .orbite:not([data-etat="repos"]) .vedette-habillage{opacity:0;}
+  .orbite:not([data-etat="repos"]) .vedette-mot,.orbite:not([data-etat="repos"]) .carte-neuf{opacity:0;}
 
   /* L'ombre portée de la sphère, au repos */
   .orb-ombre{position:absolute;left:var(--ox,50%);top:calc(var(--oy,50%) + var(--rayon,300px) * 1.13);width:calc(var(--rayon,300px) * 1.5);height:calc(var(--rayon,300px) * .15);
@@ -880,6 +879,7 @@ body.page-lettre .co .pied{margin-top:-56px;}
      Le script de la scène (mesurer) emploie la même requête pour placer la sphère : les deux doivent rester identiques. */
   @media (max-width:1023px) and (max-height:540px) and (orientation:landscape){
     .orbite{min-height:240px;}
+    .orbite::after{height:40px;}   /* si peu de hauteur : le fondu du bas se fait plus court, pour ne pas blanchir le pied de la sphère */
     .orb-texte{left:24px;right:auto;top:6px;width:min(400px,44%);}
     .orb-texte .annonce,.orb-texte .chapo{display:none;}
     .orb-texte h1{font-size:clamp(1.6rem,4.4vw,2.3rem);}
@@ -906,7 +906,7 @@ body.page-lettre .co .pied{margin-top:-56px;}
     .fiche-fermer{width:38px;height:38px;}
   }
   @media (prefers-reduced-motion:reduce){
-    .orb-carte .recto,.orb-carte .verso,.vedette-pan .recto,.vedette-pan .verso,.vedette-habillage,.orb-texte,.orb-signature,.orb-barre,.orb-fiche,.orb-ombre{transition:none !important;}
+    .orb-carte .recto,.orb-carte .verso,.vedette-pan .recto,.vedette-pan .verso,.carte-neuf,.orb-texte,.orb-signature,.orb-barre,.orb-fiche,.orb-ombre{transition:none !important;}
   }
 }
 

@@ -1,7 +1,7 @@
 ```{=html}
 <%
-/* La scène de l'accueil : les romans et les envies, en deux listes que le script de la scène relit
-   (_includes/cocon-orbite-script.html). Tout vient de l'en-tête des pages de romans. */
+/* La scène de l'accueil : les romans, les romans à paraître et les envies, en trois listes que le script de la scène relit
+   (_includes/cocon-orbite-script.html). Les romans viennent de l'en-tête de leurs pages, ceux à paraître du fichier a-paraitre.yml. */
 const envies = [
   { id: "rire", nom: "Envie de rire", court: "Rire", fond: "#FFE7AF", vitrine: ["et-zut", "poupee-bimbo", "be-mine-valentine"] },
   { id: "frissons", nom: "Envie de frissons", court: "Frissons", fond: "#F9BCA7", vitrine: ["cops-and-love-will-hunter", "black-feelings-1", "at_the_beginning"] },
@@ -10,6 +10,7 @@ const envies = [
   { id: "emotion", nom: "Envie d’émotions", court: "Émotions", fond: "#FFB9BD", vitrine: ["be-sweeter", "my-sweet-babysitter", "jai-juste-clique"] },
 ];
 const livres = items.filter((i) => i.rubrique).sort((a, b) => (a.ordre || 999) - (b.ordre || 999));
+const avant = items.filter((i) => i['a-paraitre']);
 const cle = (l) => String(l.path).split("/").pop().replace(/\.(qmd|html)$/, "");
 /* Un chemin écrit par rapport à la page du roman, ramené à la racine du site (les « .. » sont résolus). */
 const depuisPage = (l, relatif) => {
@@ -34,6 +35,18 @@ const depuisPage = (l, relatif) => {
   </li>
 <% } %>
 </ul>
+<% if (avant.length) { %>
+<ul id="orbAvant">
+<% for (const l of avant) { %>
+  <li data-cle="<%= l.cle %>" data-teinte="<%= l.teinte %>" data-genre="<%= l.genre || '' %>" data-accroche="<%= l.accroche || '' %>" data-sortie="<%= l.mois.toLowerCase() %>" data-mois="<%= l.mois.toLowerCase() %> <%= l.annee %>">
+    <span class="orb-titre"><%= l.title %></span><span> — prévu en <%= l.mois.toLowerCase() %> <%= l.annee %></span>
+    <img class="orb-couv" src="<%- l.image %>" alt="">
+<% if (l['avant-lien']) { %>    <a class="orb-suite" href="<%- l['avant-lien'] %>" tabindex="-1"><%= l['avant-texte'] %></a>
+<% } %>
+  </li>
+<% } %>
+</ul>
+<% } %>
 <ul id="orbEnvies" hidden>
 <% for (const e of envies) { %>
   <li data-envie="<%= e.id %>" data-court="<%= e.court %>" data-fond="<%= e.fond %>" data-vitrine="<%= e.vitrine.join(' ') %>"><%= e.nom %></li>

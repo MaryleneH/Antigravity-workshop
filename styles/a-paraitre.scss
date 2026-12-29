@@ -1,0 +1,90 @@
+/*-- scss:rules --*/
+/* =====================================================================================
+   Les prochaines sorties (données : a-paraitre.yml)
+   1. Sur l'accueil : l'anneau qui tourne autour du globe (un bandeau de libraire et les romans à paraître, en relief)
+      et le parcours « Envie d'avant-première » (script : _includes/cocon-orbite-script.html).
+   2. Dans le blog : la mise en page de l'article, une affiche à côté de son texte.
+   Quand la liste est vide, rien de tout cela ne s'affiche sur l'accueil.
+   ===================================================================================== */
+.co{
+  /* ----- L'anneau : le bandeau -----
+     Un ruban framboise à liseré doré, fait de facettes posées en cercle. Le script donne les mesures : largeur d'une facette
+     (--fw), hauteur du ruban (--fh). Chaque facette déborde de 1,5 px de chaque côté : aucun joint ne se voit. */
+  .orb-anneau{cursor:pointer;}
+  .bandeau{position:absolute;left:calc(var(--fw,80px) / -2 - 1.5px);top:calc(var(--fh,60px) / -2);width:calc(var(--fw,80px) + 3px);height:var(--fh,60px);overflow:hidden;
+    background:linear-gradient(#FFDFA3 0 4%,#97094C 4.5%,#B80A5C 24%,#C4156A 50%,#B80A5C 76%,#97094C 95.5%,#FFDFA3 96% 100%);}
+  .bandeau.envers{pointer-events:none;background:linear-gradient(#E9B9A0 0 4%,#7C0B40 4.5% 95.5%,#E9B9A0 96% 100%);}
+  .bandeau.envers .bandeau-mot{visibility:hidden;}
+  .bandeau-mot{position:absolute;top:0;right:calc(var(--fw,80px) * (1 - var(--u,1)) + 1.5px);font:800 calc(var(--fh,60px) * .5 * var(--mot,1))/var(--fh,60px) var(--texte);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:#fff;}
+  .bandeau-mot b{font-weight:800;color:#FFE3A6;}
+
+  /* ----- L'anneau : les romans, en relief -----
+     Un vrai livre : la une, le dos, les pages, la tête et la quatrième, chacun sur sa face. --tw : sa largeur, --te : son épaisseur. */
+  .orb-tome{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;}
+  .orb-tome > span{position:absolute;-webkit-backface-visibility:hidden;backface-visibility:hidden;}
+  .tome-une,.tome-quatre{left:calc(var(--tw,200px) / -2);top:calc(var(--tw,200px) * -.75);width:var(--tw,200px);height:calc(var(--tw,200px) * 1.5);overflow:hidden;}
+  .tome-une{transform:translateZ(calc(var(--te,30px) / 2));border-radius:1px calc(var(--tw,200px) * .02) calc(var(--tw,200px) * .02) 1px;}
+  .tome-une img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;background:var(--t);}
+  .tome-une::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,10,20,.3),rgba(255,255,255,.28) 2.4%,rgba(40,10,20,.2) 5%,rgba(40,10,20,0) 8.5%,rgba(255,255,255,0) 62%,rgba(255,255,255,.13) 82%,rgba(255,255,255,0));}   /* le pli près du dos, un reflet */
+  /* La quatrième n'est qu'une couleur : dessinée quatre fois plus petite puis agrandie, comme le dos des cartes du globe. */
+  .tome-quatre{left:calc(var(--tw,200px) / -8);top:calc(var(--tw,200px) * -.1875);width:calc(var(--tw,200px) / 4);height:calc(var(--tw,200px) * .375);transform:rotateY(180deg) translateZ(calc(var(--te,30px) / 2)) scale(4);
+    background-color:var(--t);background-image:linear-gradient(120deg,color-mix(in srgb,var(--t) 78%,#fff),var(--t) 55%,color-mix(in srgb,var(--t) 80%,#2a0a16));}
+  .tome-dos,.tome-pages{left:calc(var(--te,30px) / -2);top:calc(var(--tw,200px) * -.75);width:var(--te,30px);height:calc(var(--tw,200px) * 1.5);}
+  .tome-dos{transform:rotateY(-90deg) translateZ(calc(var(--tw,200px) / 2));background-color:var(--t);background-image:linear-gradient(90deg,color-mix(in srgb,var(--t) 62%,#1c0710),color-mix(in srgb,var(--t) 88%,#1c0710) 60%,var(--t));
+    writing-mode:vertical-rl;text-align:center;font:700 calc(var(--te,30px) * .5)/var(--te,30px) var(--texte);letter-spacing:.12em;color:rgba(255,255,255,0);white-space:nowrap;}
+  .de-dos .tome-dos{color:#fff;}
+  .tome-pages{transform:rotateY(90deg) translateZ(calc(var(--tw,200px) / 2 - 1px));background:linear-gradient(90deg,#E9DAC4,#FBF3E6 14%,#EADCC8 30%,#FBF3E6 46%,#EADCC8 62%,#FBF3E6 78%,#E3D2BA);}
+  .tome-tete{left:calc(var(--tw,200px) / -2);top:calc(var(--te,30px) / -2);width:var(--tw,200px);height:var(--te,30px);transform:rotateX(90deg) translateZ(calc(var(--tw,200px) * .75 - 1px));background:linear-gradient(#E3D2BA,#FFF8EC 14%,#EDE0CD 30%,#FFF8EC 46%,#EDE0CD 62%,#FFF8EC 78%,#E9DAC4);}
+  /* Son ombre sur le globe : dessinée petite puis agrandie (elle est floue de toute façon), pour ne presque rien coûter au téléphone. */
+  .orb-tome > .tome-ombre{left:calc(var(--tw,200px) / -12);top:calc(var(--tw,200px) / -8 + var(--tw,200px) * .02);width:calc(var(--tw,200px) / 6);height:calc(var(--tw,200px) / 4);
+    transform:translateZ(calc(var(--te,30px) / -2 - 2px)) scale(6);will-change:transform;box-shadow:0 0 calc(var(--tw,200px) * .035) calc(var(--tw,200px) * .006) rgba(62,16,30,.55);-webkit-backface-visibility:visible;backface-visibility:visible;}
+
+  .orb-tome.loin > .tome-ombre{opacity:0;}
+
+  /* L'anneau quitte la scène pendant les parcours des autres envies. Pendant le sien, le roman de l'étape s'y montre seul. */
+  .bandeau,.orb-tome > span{transition:opacity .4s ease,visibility 0s,color .3s ease;}
+  .orbite[data-etat="parcours"] .bandeau,
+  .orbite:not([data-etat="repos"]):not([data-avant]) .bandeau,
+  .orbite:not([data-etat="repos"]):not([data-avant]) .orb-tome > span,
+  .orbite .orb-tome.attend > span{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s;}
+  .orbite[data-avant]::before{height:12px;}   /* le haut de sa couverture ne se perd pas dans le fondu du haut de la scène */
+
+  /* ----- Sa pastille : la seule qui soit remplie ----- */
+  .envie-puce[data-envie="avant-premiere"]:not([aria-pressed="true"]){background:#FFCFE3;}
+  .envie-puce[data-envie="avant-premiere"]:not([aria-pressed="true"]):hover{background:#FFBEDB;}
+  .envie-puce[data-envie="avant-premiere"] .envie-rond{background:#B80A5C;color:#fff;}
+  .envie-puce[data-envie="avant-premiere"]:not([aria-pressed="true"]) i{color:var(--cacao);}
+
+  /* ----- La fiche de leur parcours ----- */
+  .etiquette-avant{background:#FFBEDB;color:var(--cacao);}
+  /* Téléphone et tablette : la date prend la place du nom du parcours, en tête de fiche ; l'étiquette devient inutile. */
+  .fiche-quand{display:none;}
+  @media (max-width:1023px){
+    .fiche-nom,.fiche-corps .etiquettes:has(.etiquette-avant){display:none;}
+    .fiche-quand{display:inline;}
+  }
+  /* Téléphone couché : si peu de hauteur que l'accroche passe avant le genre et le numéro de l'étape. */
+  @media (max-width:1023px) and (max-height:540px) and (orientation:landscape){
+    .orbite[data-avant] .fiche-genre,.orbite[data-avant] .fiche-avance{display:none;}
+  }
+
+  /* ----- Six envies au lieu de cinq : elles gardent le même nombre de rangées, donc la sphère garde sa taille ----- */
+  @media (min-width:1024px) and (max-width:1140px){   /* ordinateur étroit : sans leurs compteurs, elles tiennent sur une ligne */
+    .barre-envies .envie-puce i{display:none;}
+    .envie-puce{padding-right:12px;}
+  }
+  @media (min-width:641px) and (max-width:1023px){   /* tablette : les envies et « Surprenez-moi » se suivent, sur deux rangées */
+    .barre-envies{display:contents;}
+    .envie-puce i{display:none;}
+  }
+}
+
+/* ----- L'article du blog : une affiche et ses mots, côte à côte (l'une sous l'autre sur téléphone) ----- */
+body.page-article main.content{
+  .sortie-article{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:30px;align-items:center;margin:2.2em 0;}
+  .sortie-article > p,.sortie-article > figure,.sortie-article > div:not(.sortie-mots){margin:0;}
+  .sortie-article img{display:block;width:100%;box-shadow:var(--ombre);}
+  .sortie-article h2{margin:0 0 .3em;font:700 .84rem/1.2 var(--texte);letter-spacing:.14em;text-transform:uppercase;color:var(--brique);}
+  .sortie-article h3{margin:0 0 .5em;font-size:clamp(1.45rem,2.6vw,1.95rem);line-height:1.14;}
+  @media (max-width:640px){ .sortie-article{grid-template-columns:minmax(0,1fr);gap:18px;margin:1.8em 0 2.2em;} }
+}
