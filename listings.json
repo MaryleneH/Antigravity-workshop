@@ -1,6 +1,6 @@
 [
   {
-    "listing": "/index.html",
+    "listing": "/romans.html",
     "items": [
       "/dernier_roman/fille_pere_noel.html",
       "/dernier_roman/at_the_beginning.html",
@@ -31,6 +31,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/posts/2027-01-02-bonne-annee-2027.html",
       "/posts/2026-12-29-prochaines-sorties-2027.html",
       "/posts/2026-11-14-fille-pere-noel-fils-pere-fouettard.html",
       "/posts/2026-03-25-arte-tv.html",
@@ -43,7 +44,7 @@
     ]
   },
   {
-    "listing": "/romans.html",
+    "listing": "/index.html",
     "items": [
       "/dernier_roman/fille_pere_noel.html",
       "/dernier_roman/at_the_beginning.html",

@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9da25be1cdcb3b1b005d93fc5dce4435.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-38a10299c1e021a868bb0ed155d87e33.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -85,6 +85,17 @@ ul.task-list li input[type="checkbox"] {
 <meta name="theme-color" content="#FFF0E5">
 <!-- Un seul thème, clair : les navigateurs ne doivent pas l'assombrir d'office (les couleurs en sortent ternies). -->
 <meta name="color-scheme" content="only light">
+<!-- Les vœux 2027 de Mo Gadarr : la date. Du 1er au 31 janvier 2027 (date de l'appareil du visiteur), ce petit script pose
+     la classe « voeux » sur la page. Il est dans l'en-tête, avant tout affichage : l'accueil est dans la nuit dès le premier
+     instant, au lieu de s'afficher d'abord en crème. Le décor lui-même : _includes/voeux.html et styles/voeux.scss.
+     Pour le voir à une autre date : ajouter ?voeux=1 à l'adresse d'une page ; ?voeux=0 le cache. -->
+<script>
+(function () {
+  var demande = /[?&]voeux=([01])/.exec(location.search), jour = new Date();
+  var janvier = jour.getFullYear() === 2027 && jour.getMonth() === 0 && !/[?&]noel=1/.test(location.search);   // ?noel=1 : on a demandé l'autre décor
+  if (demande ? demande[1] === '1' : janvier) { document.documentElement.classList.add('voeux'); }
+})();
+</script>
 
 
 <meta property="og:title" content="Sur le sable – Mo Gadarr">
@@ -809,7 +820,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
   </div>
   <div class="cadre pied-bas">
-    <p>© 2026 Mo Gadarr. Tous droits réservés.</p>
+    <p>© 2027 Mo Gadarr. Tous droits réservés.</p>
     <a href="#">Haut de page <svg class="ico" aria-hidden="true"><use href="#i-haut"></use></svg></a>
   </div>
 </footer>
@@ -897,6 +908,7 @@ document.addEventListener('DOMContentLoaded', () => {
        (rien dans les pages elles-mêmes), ignorées par les lecteurs d'écran, absentes à l'impression. Rien ne bouge si le
        visiteur a demandé moins d'animations ; la neige ne tombe pas non plus sur la page qui a déjà la sienne, ni sur
        les filtres photo.
+     - En janvier 2027, il laisse la place au décor des vœux de Mo (voir _includes/voeux.html) ; ?noel=1 le rallume quand même.
      - Pour retirer le décor : enlever ce fichier et styles/noel.scss de _quarto.yml.
      Style : styles/noel.scss (toutes ses règles commencent par html.noel). -->
 <script>
@@ -905,7 +917,7 @@ document.addEventListener('DOMContentLoaded', () => {
   var demande = /[?&]noel=([01])/.exec(location.search);
   var jour = new Date(), mois = jour.getMonth(), quantieme = jour.getDate();
   var saison = mois === 11 || (mois === 0 && quantieme <= 6);
-  if (demande ? demande[1] === '0' : !saison) { return; }
+  if (demande ? demande[1] === '0' : !saison || document.documentElement.classList.contains('voeux')) { return; }
   document.documentElement.classList.add('noel');
 
   var NS = 'http://www.w3.org/2000/svg';
@@ -1322,6 +1334,313 @@ document.addEventListener('DOMContentLoaded', () => {
     var auCalme = function () { if ('requestIdleCallback' in window) { requestIdleCallback(demarrer, { timeout: 1500 }); } else { setTimeout(demarrer, 200); } };
     if (document.readyState === 'complete') { auCalme(); } else { window.addEventListener('load', auCalme); }
   }
+})();
+</script>
+<!-- Les vœux 2027 de Mo Gadarr : « Minuit pile ». Une couche posée sur le site en janvier, à la place du décor de Noël.
+     - Partout : une guirlande d'ampoules sous le menu, et le pied de page dans la nuit, avec un feu d'artifice.
+     - Sur l'accueil : la scène passe dans la nuit de la carte de Mo, un feu d'artifice éclate derrière la sphère, le titre
+       devient « Bonne année 2027, mes cœurs ! » et Mo lève sa coupe à côté. Toucher « Trinquer » : 3, 2, 1… puis sa vidéo,
+       sa musique et ses vœux, en plein écran.
+     - Sur l'article de ses vœux (posts/2027-01-02-bonne-annee-2027.qmd) : l'en-tête est dans la même nuit.
+     - Il s'allume et s'éteint tout seul : du 1er au 31 janvier 2027 (voir _includes/voeux-date.html).
+     - La sphère, le nouveau roman et la longueur de l'accueil ne changent pas. Rien ne bouge si le visiteur a demandé moins
+       d'animations ; rien ne s'imprime.
+     - Pour retirer le décor : enlever voeux-date.html et voeux.html de _quarto.yml. Garder styles/voeux.scss, qui met aussi
+       l'article en page.
+     Style : styles/voeux.scss. Images et vidéos : images/voeux-2027/ (la grande vidéo a la musique de Mo, la petite est muette). -->
+<script>
+(function () {
+  'use strict';
+  var racine = document.documentElement;
+  if (!racine.classList.contains('voeux')) { return; }
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ce_script = document.currentScript;
+  var barre = document.querySelector('meta[name="theme-color"]'), CREME = barre ? barre.content : '', NUIT = '#12081F';   // la couleur de la barre du navigateur, sur téléphone
+  /* Des tirages au sort, toujours les mêmes d'une visite à l'autre. */
+  function hasard(graine) { return function () { graine |= 0; graine = graine + 0x6D2B79F5 | 0; var t = Math.imul(graine ^ graine >>> 15, 1 | graine); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function decor(balise, classe, parent, avant) {
+    var el = document.createElement(balise); el.className = classe; el.setAttribute('aria-hidden', 'true');
+    if (avant) { parent.insertBefore(el, parent.firstChild); } else { parent.appendChild(el); }
+    return el;
+  }
+  function suivre(cible, mesure) {
+    var attente = 0;
+    function plus_tard() { if (!attente) { attente = requestAnimationFrame(function () { attente = 0; mesure(); }); } }
+    mesure();
+    if ('ResizeObserver' in window) { new ResizeObserver(plus_tard).observe(cible); } else { window.addEventListener('resize', plus_tard); }
+  }
+  function guetter(cible, f) { if ('IntersectionObserver' in window) { new IntersectionObserver(function (e) { f(e[e.length - 1].isIntersecting); }).observe(cible); } else { f(true); } }
+  /* Lancer une vidéo muette. Un iPhone en économie d'énergie refuse : l'image fixe reste alors en place. */
+  function jouer(film) { var p = film.play(); if (p && p.catch) { p.catch(function () {}); } }
+  var r1 = function (n) { return Math.round(n * 10) / 10; };
+
+  /* ---------- 1. Le feu d'artifice ----------
+     Dessiné sur une toile, dans l'esprit de la carte de Mo : des filaments d'or et de rose qui s'ouvrent, retombent et
+     s'éteignent. Chaque gerbe se recalcule à partir de son âge, à chaque image : aucune trace à effacer, peu de calculs.
+     Pour que le téléphone ne chauffe pas : tous les filaments d'une gerbe sont tracés ensemble (cinq traits par gerbe, et non
+     cinq par filament) ; en fond de page, 30 images par seconde suffisent ; la toile s'endort dès qu'elle sort de l'écran ; et si
+     l'appareil peine, elle devient moins fine et les gerbes s'espacent. Visiteur qui préfère moins d'animations : une seule
+     image, fixe.
+     lieux(largeur) : où éclatent les gerbes, à tour de rôle [x, y, rayon], en fractions de la toile ; rythme : le temps entre deux
+     gerbes (ms) ; options : etoiles (leur nombre), mots (un bloc de texte, derrière lequel aucune étoile ne se place), vif (plus
+     fin et deux fois plus fluide : pour le plein écran). */
+  var TONS = [['255,214,130', '255,246,220'], ['255,122,168', '255,228,238'], ['255,190,92', '255,240,205'], ['214,140,255', '246,230,255']];   // filaments, étincelles
+  function feuDArtifice(toile, lieux, rythme, graine, options) {
+    var c = toile.getContext('2d'), o = options || {}, etoiles = o.etoiles || 0, mots = o.mots, finesse = o.vif ? 2 : 1.5;
+    var tirage, W = 0, H = 0, gerbes = [], astres = [], eclat = null, rang = 0, teinte = -1, prochaine = 0;
+    var debut = performance.now(), precedente = 0, passage = 0, allure = 16, demande = 0, visible = true, endormi = false, fini = false, lance = false;
+    if (etoiles) {
+      eclat = document.createElement('canvas'); eclat.width = eclat.height = 32;   // une étoile et son halo, dessinés une fois pour toutes
+      var e = eclat.getContext('2d'), h = e.createRadialGradient(16, 16, 0, 16, 16, 16);
+      h.addColorStop(0, '#FFF6DC'); h.addColorStop(0.13, '#FFF1CF'); h.addColorStop(0.26, 'rgba(255,225,160,.4)'); h.addColorStop(1, 'rgba(255,225,160,0)');
+      e.fillStyle = h; e.fillRect(0, 0, 32, 32);
+    }
+    function gerbe(t) {
+      var liste = lieux(W), p = liste[rang++ % liste.length], n = Math.round(46 + tirage() * 18), br = [];
+      teinte = (teinte + 1 + Math.floor(tirage() * (TONS.length - 1))) % TONS.length;   // jamais deux fois de suite la même couleur
+      for (var i = 0; i < n; i++) { var a = (i + tirage() * 0.7) / n * 2 * Math.PI, l = (i % 3 === 2 ? 0.55 : 1) * (0.82 + tirage() * 0.26); br.push([Math.cos(a) * l, Math.sin(a) * l]); }
+      gerbes.push({ t: t, x: p[0] * W + (tirage() - 0.5) * 26, y: p[1] * H + (tirage() - 0.5) * 20, r: p[2] * Math.min(W, 1100) * (0.85 + tirage() * 0.3), br: br, ton: TONS[teinte], duree: 2600 + tirage() * 700 });
+    }
+    /* Où en sont les filaments d'une gerbe à l'instant u (0 : elle éclate, 1 : elle s'éteint) : vite au début, puis ils retombent. */
+    function points(g, u) { var k = g.r * (1 - Math.exp(-3.1 * u)), chute = g.r * 0.34 * u * u; return g.br.map(function (b) { return [g.x + b[0] * k, g.y + b[1] * k + chute]; }); }
+    function dessiner(t) {
+      c.clearRect(0, 0, W, H);
+      astres.forEach(function (s) {
+        c.globalAlpha = calme ? 0.85 : 0.62 + 0.38 * Math.cos(t * 0.001745 + s[3]);
+        var cote = s[2] + 11; c.drawImage(eclat, s[0] * W - cote / 2, s[1] * H - cote / 2, cote, cote);
+      });
+      c.globalAlpha = 1; c.globalCompositeOperation = 'lighter';
+      gerbes = gerbes.filter(function (g) { return t - g.t < g.duree; });
+      gerbes.forEach(function (g) {
+        var u = (t - g.t) / g.duree; if (u < 0) { return; }
+        var force = Math.min(1, (1 - u) * 1.5), halo = 1 - u * 2.4;
+        if (halo > 0) {
+          var d = c.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.r * 1.1); d.addColorStop(0, 'rgba(' + g.ton[0] + ',' + (0.34 * halo).toFixed(3) + ')'); d.addColorStop(1, 'rgba(' + g.ton[0] + ',0)');
+          c.fillStyle = d; c.fillRect(g.x - g.r * 1.2, g.y - g.r * 1.2, g.r * 2.4, g.r * 2.4);
+        }
+        /* Le filament : cinq morceaux, du plus récent au plus ancien, de plus en plus fins et pâles. */
+        var bouts = points(g, u), avant = bouts;
+        for (var s = 1; s <= 5; s++) {
+          var apres = points(g, Math.max(0, u - s * 0.05));
+          c.strokeStyle = 'rgba(' + g.ton[0] + ',' + (force * (1 - s / 6) * 0.8).toFixed(3) + ')'; c.lineWidth = Math.max(0.6, 1.9 - s * 0.24); c.beginPath();
+          for (var i = 0; i < apres.length; i++) { c.moveTo(avant[i][0], avant[i][1]); c.lineTo(apres[i][0], apres[i][1]); }
+          c.stroke(); avant = apres;
+        }
+        c.fillStyle = 'rgba(' + g.ton[1] + ',' + force.toFixed(3) + ')'; c.beginPath();
+        bouts.forEach(function (b, j) { if (j % 2 === 0 || u < 0.5) { c.moveTo(b[0] + 1.5, b[1]); c.arc(b[0], b[1], 1.5, 0, 6.3); } });
+        c.fill();
+      });
+      c.globalCompositeOperation = 'source-over';
+    }
+    function image(n) {
+      demande = 0; if (fini || endormi || !visible) { return; }
+      demande = requestAnimationFrame(image);
+      if (n - debut > 3000 && n - passage < 250) { allure += (n - passage - allure) * 0.02; } passage = n;   // temps moyen entre deux images (ms), une fois passés les à-coups du chargement
+      if (n - precedente < (o.vif ? 15 : 31)) { return; }
+      precedente = n;
+      if (allure > 38 && finesse > 1) { finesse = 1; rythme *= 1.6; W = 0; taille(); }
+      var t = n - debut;
+      if (t >= prochaine) { gerbe(t); prochaine = t + rythme * (0.6 + tirage() * 0.8); }
+      dessiner(t);
+    }
+    function reprendre() { if (lance && visible && !endormi && !fini && !demande) { demande = requestAnimationFrame(image); } }
+    function semer() {
+      var a = mots && mots.getBoundingClientRect(), b = toile.getBoundingClientRect(), t = hasard(graine * 7); astres = [];
+      for (var i = 0; i < etoiles; i++) {
+        var s = [t(), t() * 0.86, 1 + t() * 2.1, t() * 6.28], x = b.left + s[0] * W, y = b.top + s[1] * H;
+        if (!a || x < a.left - 8 || x > a.right + 8 || y < a.top - 8 || y > a.bottom + 8) { astres.push(s); }
+      }
+    }
+    function taille() {
+      var d = Math.min(finesse, window.devicePixelRatio || 1), l = toile.clientWidth, h = toile.clientHeight;
+      if (!l || !h || (l === W && h === H)) { return; }
+      W = l; H = h; toile.width = Math.round(W * d); toile.height = Math.round(H * d); c.setTransform(d, 0, 0, d, 0, 0); c.lineCap = 'round';
+      semer();
+      if (lance) { dessiner(performance.now() - debut); return; }
+      tirage = hasard(graine); gerbes = []; rang = 0;
+      if (calme) { [700, 900, 600].forEach(function (age) { gerbe(-age); }); dessiner(0); return; }
+      var t = performance.now() - debut; lance = true; gerbe(t - 500); gerbe(t - 1100); reprendre();
+    }
+    suivre(toile, taille);
+    if (!calme) { guetter(toile, function (oui) { visible = oui; reprendre(); }); }
+    return {
+      bouquet: function () { var t = performance.now() - debut; for (var i = 0; i < 5; i++) { gerbe(t + i * 130); } },
+      dormir: function (oui) { endormi = oui; reprendre(); },
+      arreter: function () { fini = true; }
+    };
+  }
+
+  /* ---------- 2. La guirlande d'ampoules, accrochée sous la pilule du menu ---------- */
+  var menu = document.querySelector('#quarto-header > nav.navbar');
+  if (menu) {
+    /* En tête du menu : le menu déroulant du téléphone, ajouté après, passe devant elle. */
+    var guirlande = decor('div', 'voeux-guirlande', menu, true);
+    suivre(menu, function () {
+      var W = menu.offsetWidth, H = Math.min(menu.offsetHeight, 90); if (!W || !H) { return; }
+      /* Sur téléphone, le titre de la page commence juste sous le menu : la guirlande y est plus petite et presque tendue. */
+      var bas = window.innerHeight < 540, petit = W < 1000 || bas, creux = bas ? 2 : petit ? 3 : 11, e = petit ? 0.52 : 1;
+      var debut = H * 0.3, fin = W - H * 0.3, n = Math.max(2, Math.round((fin - debut) / (petit ? 84 : 150))), pas = (fin - debut) / n, fond = 3 + 2 * creux;
+      var fil = 'M' + r1(debut) + ' 3', ampoules = '', k = 0;
+      for (var i = 0; i < n; i++) {
+        var a = debut + i * pas; fil += ' Q' + r1(a + pas / 2) + ' ' + fond + ' ' + r1(a + pas) + ' 3';
+        [0.17, 0.5, 0.83].forEach(function (t) {
+          var x = a + pas * t, y = (1 - t) * (1 - t) * 3 + 2 * (1 - t) * t * fond + t * t * 3;
+          ampoules += '<g style="--i:' + (k++ % 3) + '" transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + e + ')"><circle class="voeux-halo" cy="10" r="19" fill="url(#voeux-halo)"/>' +
+            '<rect x="-2.6" y="-.5" width="5.2" height="5" rx="1.4" fill="#4A2A17"/><circle cy="10.4" r="6.2" fill="url(#voeux-ampoule)"/></g>';
+        });
+      }
+      guirlande.innerHTML = '<svg xmlns="' + NS + '" width="' + W + '" height="60" viewBox="0 0 ' + W + ' 60" focusable="false"><defs>' +
+        '<radialGradient id="voeux-halo"><stop offset="0" stop-color="#FFC861" stop-opacity=".75"/><stop offset="1" stop-color="#FFC861" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="voeux-ampoule" cy=".4"><stop offset="0" stop-color="#FFFBEA"/><stop offset=".5" stop-color="#FFE29A"/><stop offset="1" stop-color="#F0A63A"/></radialGradient></defs>' +
+        '<path d="' + fil + '" fill="none" stroke="#6B4423" stroke-width="1.6"/>' + ampoules + '</svg>';
+    });
+  }
+
+  /* ---------- 3. Le pied de page : la nuit, un feu d'artifice et un dernier mot doré ---------- */
+  var pied = document.querySelector('.co .pied'), marque = pied && pied.querySelector('.pied-marque');
+  if (marque) {
+    var mot = document.createElement('p'); mot.className = 'voeux-pied'; mot.textContent = 'Bonne année 2027'; marque.appendChild(mot);
+    /* Pas de feu d'artifice sur les filtres photo, reconnus à leur appel à la caméra (mediaDevices) : elle a besoin de toute la
+       puissance du téléphone. (Le décor de Noël les reconnaît à un autre mot du même appel : ne pas écrire ce mot ici, il
+       prendrait toutes les pages pour des filtres et n'y ferait plus tomber la neige.) */
+    var filme = [].some.call(document.scripts, function (s) { return s !== ce_script && s.textContent.indexOf('mediaDevices') > -1; });
+    if (!filme) {
+      /* Dans les vides du pied de page, à l'écart de ses liens. */
+      feuDArtifice(decor('canvas', 'voeux-ciel-pied', pied, true), function (W) {
+        return W < 1024 ? [[0.87, 0.13, 0.14], [0.87, 0.7, 0.12], [0.66, 0.95, 0.09]] : W < 1200 ? [[0.58, 0.87, 0.06], [0.4, 0.91, 0.045]] : [[0.93, 0.3, 0.08], [0.362, 0.24, 0.045], [0.95, 0.7, 0.07]];
+      }, 2200, 77);
+    }
+  }
+
+  /* ---------- 4. L'article des vœux : le feu d'artifice dans la nuit de son en-tête ----------
+     La nuit elle-même est dans la feuille de style. La toile va du haut de la page au milieu de la carte de Mo. */
+  var carte = document.querySelector('.voeux-carte');
+  if (carte) {
+    var cielArticle = decor('canvas', 'voeux-ciel-article', carte, true);
+    suivre(document.body, function () {
+      var b = carte.getBoundingClientRect();
+      cielArticle.style.left = -Math.round(b.left) + 'px'; cielArticle.style.width = racine.clientWidth + 'px'; cielArticle.style.height = Math.round(b.top + window.scrollY + b.height * 0.56) + 'px';
+    });
+    /* Les gerbes éclatent à côté du texte, jamais dessus. */
+    feuDArtifice(cielArticle, function (W) {
+      return W <= 640 ? [[0.84, 0.49, 0.17], [0.13, 0.67, 0.12], [0.62, 0.62, 0.1]] : [[0.9, 0.3, 0.1], [0.93, 0.66, 0.1], [0.08, 0.66, 0.1], [0.1, 0.3, 0.07]];
+    }, 1200, 4);
+    guetter(cielArticle, function (oui) { if (barre) { barre.content = oui ? NUIT : CREME; } document.body.style.backgroundColor = oui ? NUIT : ''; });
+  }
+
+  /* ---------- 5. L'accueil ---------- */
+  var scene = document.getElementById('orbite'), texte = document.getElementById('orbTexte');
+  if (!scene || !texte) { return; }
+  if (barre) { barre.content = NUIT; }
+
+  /* Le titre du moment. Celui du site reste dans la page, caché à l'œil (styles/voeux.scss), pour les moteurs de recherche. */
+  var titre = document.createElement('p'); titre.className = 'voeux-titre';
+  titre.innerHTML = '<span class="voeux-or">Bonne année</span><br><span class="insecable"><span class="voeux-or">2027,</span> <span class="script">mes cœurs</span>&nbsp;!</span>';
+  texte.insertBefore(titre, texte.querySelector('.chapo'));
+
+  /* Mo lève sa coupe : une arche et le début de ses vœux sur grand écran, un médaillon à côté du titre sur téléphone et tablette. */
+  var bouton = document.createElement('button'); bouton.type = 'button'; bouton.className = 'voeux-trinquer'; bouton.setAttribute('aria-label', 'Trinquer avec Mo : voir ses vœux pour 2027, en musique');
+  bouton.innerHTML = '<span class="voeux-arche"><img src="/images/voeux-2027/mo-trinque.jpg" width="304" height="412" alt=""></span>' +
+    '<span class="voeux-invitation"><span class="voeux-extrait">«&nbsp;Je vous souhaite une année pétillante, remplie d’amour, de bonheur, de fous rires…&nbsp;»</span><b>Trinquer<span>&nbsp;avec Mo</span></b></span>';
+  texte.appendChild(bouton);
+
+  /* Le ciel : derrière la page, du haut de l'écran au bas de la scène, et 200 px plus bas, où ses lueurs finissent de s'éteindre ;
+     au loin, les lumières de la ville. */
+  var ciel = decor('div', 'voeux-ciel', document.body); ciel.innerHTML = '<span class="voeux-ville"></span><canvas></canvas>';
+  suivre(scene, function () { ciel.style.setProperty('--scene', Math.round(scene.getBoundingClientRect().bottom + window.scrollY) + 'px'); });
+  /* Les gerbes éclatent autour de la sphère, à l'écart du titre : téléphone, tablette, téléphone à l'horizontale, ordinateur. */
+  var feuDuCiel = feuDArtifice(ciel.querySelector('canvas'), function (W) {
+    var debout = W < window.innerHeight;
+    return W >= 1024 ? [[0.47, 0.25, 0.15], [0.92, 0.27, 0.16], [0.4, 0.62, 0.1], [0.96, 0.64, 0.12], [0.06, 0.2, 0.09]] :
+      !debout ? [[0.5, 0.3, 0.14], [0.94, 0.3, 0.14], [0.52, 0.75, 0.1]] :
+      W > 640 ? [[0.93, 0.34, 0.13], [0.05, 0.42, 0.11], [0.93, 0.7, 0.12], [0.07, 0.78, 0.1]] :
+      [[0.12, 0.36, 0.21], [0.88, 0.3, 0.24], [0.1, 0.74, 0.2], [0.92, 0.72, 0.22]];
+  }, window.innerWidth <= 640 ? 1150 : 950, 5, { etoiles: window.innerWidth <= 640 ? 34 : 52, mots: texte });
+
+  /* L'image de Mo s'anime une fois la page chargée, quand le navigateur a un moment libre (350 Ko). Elle reste fixe si le
+     visiteur préfère moins d'animations, économise ses données, ou si son téléphone refuse de lancer la vidéo. */
+  var arche = bouton.querySelector('.voeux-arche'), boucle = null, moment = null;
+  function animer() {
+    boucle = document.createElement('video'); boucle.muted = true; boucle.loop = true; boucle.playsInline = true;
+    ['muted', 'loop', 'playsinline'].forEach(function (a) { boucle.setAttribute(a, ''); });
+    boucle.addEventListener('playing', function () { boucle.classList.add('joue'); });
+    boucle.src = '/images/voeux-2027/mo-trinque.mp4'; arche.appendChild(boucle);
+    guetter(arche, function (oui) { if (oui && !moment) { jouer(boucle); } else { boucle.pause(); } });
+  }
+  if (!calme && !(navigator.connection && navigator.connection.saveData)) {
+    var auCalme = function () { if ('requestIdleCallback' in window) { requestIdleCallback(animer, { timeout: 1500 }); } else { setTimeout(animer, 200); } };
+    if (document.readyState === 'complete') { auCalme(); } else { window.addEventListener('load', auCalme); }
+  }
+
+  /* ---------- 6. « Trinquer » : 3, 2, 1… sa vidéo, sa musique et ses vœux, en plein écran ----------
+     Le texte de Mo, mot pour mot. (Le même, avec ses émojis, est dans l'article : corriger les deux à la fois.) */
+  var MOTS = ['Je vous souhaite une année pétillante, remplie d’amour, de bonheur, de fous rires, de beaux projets et, bien évidemment, de merveilleuses lectures&nbsp;!',
+    'Merci d’avoir fait partie de mon aventure littéraire en 2026, d’avoir donné vie à mes personnages en tournant les pages de mes romans et de m’avoir encouragée à poursuivre cette folle passion qu’est l’écriture.',
+    '2027 s’annonce riche en nouvelles histoires, en émotions, en rencontres et en surprises&nbsp;! J’ai tellement hâte de vous faire découvrir ce que je vous réserve…',
+    'Levons nos verres à cette nouvelle année, aux rêves qui se réalisent et aux histoires d’amour qui nous font vibrer&nbsp;!',
+    'Prenez soin de vous, aimez intensément et ne cessez jamais de rêver.', 'Je vous embrasse fort&nbsp;!'];
+  function trinquer() {
+    if (moment) { return; }
+    var d = moment = document.createElement('dialog'), minuterie = 0; d.className = 'voeux-moment'; d.setAttribute('aria-label', 'Les vœux de Mo Gadarr pour 2027');
+    d.innerHTML = '<button type="button" class="voeux-fermer" aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#i-croix"/></svg></button>' +
+      '<button type="button" class="voeux-son" aria-label="Couper la musique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path class="voeux-ondes" d="M14.8 9a4.2 4.2 0 0 1 0 6M17.8 6a8.5 8.5 0 0 1 0 12"/><path class="voeux-coupe" d="m16 9.5 5 5m0-5-5 5"/></svg></button><canvas aria-hidden="true"></canvas>' +
+      '<div class="voeux-compte" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg><b>3</b></div>' +
+      '<div class="voeux-fete"><div class="voeux-grande"><video src="/images/voeux-2027/voeux-mo-2027.mp4" poster="/images/voeux-2027/voeux-mo-2027.jpg" width="576" height="1024" loop playsinline preload="auto" aria-label="Mo Gadarr danse, une coupe à la main, sous un feu d’artifice"></video></div>' +
+      '<div class="voeux-texte" tabindex="0"><p class="voeux-salut">Bonne année 2027, mes chers lecteurs, mes amis, mes cœurs&nbsp;!</p>' + MOTS.map(function (m) { return '<p>' + m + '</p>'; }).join('') +
+      '<p class="voeux-nom">Mo Gadarr</p><p class="voeux-mention">Image, vidéo et musique créées avec l’aide de l’IA.</p></div>' +
+      '<div class="voeux-suite"><a class="voeux-bouton" href="/posts/2027-01-02-bonne-annee-2027.html">Lire sur le blog</a></div></div>';
+    document.body.appendChild(d); racine.classList.add('voeux-ouvert'); feuDuCiel.dormir(true);
+    if (d.showModal) { d.showModal(); } else { d.setAttribute('open', ''); }   // (le second cas : iPhone d'avant 2022)
+    if (boucle) { boucle.pause(); }
+    var film = d.querySelector('video'), son = d.querySelector('.voeux-son'), compte = d.querySelector('.voeux-compte'), chiffre = compte.querySelector('b');
+    /* La musique part à minuit, avec la vidéo. Un iPhone n'accepte une vidéo sonore que si elle est lancée sous le doigt : on la lance
+       donc dès le toucher, et on la met aussitôt en pause. Elle a alors le droit de repartir toute seule, deux secondes plus tard. */
+    if (calme) { film.controls = true; } else { jouer(film); film.pause(); }
+    function couper(oui) { film.muted = oui; son.classList.toggle('coupe', oui); son.setAttribute('aria-label', oui ? 'Mettre la musique' : 'Couper la musique'); }
+    son.addEventListener('click', function () { couper(!film.muted); });
+    function lancer() {
+      if (calme || document.hidden) { return; }
+      var p = film.play(); if (p && p.catch) { p.catch(function (e) { if (e.name === 'NotAllowedError' && moment === d && !film.muted) { couper(true); jouer(film); } }); }   // son refusé malgré tout : la vidéo part muette
+    }
+    /* Elle se tait si l'on change d'onglet, et reprend au retour. */
+    function veiller() { if (document.hidden) { film.pause(); } else if (d.classList.contains('minuit')) { lancer(); } }
+    document.addEventListener('visibilitychange', veiller);
+    /* Une fois les vœux affichés, les gerbes éclatent autour de la vidéo et du texte, plus derrière les mots : en haut sur téléphone,
+       au-dessus et en dessous sur une tablette debout, sur les côtés sinon. */
+    var feu = feuDArtifice(d.querySelector('canvas'), function (W) {
+      var debout = W < window.innerHeight;
+      return debout && W <= 760 ? [[0.2, 0.16, 0.3], [0.82, 0.2, 0.28], [0.5, 0.1, 0.24]] :
+        !d.classList.contains('minuit') ? [[0.16, 0.24, 0.17], [0.86, 0.26, 0.17], [0.5, 0.14, 0.14]] :
+        debout ? [[0.2, 0.09, 0.13], [0.62, 0.05, 0.09], [0.3, 0.91, 0.13], [0.92, 0.95, 0.09]] :
+        W < 1024 ? [[0.03, 0.2, 0.11], [0.97, 0.72, 0.1], [0.04, 0.8, 0.09]] :
+        [[0.08, 0.22, 0.12], [0.93, 0.2, 0.11], [0.06, 0.68, 0.1], [0.94, 0.66, 0.11]];
+    }, 800, 9, { vif: true });
+    function compter(n) {
+      if (!n) { d.classList.add('minuit'); lancer(); if (!calme) { feu.bouquet(); } return; }
+      chiffre.textContent = n; compte.classList.remove('bat'); void compte.offsetWidth; compte.classList.add('bat');
+      minuterie = setTimeout(function () { compter(n - 1); }, 760);
+    }
+    compter(calme ? 0 : 3);
+    /* Fermer : la croix, la touche Échap, ou le départ vers l'article. La musique se tait, l'accueil se réveille, le plein écran s'efface
+       en fondu, puis il est retiré de la page. */
+    function reveiller() { racine.classList.remove('voeux-ouvert'); feuDuCiel.dormir(false); }
+    function ranger() {
+      if (moment !== d) { return; }
+      moment = null; clearTimeout(minuterie); feu.arreter(); film.pause(); d.remove(); reveiller(); if (boucle) { jouer(boucle); }
+      document.removeEventListener('visibilitychange', veiller); window.removeEventListener('pagehide', ranger);
+    }
+    function fermer() {
+      if (d.classList.contains('part')) { return; }
+      d.classList.add('part'); film.muted = true; reveiller(); setTimeout(function () { if (d.open && d.close) { d.close(); } ranger(); }, calme ? 0 : 300);
+    }
+    d.querySelector('.voeux-fermer').addEventListener('click', fermer);
+    d.addEventListener('cancel', function (e) { e.preventDefault(); fermer(); });
+    d.addEventListener('close', ranger); window.addEventListener('pagehide', ranger);
+  }
+  bouton.addEventListener('click', trinquer);
 })();
 </script>
 
