@@ -9,6 +9,7 @@
        (rien dans les pages elles-mêmes), ignorées par les lecteurs d'écran, absentes à l'impression. Rien ne bouge si le
        visiteur a demandé moins d'animations ; la neige ne tombe pas non plus sur la page qui a déjà la sienne, ni sur
        les filtres photo.
+     - En janvier 2027, il laisse la place au décor des vœux de Mo (voir _includes/voeux.html) ; ?noel=1 le rallume quand même.
      - Pour retirer le décor : enlever ce fichier et styles/noel.scss de _quarto.yml.
      Style : styles/noel.scss (toutes ses règles commencent par html.noel). -->
 <script>
@@ -17,7 +18,7 @@
   var demande = /[?&]noel=([01])/.exec(location.search);
   var jour = new Date(), mois = jour.getMonth(), quantieme = jour.getDate();
   var saison = mois === 11 || (mois === 0 && quantieme <= 6);
-  if (demande ? demande[1] === '0' : !saison) { return; }
+  if (demande ? demande[1] === '0' : !saison || document.documentElement.classList.contains('voeux')) { return; }
   document.documentElement.classList.add('noel');
 
   var NS = 'http://www.w3.org/2000/svg';
