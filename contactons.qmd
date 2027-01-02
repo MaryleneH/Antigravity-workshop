@@ -27,7 +27,7 @@ format:
         <span class="t-savoir-icone" aria-hidden="true"><i class="bi bi-envelope-paper-heart"></i></span>
         <h2 id="titre-ecrire">Prendre contact</h2>
         <p>Besoin d’informations presse, d’organiser une séance de dédicaces, d’inviter l’auteure à un salon, ou d’échanger pour une chronique&nbsp;?</p>
-        <a class="bouton bouton-cacao" href="mailto:mogadarr@gmail.com?subject=Contact%20site%20Mogadarr&body=Bonjour%20Mo%2C%0D%0A%0D%0AJe%20vous%20%C3%A9cris%20depuis%20votre%20site.%20Ma%20demande%20concerne%20...%0D%0A%0D%0AMerci%20et%20belle%20journ%C3%A9e.">Écrire à Mo Gadarr <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg></span></a>
+        <a class="bouton bouton-cacao" href="mailto:mogadarr@gmail.com?cc=contact@mogadarr.fr&subject=Contact%20site%20Mogadarr&body=Bonjour%20Mo%2C%0D%0A%0D%0AJe%20vous%20%C3%A9cris%20depuis%20votre%20site.%20Ma%20demande%20concerne%20...%0D%0A%0D%0AMerci%20et%20belle%20journ%C3%A9e.">Écrire à Mo Gadarr <span class="rond"><svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg></span></a>
       </article>
 
       <article class="tuile t-reseaux" aria-labelledby="titre-reseaux">
