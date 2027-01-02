@@ -13,12 +13,18 @@ pagetitle: "Auteure de New Romance engagée"
 #   2. Le nouveau roman (section « nouveau ») : à mettre à jour à chaque nouveau roman, comme l'annonce de la scène.
 body-classes: accueil
 page-layout: custom
-# Aperçu de partage de l'accueil
-image: images/partage/fille-pere-noel-og.jpg
+# Aperçu de partage de l'accueil (la miniature des SMS, de WhatsApp, de Facebook…). En janvier 2027 : Mo qui trinque, et ses vœux.
+# Il ne change pas tout seul après le 31 janvier, à la différence du décor : les messageries lisent la page telle qu'elle est
+# publiée, sans lancer ses scripts. Y remettre alors le roman du moment. Avant les vœux, c'était :
+#   image: images/partage/fille-pere-noel-og.jpg
+#   title (deux fois) : "Mo Gadarr — Une New Romance engagée qui bouscule les cœurs", sans description
+image: images/voeux-2027/partage-2027.jpg
 open-graph:
-  title: "Mo Gadarr — Une New Romance engagée qui bouscule les cœurs"
+  title: "Bonne année 2027, mes cœurs\u202F!"
+  description: "Je vous souhaite une année pétillante, remplie d’amour, de bonheur, de fous rires, de beaux projets et, bien évidemment, de merveilleuses lectures\u202F!"
 twitter-card:
-  title: "Mo Gadarr — Une New Romance engagée qui bouscule les cœurs"
+  title: "Bonne année 2027, mes cœurs\u202F!"
+  description: "Je vous souhaite une année pétillante, remplie d’amour, de bonheur, de fous rires, de beaux projets et, bien évidemment, de merveilleuses lectures\u202F!"
 listing:
   # La liste ci-dessous est générée automatiquement à partir des pages : un nouveau roman dans romans/ (avec sa fiche
   # dans l'en-tête) apparaît tout seul sur la sphère.
