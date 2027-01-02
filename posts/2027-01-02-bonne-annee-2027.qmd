@@ -2,7 +2,7 @@
 title: "Bonne année 2027\u00A0!"
 date: 2027-01-02
 categories: [Actualités, Vœux]
-description: "Une année pétillante, remplie d’amour, de bonheur, de fous rires et de merveilleuses lectures\u00A0: les vœux de Mo Gadarr."
+description: "Une année pétillante, remplie d’amour, de bonheur, de fous rires et de merveilleuses lectures\u00A0: les vœux de Mo\u00A0Gadarr."
 # page-voeux : en janvier, l'en-tête de l'article est dans la nuit (styles/voeux.scss)
 body-classes: page-article page-voeux
 # Vignette du blog, et aperçu lors des partages : la carte de Mo

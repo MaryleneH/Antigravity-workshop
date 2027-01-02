@@ -204,6 +204,7 @@ html.voeux-ouvert{overflow:hidden;}   /* la page ne défile plus derrière */
 
 /* ---------- L'article des vœux ---------- */
 /* Toute l'année : la carte de Mo, son texte, puis la vidéo */
+body.page-voeux #title-block-header.quarto-title-block.default .quarto-title .title{margin-bottom:.35em;}   /* un peu d'air sous le titre : Quarto met cette marge à zéro */
 .voeux-article{margin:1.6em 0 2em;}
 .voeux-carte{position:relative;margin:0 0 1.6em;}
 .voeux-carte p{margin:0;}
