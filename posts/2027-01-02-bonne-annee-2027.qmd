@@ -41,8 +41,8 @@ Je vous embrasse fort ! ❤️💕
 
 ```{=html}
 <figure class="voeux-film">
-  <video src="../images/voeux-2027/voeux-mo-2027.mp4" poster="../images/voeux-2027/voeux-mo-2027.jpg" width="576" height="1024" controls muted loop playsinline preload="none" aria-label="Mo Gadarr danse, une coupe à la main, sous un feu d’artifice"></video>
-  <figcaption>La carte de vœux de Mo, en mouvement. <small>Image et vidéo créées avec l’aide de l’IA.</small></figcaption>
+  <video src="../images/voeux-2027/voeux-mo-2027.mp4" poster="../images/voeux-2027/voeux-mo-2027.jpg" width="576" height="1024" controls playsinline preload="none" aria-label="Mo Gadarr danse, une coupe à la main, sous un feu d’artifice"></video>
+  <figcaption>La carte de vœux de Mo, en mouvement et en musique. <small>Image, vidéo et musique créées avec l’aide de l’IA.</small></figcaption>
 </figure>
 
 <div class="post-cta" style="display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; align-items:center; margin:2.5rem 0 1rem;">

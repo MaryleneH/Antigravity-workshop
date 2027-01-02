@@ -1,15 +1,15 @@
 <!-- Les vœux 2027 de Mo Gadarr : « Minuit pile ». Une couche posée sur le site en janvier, à la place du décor de Noël.
      - Partout : une guirlande d'ampoules sous le menu, et le pied de page dans la nuit, avec un feu d'artifice.
      - Sur l'accueil : la scène passe dans la nuit de la carte de Mo, un feu d'artifice éclate derrière la sphère, le titre
-       devient « Bonne année 2027, mes cœurs ! » et Mo lève sa coupe à côté. Toucher « Trinquer » : 3, 2, 1… puis sa vidéo
-       et ses vœux, en plein écran.
+       devient « Bonne année 2027, mes cœurs ! » et Mo lève sa coupe à côté. Toucher « Trinquer » : 3, 2, 1… puis sa vidéo,
+       sa musique et ses vœux, en plein écran.
      - Sur l'article de ses vœux (posts/2027-01-02-bonne-annee-2027.qmd) : l'en-tête est dans la même nuit.
      - Il s'allume et s'éteint tout seul : du 1er au 31 janvier 2027 (voir _includes/voeux-date.html).
      - La sphère, le nouveau roman et la longueur de l'accueil ne changent pas. Rien ne bouge si le visiteur a demandé moins
        d'animations ; rien ne s'imprime.
      - Pour retirer le décor : enlever voeux-date.html et voeux.html de _quarto.yml. Garder styles/voeux.scss, qui met aussi
        l'article en page.
-     Style : styles/voeux.scss. Images et vidéos : images/voeux-2027/ (les vidéos sont sans son). -->
+     Style : styles/voeux.scss. Images et vidéos : images/voeux-2027/ (la grande vidéo a la musique de Mo, la petite est muette). -->
 <script>
 (function () {
   'use strict';
@@ -203,7 +203,7 @@
   texte.insertBefore(titre, texte.querySelector('.chapo'));
 
   /* Mo lève sa coupe : une arche et le début de ses vœux sur grand écran, un médaillon à côté du titre sur téléphone et tablette. */
-  var bouton = document.createElement('button'); bouton.type = 'button'; bouton.className = 'voeux-trinquer'; bouton.setAttribute('aria-label', 'Trinquer avec Mo : voir ses vœux pour 2027');
+  var bouton = document.createElement('button'); bouton.type = 'button'; bouton.className = 'voeux-trinquer'; bouton.setAttribute('aria-label', 'Trinquer avec Mo : voir ses vœux pour 2027, en musique');
   bouton.innerHTML = '<span class="voeux-arche"><img src="/images/voeux-2027/mo-trinque.jpg" width="304" height="412" alt=""></span>' +
     '<span class="voeux-invitation"><span class="voeux-extrait">«&nbsp;Je vous souhaite une année pétillante, remplie d’amour, de bonheur, de fous rires…&nbsp;»</span><b>Trinquer<span>&nbsp;avec Mo</span></b></span>';
   texte.appendChild(bouton);
@@ -236,7 +236,7 @@
     if (document.readyState === 'complete') { auCalme(); } else { window.addEventListener('load', auCalme); }
   }
 
-  /* ---------- 6. « Trinquer » : 3, 2, 1… sa vidéo et ses vœux, en plein écran ----------
+  /* ---------- 6. « Trinquer » : 3, 2, 1… sa vidéo, sa musique et ses vœux, en plein écran ----------
      Le texte de Mo, mot pour mot. (Le même, avec ses émojis, est dans l'article : corriger les deux à la fois.) */
   var MOTS = ['Je vous souhaite une année pétillante, remplie d’amour, de bonheur, de fous rires, de beaux projets et, bien évidemment, de merveilleuses lectures&nbsp;!',
     'Merci d’avoir fait partie de mon aventure littéraire en 2026, d’avoir donné vie à mes personnages en tournant les pages de mes romans et de m’avoir encouragée à poursuivre cette folle passion qu’est l’écriture.',
@@ -246,17 +246,30 @@
   function trinquer() {
     if (moment) { return; }
     var d = moment = document.createElement('dialog'), minuterie = 0; d.className = 'voeux-moment'; d.setAttribute('aria-label', 'Les vœux de Mo Gadarr pour 2027');
-    d.innerHTML = '<button type="button" class="voeux-fermer" aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#i-croix"/></svg></button><canvas aria-hidden="true"></canvas>' +
+    d.innerHTML = '<button type="button" class="voeux-fermer" aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#i-croix"/></svg></button>' +
+      '<button type="button" class="voeux-son" aria-label="Couper la musique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path class="voeux-ondes" d="M14.8 9a4.2 4.2 0 0 1 0 6M17.8 6a8.5 8.5 0 0 1 0 12"/><path class="voeux-coupe" d="m16 9.5 5 5m0-5-5 5"/></svg></button><canvas aria-hidden="true"></canvas>' +
       '<div class="voeux-compte" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg><b>3</b></div>' +
-      '<div class="voeux-fete"><div class="voeux-grande"><video src="/images/voeux-2027/voeux-mo-2027.mp4" poster="/images/voeux-2027/voeux-mo-2027.jpg" width="576" height="1024" muted loop playsinline preload="auto" aria-label="Mo Gadarr danse, une coupe à la main, sous un feu d’artifice"></video></div>' +
+      '<div class="voeux-fete"><div class="voeux-grande"><video src="/images/voeux-2027/voeux-mo-2027.mp4" poster="/images/voeux-2027/voeux-mo-2027.jpg" width="576" height="1024" loop playsinline preload="auto" aria-label="Mo Gadarr danse, une coupe à la main, sous un feu d’artifice"></video></div>' +
       '<div class="voeux-texte" tabindex="0"><p class="voeux-salut">Bonne année 2027, mes chers lecteurs, mes amis, mes cœurs&nbsp;!</p>' + MOTS.map(function (m) { return '<p>' + m + '</p>'; }).join('') +
-      '<p class="voeux-nom">Mo Gadarr</p><p class="voeux-mention">Image et vidéo créées avec l’aide de l’IA.</p></div>' +
+      '<p class="voeux-nom">Mo Gadarr</p><p class="voeux-mention">Image, vidéo et musique créées avec l’aide de l’IA.</p></div>' +
       '<div class="voeux-suite"><a class="voeux-bouton" href="/posts/2027-01-02-bonne-annee-2027.html">Lire sur le blog</a></div></div>';
     document.body.appendChild(d); racine.classList.add('voeux-ouvert'); feuDuCiel.dormir(true);
     if (d.showModal) { d.showModal(); } else { d.setAttribute('open', ''); }   // (le second cas : iPhone d'avant 2022)
     if (boucle) { boucle.pause(); }
-    var film = d.querySelector('video'), compte = d.querySelector('.voeux-compte'), chiffre = compte.querySelector('b');
-    film.muted = true; if (calme) { film.controls = true; } else { jouer(film); }
+    var film = d.querySelector('video'), son = d.querySelector('.voeux-son'), compte = d.querySelector('.voeux-compte'), chiffre = compte.querySelector('b');
+    /* La musique part à minuit, avec la vidéo. Un iPhone n'accepte une vidéo sonore que si elle est lancée sous le doigt : on la lance
+       donc dès le toucher, et on la met aussitôt en pause. Elle a alors le droit de repartir toute seule, deux secondes plus tard. */
+    if (calme) { film.controls = true; } else { jouer(film); film.pause(); }
+    function couper(oui) { film.muted = oui; son.classList.toggle('coupe', oui); son.setAttribute('aria-label', oui ? 'Mettre la musique' : 'Couper la musique'); }
+    son.addEventListener('click', function () { couper(!film.muted); });
+    function lancer() {
+      if (calme || document.hidden) { return; }
+      var p = film.play(); if (p && p.catch) { p.catch(function (e) { if (e.name === 'NotAllowedError' && moment === d && !film.muted) { couper(true); jouer(film); } }); }   // son refusé malgré tout : la vidéo part muette
+    }
+    /* Elle se tait si l'on change d'onglet, et reprend au retour. */
+    function veiller() { if (document.hidden) { film.pause(); } else if (d.classList.contains('minuit')) { lancer(); } }
+    document.addEventListener('visibilitychange', veiller);
     /* Une fois les vœux affichés, les gerbes éclatent autour de la vidéo et du texte, plus derrière les mots : en haut sur téléphone,
        au-dessus et en dessous sur une tablette debout, sur les côtés sinon. */
     var feu = feuDArtifice(d.querySelector('canvas'), function (W) {
@@ -268,24 +281,26 @@
         [[0.08, 0.22, 0.12], [0.93, 0.2, 0.11], [0.06, 0.68, 0.1], [0.94, 0.66, 0.11]];
     }, 800, 9, { vif: true });
     function compter(n) {
-      if (!n) { d.classList.add('minuit'); if (!calme) { feu.bouquet(); } return; }
+      if (!n) { d.classList.add('minuit'); lancer(); if (!calme) { feu.bouquet(); } return; }
       chiffre.textContent = n; compte.classList.remove('bat'); void compte.offsetWidth; compte.classList.add('bat');
       minuterie = setTimeout(function () { compter(n - 1); }, 760);
     }
     compter(calme ? 0 : 3);
-    /* Fermer : la croix ou la touche Échap. L'accueil se réveille, le plein écran s'efface en fondu, puis il est retiré de la page. */
+    /* Fermer : la croix, la touche Échap, ou le départ vers l'article. La musique se tait, l'accueil se réveille, le plein écran s'efface
+       en fondu, puis il est retiré de la page. */
     function reveiller() { racine.classList.remove('voeux-ouvert'); feuDuCiel.dormir(false); }
     function ranger() {
       if (moment !== d) { return; }
-      moment = null; clearTimeout(minuterie); feu.arreter(); d.remove(); reveiller(); if (boucle) { jouer(boucle); }
+      moment = null; clearTimeout(minuterie); feu.arreter(); film.pause(); d.remove(); reveiller(); if (boucle) { jouer(boucle); }
+      document.removeEventListener('visibilitychange', veiller); window.removeEventListener('pagehide', ranger);
     }
     function fermer() {
       if (d.classList.contains('part')) { return; }
-      d.classList.add('part'); reveiller(); setTimeout(function () { if (d.open && d.close) { d.close(); } ranger(); }, calme ? 0 : 300);
+      d.classList.add('part'); film.muted = true; reveiller(); setTimeout(function () { if (d.open && d.close) { d.close(); } ranger(); }, calme ? 0 : 300);
     }
     d.querySelector('.voeux-fermer').addEventListener('click', fermer);
     d.addEventListener('cancel', function (e) { e.preventDefault(); fermer(); });
-    d.addEventListener('close', ranger);
+    d.addEventListener('close', ranger); window.addEventListener('pagehide', ranger);
   }
   bouton.addEventListener('click', trinquer);
 })();
