@@ -38,7 +38,7 @@ format:
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  /* Lettre d'information : ouvre un e-mail d'inscription prêt à envoyer (fonctionnement inchangé). */
+  /* Lettre d'information : ouvre un e-mail d'inscription prêt à envoyer à Mo, avec la boîte du site, contact@mogadarr.fr, en copie. */
   var formulaire = document.getElementById('newsletterForm'), champ = document.getElementById('newsletterEmail'), mention = document.getElementById('newsletterMention');
   if (formulaire && champ) {
     formulaire.addEventListener('submit', function (e) {
@@ -52,7 +52,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (mention) { mention.textContent = 'Votre messagerie s’ouvre : il ne reste qu’à envoyer le message.'; mention.classList.remove('erreur'); }
       var sujet = encodeURIComponent('Inscription Newsletter');
       var corps = encodeURIComponent('Bonjour Mo,\n\nJe souhaite m\'inscrire à la newsletter.\n\nMon email : ' + email + '\n\nMerci !');
-      window.location.href = 'mailto:mogadarr@gmail.com?cc=' + encodeURIComponent(email) + '&subject=' + sujet + '&body=' + corps;
+      /* La lectrice garde sa propre copie, en copie cachée. Une seule adresse par champ : Outlook sépare les adresses par un
+         point-virgule, les autres messageries par une virgule. */
+      window.location.href = 'mailto:mogadarr@gmail.com?cc=contact@mogadarr.fr&bcc=' + encodeURIComponent(email) + '&subject=' + sujet + '&body=' + corps;
     });
   }
 });
