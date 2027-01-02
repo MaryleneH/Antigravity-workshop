@@ -1,0 +1,238 @@
+/*-- scss:rules --*/
+/* =====================================================================================
+   Les vœux 2027 de Mo Gadarr : « Minuit pile »
+   1. Le décor de janvier, posé par _includes/voeux.html : la nuit de la carte de Mo (violet et framboise), l'or des titres.
+      Toutes ses règles commencent par html.voeux, une classe présente du 1er au 31 janvier 2027 seulement (voir
+      _includes/voeux-date.html) : le reste du temps, elles n'ont aucun effet.
+   2. La mise en page de l'article des vœux (posts/2027-01-02-bonne-annee-2027.qmd), qui reste toute l'année.
+   ===================================================================================== */
+
+html.voeux{--or:#F4C15D;--lait:#FFF3E2;--prune:#3A1230;--dorure:linear-gradient(100deg,#F0B64C,#FFE7A8 48%,#EFB04A);}
+
+/* ---------- La guirlande d'ampoules, sous la pilule du menu (toutes les pages) ---------- */
+html.voeux .voeux-guirlande{position:absolute;left:0;right:0;top:calc(100% - 5px);height:60px;pointer-events:none;}
+html.voeux .voeux-guirlande svg{display:block;overflow:visible;}
+/* Les ampoules scintillent à tour de rôle, en trois groupes. Par paliers (steps), invisibles à l'œil : la guirlande n'est redessinée que
+   quelques fois par seconde, au lieu de soixante. Même chose pour l'éclat du titre, plus bas. */
+html.voeux .voeux-halo{animation:voeux-halo 2s steps(10) infinite alternate;animation-delay:calc(var(--i) * -1.3s);}
+@keyframes voeux-halo{
+  to{opacity:.35;}
+}
+@media (min-width:1000px){
+  html.voeux body.page-article #title-block-header{padding-top:28px;}   /* les articles du blog commencent juste sous le menu : leur titre s'écarte des ampoules */
+}
+
+/* Les couleurs de la nuit ne valent que pour l'écran : imprimées, les pages gardent leurs textes sombres sur fond blanc. */
+@media screen{
+  /* ---------- Le pied de page, dans la nuit (toutes les pages) ---------- */
+  html.voeux .co .pied{overflow:hidden;background:linear-gradient(180deg,#1C0D33,#12081F);}
+  html.voeux .pied > .cadre{position:relative;}   /* au-dessus du feu d'artifice */
+  html.voeux .voeux-ciel-pied{position:absolute;inset:0;width:100%;height:100%;opacity:.8;pointer-events:none;}
+  html.voeux .co .pied-marque .voeux-pied{max-width:none;margin:14px 0 0;font-family:var(--script);font-size:min(2.5rem,11vw);line-height:1;white-space:nowrap;color:var(--or);}
+  /* Ce mot n'allonge pas l'accueil : sur grand écran, il tient dans le vide sous la première colonne (hauteur nulle) ; en dessous,
+     l'accueil s'en passe, son titre dit déjà la même chose. */
+  @media (min-width:1024px){
+    html.voeux .co .pied-marque .voeux-pied{height:0;}
+  }
+  @media (max-width:1023px){
+    html.voeux .accueil .pied-marque .voeux-pied{display:none;}
+  }
+
+  /* ---------- L'accueil : la nuit ---------- */
+  /* Le dégradé descend sur 2000 px, en pixels : en pourcentage, il s'arrêterait au bas du premier écran. */
+  html.voeux body.accueil{background:#12081F linear-gradient(180deg,#12081F 0,#2A1048 420px,#4B1154 800px,#4A0F3C 1150px,#2A0B2C 1550px,#12081F 2000px) 0 0/100% 2000px no-repeat;}
+  /* --scene : du haut de la page au bas de la scène, en pixels (écrit par voeux.html). Le ciel descend 200 px plus bas : ses lueurs
+     y finissent de s'éteindre, sans ligne de coupe. (Chrome refuse un calcul entre % et px dans la taille d'un dégradé rond, et
+     jette alors tout le fond : d'où cette mesure en pixels.) */
+  html.voeux .voeux-ciel{position:absolute;z-index:-1;left:0;top:0;width:100%;height:calc(var(--scene,100vh) + 200px);overflow:hidden;pointer-events:none;
+    background:radial-gradient(46% calc(var(--scene,100vh) * .52) at 68% calc(var(--scene,100vh) * .52),rgba(196,52,128,.5),rgba(196,52,128,0)),
+      radial-gradient(42% 260px at 8% calc(var(--scene,100vh) - 60px),rgba(190,24,72,.42),rgba(190,24,72,0)),
+      linear-gradient(0deg,rgba(255,160,80,0) 0,rgba(255,160,80,.17) 200px,rgba(255,160,80,0) 340px);}
+  html.voeux .voeux-ciel canvas{position:absolute;left:0;top:0;width:100%;height:var(--scene,100vh);}
+  /* Les lumières de la ville, au loin et floues */
+  html.voeux .voeux-ville{position:absolute;left:-4%;right:-4%;bottom:190px;height:150px;opacity:.85;filter:blur(3px);
+    background:radial-gradient(circle at 4% 70%,rgba(255,190,90,.75) 0 7px,transparent 9px),radial-gradient(circle at 11% 48%,rgba(255,214,140,.55) 0 11px,transparent 13px),
+      radial-gradient(circle at 19% 76%,rgba(255,150,90,.6) 0 8px,transparent 10px),radial-gradient(circle at 27% 60%,rgba(255,205,120,.6) 0 6px,transparent 8px),
+      radial-gradient(circle at 35% 82%,rgba(255,120,150,.5) 0 12px,transparent 14px),radial-gradient(circle at 44% 64%,rgba(255,206,120,.7) 0 7px,transparent 9px),
+      radial-gradient(circle at 53% 78%,rgba(255,180,90,.55) 0 10px,transparent 12px),radial-gradient(circle at 61% 56%,rgba(255,222,160,.55) 0 6px,transparent 8px),
+      radial-gradient(circle at 70% 80%,rgba(255,150,100,.6) 0 9px,transparent 11px),radial-gradient(circle at 79% 60%,rgba(255,205,120,.65) 0 8px,transparent 10px),
+      radial-gradient(circle at 87% 78%,rgba(255,130,160,.5) 0 12px,transparent 14px),radial-gradient(circle at 95% 62%,rgba(255,210,130,.65) 0 7px,transparent 9px);}
+  /* Les fondus crème du haut et du bas de la scène n'ont pas leur place la nuit. Pendant un parcours, celui du haut revient, en violet :
+     sans lui, les couvertures agrandies seraient coupées net. Et le dos des autres romans s'efface davantage que le jour : clairs
+     sur un fond sombre, ils se voyaient trop. */
+  html.voeux .accueil .orbite::before,html.voeux .accueil .orbite::after{display:none;}
+  html.voeux .accueil .orbite:not([data-etat="repos"])::before{display:block;background:linear-gradient(to bottom,#170A28,rgba(23,10,40,0));}
+  html.voeux .accueil .orb-carte.hors .verso,html.voeux .accueil .orbite:not([data-etat="repos"]) .vedette-pan .verso{opacity:.1;}
+  html.voeux .accueil .orb-carte.attend .verso{opacity:.26;}
+  html.voeux .accueil .orb-texte .chapo,html.voeux .accueil .signature-role,html.voeux .accueil .barre-question{color:var(--lait);}
+  html.voeux .accueil .barre-question{text-shadow:0 0 14px #2A1048,0 0 6px #2A1048;}
+  html.voeux .accueil .signature-nom{color:var(--or);}
+
+  /* Le titre du moment prend la place de celui du site, qui reste dans la page pour les moteurs de recherche (même place, même
+     taille : la sphère se règle sur elles). Les lettres dorées sont un dégradé qui se voit à travers le texte. */
+  html.voeux .accueil .orb-texte h1{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+  html.voeux .accueil .voeux-titre{margin:0;font-family:var(--titre);font-size:clamp(2.4rem,4.1vw,3.75rem);line-height:1.04;letter-spacing:-.01em;color:var(--lait);}
+  html.voeux .voeux-titre .script{display:inline-block;font-family:var(--script);font-size:1.32em;line-height:.6;letter-spacing:0;translate:0 .06em;color:#FF9CC0;}
+  html.voeux .voeux-or{background:linear-gradient(100deg,#C98A2E 0%,#FFE9AE 22%,#F0B64C 42%,#FFF6D8 54%,#E3A23A 70%,#FFE29A 100%) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 10px rgba(255,190,90,.35));animation:voeux-eclat 7s steps(140) infinite alternate;}
+  @keyframes voeux-eclat{
+    to{background-position:100% 0;}
+  }
+
+  /* Mo lève sa coupe : sur grand écran, une arche, le début de ses vœux et un bouton */
+  html.voeux .voeux-trinquer{display:grid;grid-template-columns:158px minmax(0,1fr);gap:24px;align-items:center;margin-top:24px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;pointer-events:auto;}
+  html.voeux .voeux-arche{position:relative;display:block;width:158px;height:212px;overflow:hidden;border:3px solid var(--or);border-radius:999px 999px 24px 24px;background:#1E0D38;box-shadow:0 0 0 6px rgba(244,193,93,.16),0 0 46px rgba(255,190,90,.42);}
+  html.voeux .voeux-arche img,html.voeux .voeux-arche video{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;}
+  html.voeux .voeux-arche video{opacity:0;transition:opacity .5s;}   /* la vidéo n'apparaît qu'une fois lancée ; en attendant, l'image fixe */
+  html.voeux .voeux-arche video.joue{opacity:1;}
+  html.voeux .voeux-arche::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1E0D38 3%,rgba(30,13,56,0) 15%);}   /* fond le haut de l'image dans l'arche */
+  html.voeux .voeux-extrait{display:block;margin-bottom:18px;font-size:1.16rem;line-height:1.45;font-style:italic;color:var(--lait);text-wrap:pretty;}
+  html.voeux .voeux-invitation b{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:999px;background:var(--dorure);color:var(--prune);font-size:1.04rem;font-weight:700;line-height:1;box-shadow:0 14px 30px -12px rgba(255,180,80,.75);transition:translate .25s;}
+  html.voeux .voeux-trinquer:hover b{translate:0 -2px;}
+  html.voeux .accueil :focus-visible{outline-color:var(--or);}
+
+  /* Le nouveau roman, sous la scène : sa carte passe du brique au framboise, avec un filet d'or */
+  html.voeux .accueil .t-nouv{background:linear-gradient(135deg,#7A1030 0%,#A5163F 100%);box-shadow:inset 0 0 0 2px rgba(244,193,93,.75);}
+  @media (min-width:1024px){
+    html.voeux .accueil .orb-texte .chapo{display:none;}   /* le début des vœux prend sa place */
+    html.voeux .accueil .barre-ligne{background:rgba(255,250,245,.92);}   /* moins transparente que le jour : ses petits chiffres restent lisibles */
+  }
+  @media (min-width:1024px) and (max-height:800px){
+    html.voeux .accueil .orb-signature{display:none;}   /* écran peu haut : la place de la signature va à l'arche */
+  }
+
+  /* Tablette et téléphone : un médaillon à côté du titre. Il est posé en position absolue : il ne prend aucune place, et la sphère
+     garde sa taille. */
+  @media (max-width:1023px){
+    html.voeux .accueil .voeux-titre{white-space:nowrap;font-size:clamp(2.1rem,6.4vw,3.4rem);}
+    html.voeux .voeux-trinquer{position:absolute;right:0;top:0;display:block;width:80px;margin:0;}
+    html.voeux .voeux-arche{width:80px;height:80px;border-radius:50%;box-shadow:0 0 0 4px rgba(244,193,93,.16),0 0 30px rgba(255,190,90,.4);}
+    html.voeux .voeux-arche img,html.voeux .voeux-arche video{left:-5%;width:120%;height:auto;}   /* plus serré : le visage et la coupe */
+    html.voeux .voeux-arche::after,html.voeux .voeux-extrait,html.voeux .voeux-invitation b span{display:none;}
+    html.voeux .voeux-invitation b{position:absolute;left:50%;bottom:-12px;translate:-50% 0;min-height:25px;padding:0 11px;font-size:.78rem;}
+    html.voeux .voeux-trinquer:hover b{translate:-50% 0;}
+  }
+  @media (min-width:641px) and (max-width:1023px) and (min-height:541px){   /* tablette : il y a de la place, le médaillon grandit */
+    html.voeux .voeux-trinquer{width:136px;}
+    html.voeux .voeux-arche{width:136px;height:136px;box-shadow:0 0 0 6px rgba(244,193,93,.16),0 0 46px rgba(255,190,90,.42);}
+    html.voeux .voeux-invitation b{min-height:36px;padding:0 17px;font-size:.98rem;}
+  }
+  @media (max-width:640px){
+    html.voeux .accueil .voeux-titre{font-size:clamp(2rem,9.4vw,2.7rem);}
+  }
+  @media (max-width:640px) and (max-height:600px){
+    html.voeux .accueil .voeux-titre{font-size:1.85rem;}
+  }
+  @media (max-width:374px){   /* téléphone étroit : le titre et le médaillon se serrent, pour ne pas se toucher */
+    html.voeux .accueil .voeux-titre{font-size:8.6vw;}
+    html.voeux .voeux-trinquer{width:72px;}
+    html.voeux .voeux-arche{width:72px;height:72px;}
+  }
+  @media (max-width:1023px) and (max-height:540px) and (orientation:landscape){
+    html.voeux .accueil .voeux-titre{font-size:clamp(1.45rem,4.4vw,2.3rem);}
+    html.voeux .voeux-trinquer{top:4px;}
+  }
+  @media (max-width:640px) and (max-height:540px) and (orientation:landscape){
+    html.voeux .voeux-trinquer{width:64px;}
+    html.voeux .voeux-arche{width:64px;height:64px;}
+  }
+}
+
+/* ---------- « Trinquer » : 3, 2, 1… la vidéo et les vœux, en plein écran ---------- */
+html.voeux-ouvert{overflow:hidden;}   /* la page ne défile plus derrière */
+.voeux-moment{position:fixed;inset:0;z-index:5000;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;
+  color:var(--lait);background:#12081F radial-gradient(70% 60% at 50% 45%,#5A1550 0%,#2A1048 55%,#12081F 100%);animation:voeux-apparait .35s ease both;transition:opacity .3s ease;}
+.voeux-moment::backdrop{background:#12081F;}
+.voeux-moment.part{opacity:0;}
+@keyframes voeux-apparait{
+  from{opacity:0;}
+}
+.voeux-moment > canvas{position:absolute;inset:0;width:100%;height:100%;}
+.voeux-moment :focus-visible{outline-color:var(--or);}
+.voeux-fermer{position:absolute;z-index:3;top:14px;right:14px;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:rgba(255,250,245,.94);color:var(--cacao);cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);}
+.voeux-fermer .ico{width:20px;height:20px;}
+/* Le compte à rebours : un cercle d'or se trace autour de chaque chiffre */
+.voeux-compte{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:min(300px,70vw);aspect-ratio:1;translate:-50% -50%;transition:opacity .3s,scale .5s;}
+.voeux-compte svg{position:absolute;inset:0;rotate:-90deg;}
+.voeux-compte circle{fill:none;stroke:var(--or);stroke-width:3;stroke-dasharray:578;stroke-dashoffset:578;}
+.voeux-compte.bat circle{animation:voeux-tour .74s linear both;}
+.voeux-compte b{font-family:var(--titre);font-size:min(190px,44vw);font-weight:400;line-height:1;background:linear-gradient(120deg,#E3A23A,#FFF2C8 50%,#EFB04A);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.voeux-compte.bat b{animation:voeux-bat .74s ease-out both;}
+@keyframes voeux-tour{
+  to{stroke-dashoffset:0;}
+}
+@keyframes voeux-bat{
+  from{scale:1.5;opacity:0;}
+  35%{scale:1;opacity:1;}
+  to{scale:.92;opacity:.9;}
+}
+.minuit .voeux-compte{opacity:0;scale:1.6;}
+/* Minuit : la vidéo d'un côté, les vœux de l'autre ; sur téléphone, l'une au-dessus des autres */
+.voeux-fete{position:absolute;inset:0;display:grid;grid-template-columns:auto minmax(0,590px);grid-template-rows:minmax(0,1fr) auto;justify-content:center;column-gap:64px;row-gap:4px;padding:5vh 6vw;opacity:0;visibility:hidden;translate:0 20px;transition:opacity .7s .15s,translate .7s .15s;}
+.minuit .voeux-fete{opacity:1;visibility:visible;translate:0 0;}
+.voeux-grande{--h:min(660px,82vh,64vw);grid-row:1 / 3;align-self:center;height:var(--h);width:calc(var(--h) * .577);overflow:hidden;border:4px solid var(--or);border-radius:30px;box-shadow:0 0 0 8px rgba(244,193,93,.16),0 0 80px rgba(255,180,90,.45);}
+.voeux-grande video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;}
+/* Le texte défile s'il ne tient pas ; il s'efface alors en bas, pour dire qu'il continue (sinon, l'effacement tombe dans le vide). */
+.voeux-texte{align-self:end;max-height:100%;padding-bottom:30px;overflow-y:auto;overscroll-behavior:contain;font-size:1.02rem;line-height:1.55;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 44px),transparent calc(100% - 4px));mask-image:linear-gradient(#000 calc(100% - 44px),transparent calc(100% - 4px));}
+.voeux-texte p{margin:0 0 .8em;}
+.voeux-texte .voeux-salut{font-family:var(--titre);font-size:clamp(1.5rem,2.5vw,2.1rem);line-height:1.2;text-wrap:balance;color:#FFDF9A;}
+.voeux-texte .voeux-nom{margin:0;font-family:var(--script);font-size:3.2rem;line-height:1;color:var(--or);}
+.voeux-texte .voeux-mention{margin:.9em 0 0;font-size:.8rem;color:rgba(255,243,226,.72);}
+.voeux-suite{align-self:start;}
+.voeux-bouton{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--dorure);color:var(--prune);font-weight:700;text-decoration:none;}
+.voeux-bouton:hover{color:var(--prune);}
+@media (max-width:760px) and (orientation:portrait){
+  .voeux-fete{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;row-gap:14px;padding:20px 22px max(18px,env(safe-area-inset-bottom));}
+  .voeux-grande{grid-row:1;height:46vh;height:46svh;width:calc(46vh * .577);width:calc(46svh * .577);}
+  .voeux-texte{align-self:start;text-align:center;font-size:1rem;line-height:1.5;}
+}
+@media (min-width:1024px) and (max-height:740px){   /* portable à l'écran peu haut : plus serré, le texte y tient encore en entier */
+  .voeux-fete{padding-block:3vh;}
+  .voeux-texte{padding-bottom:22px;font-size:.95rem;line-height:1.43;}
+  .voeux-texte p{margin-bottom:.62em;}
+  .voeux-texte .voeux-salut{font-size:1.75rem;}
+  .voeux-texte .voeux-nom{font-size:2.5rem;}
+  .voeux-texte .voeux-mention{margin-top:.5em;}
+}
+@media (max-height:540px) and (orientation:landscape){   /* téléphone à l'horizontale : le texte laisse la place de la croix */
+  .voeux-fete{column-gap:34px;padding:4vh 76px 4vh 5vw;}
+  .voeux-grande{--h:84vh;border-radius:24px;}
+  .voeux-texte{font-size:.98rem;line-height:1.5;}
+  .voeux-texte .voeux-salut{font-size:1.4rem;}
+}
+
+/* ---------- L'article des vœux ---------- */
+/* Toute l'année : la carte de Mo, son texte, puis la vidéo */
+.voeux-article{margin:1.6em 0 2em;}
+.voeux-carte{position:relative;margin:0 0 1.6em;}
+.voeux-carte p{margin:0;}
+body.page-article main.content .voeux-carte img{display:block;width:100%;max-width:520px;margin-inline:auto;border-radius:var(--r-l);box-shadow:var(--ombre);}
+.voeux-mots p{margin:0 0 1.05em;}
+.voeux-signature{display:block;margin-top:.4em;font-family:var(--script);font-size:3.2rem;line-height:1;color:var(--brique);}
+body.page-article main.content .voeux-film{width:min(320px,82%);margin:2.4em auto;}
+.voeux-film video{display:block;width:100%;height:auto;border-radius:var(--r-l);box-shadow:var(--ombre);}
+/* En janvier : l'en-tête est dans la nuit, jusqu'au milieu de la carte, et le titre est en or. La nuit part du milieu de la carte et monte
+     au-delà du haut de la page : elle couvre l'en-tête quelle que soit sa hauteur. */
+@media screen{
+  /* Le crème de la page est ici peint par-dessus sa couleur de fond. Cette couleur, elle, passe de la nuit au crème selon ce qui est en
+     haut de l'écran (voir voeux.html) : sur iPhone, Safari s'en sert pour teinter le haut de la fenêtre. */
+  html.voeux body.page-voeux{background-image:linear-gradient(var(--creme),var(--creme));}
+  html.voeux .voeux-carte::before{content:"";position:absolute;z-index:-1;left:50%;bottom:44%;width:100vw;height:max(1500px,200vh);translate:-50% 0;pointer-events:none;
+    background:radial-gradient(50vw 320px at 80% calc(100% - 320px),rgba(196,52,128,.45),rgba(196,52,128,0)),linear-gradient(0deg,#5A1150 0,#2A1048 380px,#12081F 820px);}
+  html.voeux .voeux-ciel-article{position:absolute;z-index:-1;bottom:44%;pointer-events:none;}
+  html.voeux body.page-voeux #title-block-header .title{background:linear-gradient(100deg,#E3A23A,#FFE9AE 30%,#F0B64C 55%,#FFF6D8 75%,#E3A23A);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  html.voeux body.page-voeux #title-block-header .description,html.voeux body.page-voeux .quarto-title-meta-contents,html.voeux body.page-voeux .quarto-title-meta-contents p{color:var(--lait);}
+  html.voeux body.page-voeux #title-block-header.quarto-title-block.default .quarto-title-meta-heading{color:var(--or);}
+  html.voeux body.page-voeux .quarto-title-meta{border-color:rgba(244,193,93,.4);}
+  html.voeux body.page-voeux main.content .voeux-carte img,html.voeux body.page-voeux .voeux-film video{border:3px solid var(--or);box-shadow:0 0 0 7px rgba(244,193,93,.2),0 30px 60px -26px rgba(60,10,50,.6);}
+}
+
+/* ---------- Moins d'animations, impression ---------- */
+@media (prefers-reduced-motion:reduce){
+  html.voeux .voeux-halo,html.voeux .voeux-or,.voeux-moment,.voeux-compte b,.voeux-compte circle{animation:none !important;}
+  .voeux-moment,.voeux-fete,.voeux-compte{transition:none !important;}
+}
+@media print{
+  html.voeux .voeux-guirlande,html.voeux .voeux-ciel,html.voeux .voeux-ciel-pied,html.voeux .voeux-ciel-article,html.voeux .voeux-pied,html.voeux .voeux-titre,html.voeux .voeux-trinquer{display:none !important;}
+}

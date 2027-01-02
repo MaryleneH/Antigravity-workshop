@@ -10,6 +10,7 @@ project:
     - "images/filtre-noel/*"
     - "images/cocon/*"
     - "images/a-paraitre/*"
+    - "images/voeux-2027/*"
 
 website:
   title: "Mo Gadarr"
@@ -59,9 +60,13 @@ format:
       - styles/noel.scss
       # Les prochaines sorties (accueil et article du blog) : voir a-paraitre.yml.
       - styles/a-paraitre.scss
+      # Les vœux 2027 : le décor de janvier (voir _includes/voeux.html) et la mise en page de leur article.
+      - styles/voeux.scss
     mainfont: "Figtree"
     include-in-header:
       - file: _includes/head-icons.html
+      # Les vœux 2027 : allume leur décor du 1er au 31 janvier 2027.
+      - file: _includes/voeux-date.html
     include-before-body:
       - file: _includes/icones.html
     include-after-body:
@@ -71,3 +76,6 @@ format:
       # Le décor de Noël : guirlande, bonnet, neige, boules, pied de page enneigé (du 1er décembre au 6 janvier).
       # Pour le retirer : enlever cette ligne et styles/noel.scss ci-dessus.
       - file: _includes/noel.html
+      # Les vœux 2027 de Mo, « Minuit pile » : en janvier 2027, ce décor prend la place de celui de Noël.
+      # Pour le retirer : enlever cette ligne et _includes/voeux-date.html ci-dessus (garder styles/voeux.scss : l'article s'en sert).
+      - file: _includes/voeux.html

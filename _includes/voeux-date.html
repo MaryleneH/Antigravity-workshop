@@ -1,0 +1,11 @@
+<!-- Les vœux 2027 de Mo Gadarr : la date. Du 1er au 31 janvier 2027 (date de l'appareil du visiteur), ce petit script pose
+     la classe « voeux » sur la page. Il est dans l'en-tête, avant tout affichage : l'accueil est dans la nuit dès le premier
+     instant, au lieu de s'afficher d'abord en crème. Le décor lui-même : _includes/voeux.html et styles/voeux.scss.
+     Pour le voir à une autre date : ajouter ?voeux=1 à l'adresse d'une page ; ?voeux=0 le cache. -->
+<script>
+(function () {
+  var demande = /[?&]voeux=([01])/.exec(location.search), jour = new Date();
+  var janvier = jour.getFullYear() === 2027 && jour.getMonth() === 0 && !/[?&]noel=1/.test(location.search);   // ?noel=1 : on a demandé l'autre décor
+  if (demande ? demande[1] === '1' : janvier) { document.documentElement.classList.add('voeux'); }
+})();
+</script>

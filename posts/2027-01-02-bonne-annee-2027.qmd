@@ -1,0 +1,58 @@
+---
+title: "Bonne année 2027\u00A0!"
+date: 2027-01-02
+categories: [Actualités, Vœux]
+description: "Une année pétillante, remplie d’amour, de bonheur, de fous rires et de merveilleuses lectures\u00A0: les vœux de Mo Gadarr."
+# page-voeux : en janvier, l'en-tête de l'article est dans la nuit (styles/voeux.scss)
+body-classes: page-article page-voeux
+# Vignette du blog, et aperçu lors des partages : la carte de Mo
+image: ../images/voeux-2027/vignette-2027.jpg
+open-graph:
+  image: ../images/voeux-2027/partage-2027.jpg
+twitter-card:
+  image: ../images/voeux-2027/partage-2027.jpg
+---
+
+::: {.voeux-article}
+::: {.voeux-carte}
+![](../images/voeux-2027/carte-mo-2027.jpg){fig-alt="Carte de vœux : Mo Gadarr lève sa coupe sous un feu d’artifice. « Bonne année 2027 ! À tous mes lecteurs »" width="1122" height="1402"}
+:::
+
+::: {.voeux-mots}
+::: {.editorial-intro-lead}
+🥂✨ Bonne année 2027, mes chers lecteurs, mes amis, mes cœurs ! ✨🥂
+:::
+
+Je vous souhaite une année pétillante, remplie d’amour, de bonheur, de fous rires, de beaux projets et, bien évidemment, de merveilleuses lectures ! 📚❤️
+
+Merci d’avoir fait partie de mon aventure littéraire en 2026, d’avoir donné vie à mes personnages en tournant les pages de mes romans et de m’avoir encouragée à poursuivre cette folle passion qu’est l’écriture.
+
+2027 s’annonce riche en nouvelles histoires, en émotions, en rencontres et en surprises ! J’ai tellement hâte de vous faire découvrir ce que je vous réserve…
+
+Levons nos verres à cette nouvelle année, aux rêves qui se réalisent et aux histoires d’amour qui nous font vibrer ! 🥂
+
+Prenez soin de vous, aimez intensément et ne cessez jamais de rêver.
+
+Je vous embrasse fort ! ❤️💕
+
+[Mo Gadarr]{.voeux-signature}
+:::
+:::
+
+```{=html}
+<figure class="voeux-film">
+  <video src="../images/voeux-2027/voeux-mo-2027.mp4" poster="../images/voeux-2027/voeux-mo-2027.jpg" width="576" height="1024" controls muted loop playsinline preload="none" aria-label="Mo Gadarr danse, une coupe à la main, sous un feu d’artifice"></video>
+  <figcaption>La carte de vœux de Mo, en mouvement. <small>Image et vidéo créées avec l’aide de l’IA.</small></figcaption>
+</figure>
+
+<div class="post-cta" style="display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; align-items:center; margin:2.5rem 0 1rem;">
+  <a href="2026-12-29-prochaines-sorties-2027.html" class="btn-primary">Découvrir les prochaines sorties</a>
+  <a href="../cercle-des-intimes.html" class="btn-text">Rejoindre le Cercle des Intimes</a>
+</div>
+
+<div class="back-home" style="margin-top:2rem;">
+  <a href="../blog.html" class="btn-back" role="button" aria-label="Retour aux articles de blog">
+    <span class="arrow">←</span> Retour aux articles de blog
+  </a>
+</div>
+```
